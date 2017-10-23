@@ -2,13 +2,15 @@
 
 ## Overview
 
-The Gluu Server uses a component called [Passport.js](http://passportjs.org/) to enable social login. With over 300 existing
-"strategies", Passport provides a crowd-sourced approach to offering your users social login at popular consumer IDPs. Passport not only normalizes authentication, it also provides a standard mapping for user claims. 
+The Gluu Server uses a component called [Passport.js](http://passportjs.org/) to enable organizations to send users from their Gluu Server to an external identity provider (IDP) for login. Passport not only normalizes authentication, it also provides a standard mapping for user claims. 
 
-Passport is an Express-based web application. We've modified it to call oxTrust APIs for its non-static configuration. Because its 
-configuration is stored centrally in LDAP, you can scale Passport even in clustered topologies.
+Passport is an Express-based web application. We've modified it to call oxTrust APIs for its non-static configuration. Because its configuration is stored centrally in LDAP, you can scale Passport even in clustered topologies.
 
-The Gluu Server uses its [IDP MultiAuthn interception script](https://raw.githubusercontent.com/GluuFederation/oxAuth/master/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py) to enable Idp login. This script is included in our default distribution. Post-authentication, this script uses just-in-time provisioning to add users to the Gluu LDAP server if a local account does not already exist. In this way, the Gluu SAML and OpenID Connect providers can gather claims and maintain SSO as normal.
+The Gluu Server uses the [IDP MultiAuthn interception script](https://raw.githubusercontent.com/GluuFederation/oxAuth/master/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py) to enable external IDP login. 
+
+This script is included in our default distribution. 
+
+Post-authentication, this script uses just-in-time provisioning to add users to the Gluu LDAP server if a local account does not already exist. In this way, the Gluu SAML and OpenID Connect providers can gather claims and maintain SSO as normal.
 
 ## Prerequisites
 - A Gluu Server with Passport.js installed during setup ([Installation Instructions](../installation-guide/index.md));
@@ -21,15 +23,24 @@ authentication and provisioning.
 
 ![Sequence Diagram](../img/user-authn/idp/sequence_diagram.png "Title")
 
-1. User-Agent call gluu for Authentication with provided idp name as base64 encoded json in state param like state=`base64({"provider":"<idp_name>"})`
-2. Gluu Sever multiauthn script check idp name 
+1. User-Agent calls Gluu for Authentication with provided IDP name as base64 encoded JSON in state param like state=`base64({"provider":"<idp_name>"})`
+
+2. Gluu Sever MultiAuthn script check IDP name 
+
 3. Gluu server calls Node-Passport server for JWT token.
+
 4. Node-Passport server generates a JWT token and provides it in response to Gluu server.
+
 5. Gluu Server multiauthn script prepare URL for passport server with provided idp
+
 6. Gluu server requests Node-Passport server with JWT token to authenticate user for idp provider.
+
 7. Node-Passport server will redirect user to idp provider.
+
 8. After successful authentication of user, idp will callback Node-Passport server along with user details and access token.
+
 9. Node-Passport server will redirect user back to Gluu server with user details and access token.
+
 10. Gluu server’s interception script will check if the user exists in LDAP server. If the user exists then the user will be logged into the system. If not, the interception script will create a new user with the required details and log the user into the system.
 
 ## Setup Passport.js with Gluu
