@@ -1,4 +1,4 @@
-# IDP Login using Passport.js 
+# External IDP Login using Passport.js 
 
 ## Overview
 
@@ -6,15 +6,15 @@ The Gluu Server uses a component called [Passport.js](http://passportjs.org/) to
 
 Passport is an Express-based web application. We've modified it to call oxTrust APIs for its non-static configuration. Because its configuration is stored centrally in LDAP, you can scale Passport even in clustered topologies.
 
-The Gluu Server uses the [IDP MultiAuthn interception script](https://raw.githubusercontent.com/GluuFederation/oxAuth/master/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py) to enable external IDP login. 
+The Gluu Server uses the [IDP MultiAuthn interception script](https://raw.githubusercontent.com/GluuFederation/oxAuth/master/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py) to enable login at an external IDP. 
 
-This script is included in our default distribution. 
+This script is included in the Gluu Server default distribution. 
 
 Post-authentication, this script uses just-in-time provisioning to add users to the Gluu LDAP server if a local account does not already exist. In this way, the Gluu SAML and OpenID Connect providers can gather claims and maintain SSO as normal.
 
 ## Prerequisites
 - A Gluu Server with Passport.js installed during setup ([Installation Instructions](../installation-guide/index.md));
-- [Idp MultiAuthn interception script](https://raw.githubusercontent.com/GluuFederation/oxAuth/master/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py) (included in the default Gluu Server distribution).
+- [IDP MultiAuthn interception script](https://raw.githubusercontent.com/GluuFederation/oxAuth/master/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py) (included in the default Gluu Server distribution).
 
 ## Sequence Diagram
 
@@ -25,15 +25,15 @@ authentication and provisioning.
 
 1. User-Agent calls Gluu for Authentication with provided IDP name as base64 encoded JSON in state param like state=`base64({"provider":"<idp_name>"})`
 
-2. Gluu Sever MultiAuthn script check IDP name 
+2. Gluu Sever MultiAuthn script checks for the IDP name 
 
 3. Gluu server calls Node-Passport server for JWT token.
 
-4. Node-Passport server generates a JWT token and provides it in response to Gluu server.
+4. Node-Passport server generates a JWT token and provides it in response to Gluu Server.
 
-5. Gluu Server multiauthn script prepare URL for passport server with provided idp
+5. Gluu Server MultiAuthn script prepares URL for passport server with provided IDP
 
-6. Gluu server requests Node-Passport server with JWT token to authenticate user for idp provider.
+6. Gluu Server requests Node-Passport server with JWT token to authenticate user for IDP provider.
 
 7. Node-Passport server will redirect user to idp provider.
 
@@ -48,15 +48,25 @@ authentication and provisioning.
 During installation of the Gluu Server select `yes` to install Passport.js when prompted.
 
 1. Navigate to `Configuration` > `Manage Custom Scripts`.
+
 2. Enable passport script in `Person Authentication` Tab.![Enable passport1](../img/user-authn/passport/enable-passport.png)
+
 3. Click on `update` at the end of the page.![update](../img/user-authn/passport/auth-update.png)
+
 4. Enable UMA authorization policy in `UMA authorization policy` tab.![uma-enable](../img/user-authn/passport/uma-enable.png)
+
 5. Click on `update`.
+
 6. To set the strategies navigate to `Configuration` > `Manage Authentication` > `Default Authenticaion`
+
 7. Change the Default Authentication mode to `passport`
+
 8. Click on `Passport Authentication Method` tab and `Passport Support` to enabled.![enable-authentication](../img/user-authn/passport/enable-authentication3.0.0.png)
+
 9. Add `saml` as strategy using `Add Strategy` field value
+
 10. Add configuration json file `passport-saml-config.json` containing idp information in `/etc/gluu/conf`
+
 11. Once the configuration and settings have been entered, restart the 
 passport service or Gluu Server by following the below instructions:
     
@@ -70,11 +80,12 @@ passport service or Gluu Server by following the below instructions:
 	Strategies names and field names are case sensitive.
 	
 
-###  Configurations for saml strategy.
+###  Configurations for SAML strategy.
 
-To enable saml based authentication with passport need to enable saml with passport by following steps written below:
+To enable SAML based authentication with passport, you need to enable SAML with passport:
 
-```sh 
+```
+sh 
 su - node
 export PATH=$PATH:/opt/node/bin
 cd /opt/gluu/node/passport
@@ -82,7 +93,9 @@ npm install passport-saml --save
 ```
 
 
-In file passport-saml-config.json at /etc/gluu/conf/ directory need to configure the IDP information. It has following keys:
+In the `passport-saml-config.json` file in the `/etc/gluu/conf/` directory, you need to configure the IDP information. 
+
+It has following keys:
 
 		- `entryPoint` identity provider entry point is the address to authenticate through SAML SSO. 
 		- `issuer` issuer string supply to identity provider.
@@ -94,13 +107,15 @@ In file passport-saml-config.json at /etc/gluu/conf/ directory need to configure
 		
 		
 
-In file /opt/gluu/node/passport/server/routes/index.js add the route for saml.
+In file `/opt/gluu/node/passport/server/routes/index.js` add the route for SAML:
 
-```javascript
+```
+javascript
 var passportSAML = require('../auth/saml').passport;
 ```
 
-```javascript
+```
+javascript
 //===================saml ==================== 
 var entitiesJSON = JSON.parse(fs.readFileSync(__dirname + '/../config.json', 'utf8'));
 for(key in entitiesJSON){
@@ -119,7 +134,7 @@ for(key in entitiesJSON){
 
 ```
 
-Exposing metadata through global url
+Exposing metadata through global url:
 
 ```javascript
 router.get('/auth/meta/idp/:idp',
@@ -138,13 +153,15 @@ router.get('/auth/meta/idp/:idp',
 
 ```
 
-In file /opt/gluu/node/passport/server/auth/configureStrategies.js add the support for saml strategy.
+In file `/opt/gluu/node/passport/server/auth/configureStrategies.js` add the support for SAML strategy.
 
-```javascript
+```
+javascript
 var SamlStrategy = require('./saml');
 ```
 
-```javascript
+```
+javascript
          //SamlStrategy
         if (data.passportStrategies.saml) {
             logger.log('info', 'Saml Strategy details received');
@@ -153,14 +170,15 @@ var SamlStrategy = require('./saml');
         }
 ```
 
-Now restart passport service. 
+Now restart the passport service:  
 
-```sh 
+```
+sh 
 service passport stop
 service passport start
 ```
 
-This will generate metadata for IDP with the name `idp_name` on url `https://<hostname>/passport/auth/meta/idp/<idp_name>` and we can share that metadata with provider.
+This will generate metadata for the IDP with the name `idp_name` on url `https://<hostname>/passport/auth/meta/idp/<idp_name>` and we can share that metadata with provider.
 		
 
  
