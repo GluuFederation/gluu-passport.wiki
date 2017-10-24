@@ -63,7 +63,7 @@ During installation of the Gluu Server select `yes` to install Passport.js when 
 !!! Warning
 	Strategies names and field names are case sensitive.
 
-#### Onbounding new IDP's.
+#### Onboarding new IDP's.
 
 Add new IDP Configuration in /etc/gluu/conf/passport-saml-config.json file. A sample of IDP Configuration is given below:
 
@@ -121,7 +121,7 @@ this metadata is accessible through url `https://<hostname>/passport/auth/meta/i
 
 #### Passport Server Configurations
 		
-To enable saml based authentication with passport.We need to enable saml by following steps written below:
+For saml based authentication with passport. We need to enable saml by following steps:
 
 ```sh 
 su - node
