@@ -27,7 +27,7 @@ authentication and provisioning.
 4. Node-Passport server generates a JWT token and provides it in response to Gluu server.
 5. Gluu Server multiauthn script prepare URL for passport server with provided IDP
 6. Gluu server requests Node-Passport server with JWT token to authenticate user for IDP provider.
-7. Node-Passport server will redirect user to iDP provider.
+7. Node-Passport server will redirect user to IDP provider.
 8. After successful authentication of user, IDP will callback Node-Passport server along with user details and access token.
 9. Node-Passport server will redirect back to Gluu server with user details and access token.
 10. Gluu server’s interception script will check if the user exists in LDAP server. If the user exists then the user will be logged into the system. 
@@ -89,7 +89,7 @@ Add new IDP Configuration in /etc/gluu/conf/passport-saml-config.json file. A sa
 In above snippet replace "idp1" with the name of IDP for which IDP configuration needed to be added. It has following keys:
 		
 		- `entryPoint` is mandatory field which is identity provider entry point is the address to authenticate through SAML SSO. 
-		- `issuer` is mandatory field which is iissuer string supply to identity provider.
+		- `issuer` is mandatory field which is issuer string supply to identity provider.
 		- `identifierFormat` if true, name identifier format to request from identity provider.
 		- `authnRequestBinding` if set to HTTP-POST, will request authentication from IDP via HTTP POST binding, otherwise defaults to HTTP Redirect.
 		- `additionalAuthorizeParams` dictionary of additional query params to add to 'authorize' requests.
@@ -116,5 +116,5 @@ service passport start
 ```
 
 This will generate SP metadata for IDP with name `<idp_name>.xml` on location `/etc/gluu/node/passport/server/idp-metadata`
-this metadata is accessible through url `https://<hostname>/passport/auth/meta/idp/<idp_name>`.
+this metadata is accessible through url `https://<hostname>/passport/auth/meta/idp/<idp_name>` and can be shared with IDP provider.
 		
