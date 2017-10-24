@@ -117,4 +117,82 @@ service passport start
 
 This will generate SP metadata for IDP with name `<idp_name>.xml` on location `/etc/gluu/node/passport/server/idp-metadata`
 this metadata is accessible through url `https://<hostname>/passport/auth/meta/idp/<idp_name>` and can be shared with IDP provider.
+
+#### Passport Server Configurations
+		
+To enable saml based authentication with passport.We need to enable saml by following steps written below:
+
+```sh 
+su - node
+export PATH=$PATH:/opt/node/bin
+cd /opt/gluu/node/passport
+npm install passport-saml --save
+```		
+		
+
+In file /opt/gluu/node/passport/server/routes/index.js add the route for saml.
+
+```javascript
+var passportSAML = require('../auth/saml').passport;
+```
+
+```javascript
+//===================saml ==================== 
+var entitiesJSON = JSON.parse(fs.readFileSync(__dirname + '/../config.json', 'utf8'));
+for(key in entitiesJSON){
+       router.post('/auth/saml/'+key+'/callback',
+                        passportSAML.authenticate(key, {
+                                failureRedirect: '/passport/login'
+                        }),
+                        callbackResponse);
+
+       router.get('/auth/saml/'+key+'/:token',
+                        validateToken,
+                        passportSAML.authenticate(key));
+}
+
+```
+
+Exposing metadata through global url
+
+```javascript
+router.get('/auth/meta/idp/:idp',
+        function (req, res){
+                var idp = req.params.idp;
+                logger.info(idp);
+                fs.readFile(__dirname + '/../idp-metadata/'+idp+'.xml', (e, data) =>
+                {
+                        if (e)
+                                res.status(404).send("Internal Error");
+                        else
+                                res.status(200).set('Content-Type', 'text/xml').send(String(data));
+                });
+        });
+
+
+```
+
+In file /opt/gluu/node/passport/server/auth/configureStrategies.js add the support for saml strategy.
+
+```javascript
+var SamlStrategy = require('./saml');
+```
+
+```javascript
+        //SamlStrategy
+        if (data.passportStrategies.saml) {
+            logger.log('info', 'Saml Strategy details received');
+            logger.sendMQMessage('info: Saml Strategy details received');
+            SamlStrategy.setCredentials(data.passportStrategies.saml);
+        }
+```
+
+Add saml strategy file name `saml.js` from gluu-passport on path `/opt/gluu/node/passport/server/auth/`
+
+Now restart passport service. 
+
+```sh 
+service passport stop
+service passport start
+```
 		
