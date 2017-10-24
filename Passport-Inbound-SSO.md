@@ -8,8 +8,6 @@ Passport is an Express-based web application. We've modified it to call oxTrust 
 
 The Gluu Server uses the [IDP MultiAuthn interception script](https://raw.githubusercontent.com/GluuFederation/oxAuth/master/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py) to enable inbound single sign-on.
 
-This script is included in the Gluu Server default distribution.
-
 Post-authentication, this script uses just-in-time provisioning to add users to the Gluu LDAP server if a local account does not already exist. In this way, the Gluu SAML and OpenID Connect providers can gather claims and maintain SSO as normal.
 
 
