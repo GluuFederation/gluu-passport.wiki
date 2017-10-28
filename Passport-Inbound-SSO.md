@@ -13,7 +13,7 @@ Post-authentication, this script uses just-in-time provisioning to add users to 
 
 ## Prerequisites
 - A Gluu Server with Passport.js installed during setup ([Installation Instructions](https://github.com/GluuFederation/gluu-passport#setup-passportjs-with-gluu));
-- [IDP MultiAuthn interception script](https://raw.githubusercontent.com/GluuFederation/oxAuth/master/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py) (included in the default Gluu Server distribution).
+- [IDP MultiAuthn interception script](https://raw.githubusercontent.com/GluuFederation/oxAuth/master/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py).
 
 ## Sequence Diagram
 
