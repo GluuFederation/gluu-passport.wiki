@@ -13,7 +13,7 @@ Post-authentication, this script uses just-in-time provisioning to add users to 
 
 ## Prerequisites
 - A Gluu Server with Passport.js installed during setup ([Installation Instructions](https://github.com/GluuFederation/gluu-passport#setup-passportjs-with-gluu));
-- [IDP MultiAuthn interception script](https://raw.githubusercontent.com/GluuFederation/oxAuth/master/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py).
+- [IDP MultiAuthn interception script](https://raw.githubusercontent.com/GluuFederation/oxAuth/evolveip/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py).
 
 ## Sequence Diagram
 
@@ -48,9 +48,8 @@ During installation of the Gluu Server select `yes` to install Passport.js when 
 4. Enable UMA authorization policy in `UMA authorization policy` tab.![uma-enable](../img/user-authn/passport/uma-enable.png)
 5. Click on `update`.
 6. To set the strategies navigate to `Configuration` > `Manage Authentication` > `Default Authenticaion`
-7. Change the Default Authentication mode to `passport`
 8. Click on `Passport Authentication Method` tab and `Passport Support` to enabled.![enable-authentication](../img/user-authn/passport/enable-authentication3.0.0.png)
-9. Add `saml` as strategy using `Add Strategy` field value
+9. Add `passport-inboundSAML` as strategy using `Add Strategy` field value. more details can be found on Folowin [link](./).
 10. Add configuration json file `passport-saml-config.json` containing IDP information in `/etc/gluu/conf`
 11. Once the configuration and settings have been entered, restart the passport service or Gluu Server by following the below instructions:
     
