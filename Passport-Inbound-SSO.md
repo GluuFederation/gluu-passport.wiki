@@ -49,7 +49,7 @@ During installation of the Gluu Server select `yes` to install Passport.js when 
 5. Click on `update`.
 6. To set the strategies navigate to `Configuration` > `Manage Authentication` > `Default Authenticaion`
 8. Click on `Passport Authentication Method` tab and `Passport Support` to enabled.![enable-authentication](https://github.com/GluuFederation/gluu-passport/blob/master/img/passport/enable-authentication.png)
-9. Add `passport-inboundSAML` as strategy using `Add Strategy` field value. more details can be found on Folowin [relative link](Steps-for-creating--SAML_IDP_MultiAuthn_interception_script.md)
+9. Add `passport-inboundSAML` as strategy using `Add Strategy` field value. more details can be found on Following [relative link](Steps-for-creating--SAML_IDP_MultiAuthn_interception_script.md)
 .
 10. Add configuration json file `passport-saml-config.json` containing IDP information in `/etc/gluu/conf`
 11. Once the configuration and settings have been entered, restart the passport service or Gluu Server by following the below instructions:
