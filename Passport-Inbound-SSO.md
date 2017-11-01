@@ -6,14 +6,14 @@ The Gluu Server uses a component called Passport.js to enable organizations to s
 
 Passport is an Express-based web application. We've modified it to call oxTrust APIs for its non-static configuration. Because its configuration is stored centrally in LDAP, you can scale Passport even in clustered topologies.
 
-The Gluu Server uses the [SAML IDP MultiAuthn interception script](https://raw.githubusercontent.com/GluuFederation/oxAuth/master/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py) to enable inbound SAML single sign-on.
+The Gluu Server uses the [SAML IDP MultiAuthn interception script](https://github.com/GluuFederation/oxAuth/blob/evolveip/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py) to enable inbound SAML single sign-on.
 
 Post-authentication, this script uses just-in-time provisioning to add users to the Gluu LDAP server if a local account does not already exist. In this way, the Gluu SAML and OpenID Connect providers can gather claims and maintain SSO as normal.
 
 
 ## Prerequisites
 - A Gluu Server with Passport.js installed during setup ([Installation Instructions](https://github.com/GluuFederation/gluu-passport#setup-passportjs-with-gluu));
-- [IDP MultiAuthn interception script](https://raw.githubusercontent.com/GluuFederation/oxAuth/evolveip/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py).
+- [IDP MultiAuthn interception script](https://github.com/GluuFederation/oxAuth/blob/evolveip/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py).
 
 ## Sequence Diagram
 
