@@ -6,10 +6,10 @@ During installation of the Gluu Server select `yes` to install Passport.js when 
 1. Enable Passport script in `Person Authentication` tab. ![Enable passport](https://github.com/GluuFederation/gluu-passport/blob/master/img/passport/enable-passport.png)
 1. We need to update existing script with [IDP MultiAuthn interception script](https://github.com/GluuFederation/oxAuth/blob/evolveip/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py). so open link and copy script and replace passport script with script in the link. If you do not want to replace current script and add new one You can do That as well.For that you can add passport-inboundSAML as new strategy using oxTrust.Follow this link for details [link](https://github.com/GluuFederation/gluu-passport/wiki/Steps-for-creating--SAML_IDP_MultiAuthn_interception_script).
 1. Click on `update` at the end of the page.![update](https://github.com/GluuFederation/gluu-passport/blob/master/img/passport/auth-update.png)
-1. Enable UMA authorization policy in `UMA authorization policy` tab.![uma-enable](https://github.com/GluuFederation/gluu-passport/blob/master/img/user-authn/passport/uma-enable.png)
+1. Enable UMA authorization policy in `UMA authorization policy` tab.![uma-enable](https://github.com/GluuFederation/gluu-passport/blob/master/img/passport/uma-policies.png)
 1. Click on `update`.
 1. To set the strategies navigate to `Configuration` > `Manage Authentication` > `Default Authenticaion`
-1. Click on `Passport Authentication Method` tab and `Passport Support` to enabled.![enable-authentication](https://github.com/GluuFederation/gluu-passport/blob/master/img/user-authn/passport/enable-authentication3.0.0.png)
+1. Click on `Passport Authentication Method` tab and `Passport Support` to enabled.![enable-authentication](https://github.com/GluuFederation/gluu-passport/blob/master/img/passport/enable-authentication.png)
 1. Add configuration json file `passport-saml-config.json` containing IDP information in `/etc/gluu/conf`
 1. Once the configuration and settings have been entered, restart the passport service or Gluu Server by following the below instructions:
     
