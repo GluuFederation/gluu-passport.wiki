@@ -60,6 +60,6 @@ this metadata is accessible through url `https://<hostname>/passport/auth/meta/i
 
 		
 ### How to use
-You need to follow some important steps to use this project for that be sure to follow the [How to use page](How-to-use.md).
+You need to follow some important steps to use this project for that be sure to follow the [How to use page](https://github.com/GluuFederation/gluu-passport/wiki/How-to-use).
 		
 		
