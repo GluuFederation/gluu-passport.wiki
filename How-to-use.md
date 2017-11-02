@@ -30,7 +30,7 @@
             static String clientid = "your_client_id";
             static String redirect_uri = "redirect_uril";
             static String host = "you glue host";
-            static String acr_valur = "acr_value";
+            static String acr_value = "acr_value";
         
         
             public static void main(String[] args) throws Exception {
