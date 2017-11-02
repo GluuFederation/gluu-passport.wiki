@@ -61,4 +61,4 @@
      
      //output will be like this :- https://gluu.evp.org/oxauth/authorize?response_type=code+id_token&client_id=%40%215C0B.B148.7E63.326C%210001%21562E.F01E%210008%21664D.7760.0EC3.762D&scope=openid+profile&redirect_uri=https%3A%2F%2Flocalhost%3A8080&state=eyJwcm92aWRlciI6ImlkcDEifQ%3D%3D&nonce=232334315&acr_values=passportsaml
     ```
-1)open generated links will lead your application for `SAML IDP MultiAuthentiocation` flow. 
+1) open generated links will lead your application for `SAML IDP MultiAuthentiocation` flow. 
