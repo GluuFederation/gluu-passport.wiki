@@ -2,7 +2,7 @@
 
 ## Instructions 
 
->We are going to follow [sequence diagram](https://github.com/GluuFederation/gluu-passport/wiki/Passport-Inbound-SSO#sequence-diagram) to use this project
+> We are following this [sequence diagram](https://github.com/GluuFederation/gluu-passport/wiki/Passport-Inbound-SSO#sequence-diagram).
 
 ### Steps
 1) We need OpenID connect client to send Authentication request to interception script.
