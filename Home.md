@@ -4,12 +4,12 @@ This wiki is about **Login using Passport.js** In this wiki you will be able to 
 
 Details
 ---
-We have divided This wiki in pages to reduce the complexity of documentations.
+We have divided This wiki into pages to reduce the complexity of documentation.
 
 It has mainly 4 parts   
 
-1) [Introduction (main page)](./Passport-Inbound-SSO.md)
-1) [How to configure gluu server](./configuration-for-the-Gluu-Server.md)
-1) [How to use the product(project)](./How-to-use.md)
-1) [Demo project in node](./Demo.md)
+1) [Introduction (main page)](https://github.com/GluuFederation/gluu-passport/wiki/Passport-Inbound-SSO)
+1) [How to configure gluu server](https://github.com/GluuFederation/gluu-passport/wiki/configuration-for-the-Gluu-Server)
+1) [How to use the product(project)](https://github.com/GluuFederation/gluu-passport/wiki/How-to-use)
+1) [Demo project in node](https://github.com/GluuFederation/gluu-passport/wiki/Demo)
 
