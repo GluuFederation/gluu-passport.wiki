@@ -41,7 +41,7 @@
                         , redirect_uri, String.valueOf(randInt(100000000, 999999999)));
                 authorizationRequest.setRedirectUri(redirect_uri);
                 authorizationRequest.setState("eyJwcm92aWRlciI6ImlkcDEifQ=="); //base64 of json {"provider":"idp1"}
-                authorizationRequest.setAcrValues(Lists.newArrayList(acr_valur));
+                authorizationRequest.setAcrValues(Lists.newArrayList(acr_value));
                 String queryString = "https://" + host + "/oxauth/authorize?" + authorizationRequest.getQueryString();
                 System.out.println(queryString);
             }
