@@ -34,7 +34,7 @@
         
         
             public static void main(String[] args) throws Exception {
-                String nounce = String.valueOf(randInt(100000000, 999999999));
+                String nonce = String.valueOf(randInt(100000000, 999999999));
                 AuthorizationRequest authorizationRequest = new AuthorizationRequest(Lists.newArrayList(ResponseType.CODE, ResponseType.ID_TOKEN)
                         , clientid
                         , Lists.newArrayList("openid", "profile")
