@@ -1,6 +1,6 @@
-#SAML IDP MultiAuthn interception script
+# SAML IDP MultiAuthn interception script
 
-###Instructions 
+## Instructions 
 
 >We are going to follow [sequence diagram](https://github.com/GluuFederation/gluu-passport/wiki/Passport-Inbound-SSO#sequence-diagram) to use this project
 
