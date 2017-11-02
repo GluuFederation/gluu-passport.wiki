@@ -48,7 +48,7 @@ To use IDP Login using Passport.js we need to perform some changes to gluu serve
 1) Create passport-saml-config.json for Onboarding new IDP's
 1) configurations for passport server.
 
->Check configuration of [gluu server page](./configuration-for-the-Gluu-Server.md) for detailed instructions. 
+>Check configuration of [gluu server page](https://github.com/GluuFederation/gluu-passport/wiki/configuration-for-the-Gluu-Server) for detailed instructions. 
 
 
 
