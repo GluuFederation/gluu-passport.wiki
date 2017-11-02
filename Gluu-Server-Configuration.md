@@ -1,4 +1,4 @@
-## Steps for configuration of the gluu server for IDP Login using Passport.js
+## Steps for configuring the Gluu Server for inbound SAML IDP login using Passport.js
 
 During installation of the Gluu Server select `yes` to install Passport.js when prompted.
 
