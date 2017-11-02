@@ -66,4 +66,4 @@ In above snippet replace "idp1" with the name of IDP for which IDP configuration
 		- `familyName` is last name of user
 
 		
->After completing gluu server configuration we need to configure gluu's passport server As well. Follow [Passport Server Configurations](./Passport-Server-Configurations.md) for that.
+>After completing gluu server configuration we need to configure gluu's passport server As well. Follow [Passport Server Configurations](https://github.com/GluuFederation/gluu-passport/wiki/Passport-Server-Configurations) for that.
