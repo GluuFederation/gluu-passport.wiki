@@ -41,7 +41,7 @@ If not, then interception script will create a new user with the required detail
 #### Base configuration for the Gluu Server.
 To use IDP Login using Passport.js we need to perform some changes to gluu serve's configurations.
 
-######configuration of gluu server include following steps.
+###### configuration of gluu server include following steps.
 
 1) Add/update passport strategy for [IDP MultiAuthn interception script](https://github.com/GluuFederation/oxAuth/blob/evolveip/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py).
 1) Enable passport strategy
