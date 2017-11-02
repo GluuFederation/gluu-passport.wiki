@@ -39,9 +39,8 @@ If not, then interception script will create a new user with the required detail
 # Configurations for saml strategy.
 
 #### Base configuration for the Gluu Server.
-To use IDP Login using Passport.js we need to perform some changes to gluu serve's configurations.
 
-###### configuration of gluu server include following steps.
+To use IDP Login using Passport.js we need to perform some changes to Gluu Server's configurations.
 
 1) Add/update passport strategy for [IDP MultiAuthn interception script](https://github.com/GluuFederation/oxAuth/blob/evolveip/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py).
 1) Enable passport strategy
@@ -49,8 +48,6 @@ To use IDP Login using Passport.js we need to perform some changes to gluu serve
 1) configurations for passport server.
 
 >Check configuration of [gluu server page](https://github.com/GluuFederation/gluu-passport/wiki/configuration-for-the-Gluu-Server) for detailed instructions. 
-
-
 
 #### SP Configuration.
 
