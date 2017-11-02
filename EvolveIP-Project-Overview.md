@@ -1,12 +1,10 @@
-#Welcome to the gluu-passport wiki!
+# Welcome to the EvolveIP Gluu Passport wiki!
 
-This wiki is about **Login using Passport.js** In this wiki you will be able to know what is IDP Login using Passport, how to configure gluu server to use it and how it works.
+This wiki details our project to enable **inbound SAML login using Passport.js**. 
 
-Details
----
-We have divided This wiki into pages to reduce the complexity of documentation.
+## Details
 
-It has mainly 4 parts   
+We have divided the wiki into the following pages:         
 
 1) [Introduction (main page)](https://github.com/GluuFederation/gluu-passport/wiki/Passport-Inbound-SSO)
 1) [How to configure gluu server](https://github.com/GluuFederation/gluu-passport/wiki/configuration-for-the-Gluu-Server)
