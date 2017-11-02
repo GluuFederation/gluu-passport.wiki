@@ -1,6 +1,6 @@
 #Welcome to the gluu-passport wiki!
 
-This wiki is about **Login using Passport.js** In this wiki you will be able to know what is IDP Login using Passport, how to configure gluu serve to use it and how it works.
+This wiki is about **Login using Passport.js** In this wiki you will be able to know what is IDP Login using Passport, how to configure gluu server to use it and how it works.
 
 Details
 ---
