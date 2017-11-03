@@ -1,10 +1,12 @@
-## Steps for configuring the Gluu Server for inbound SAML IDP login using Passport.js
+# Configuring the Gluu Server for inbound SAML using Passport.js
 
-During installation of the Gluu Server select `yes` to install Passport.js when prompted.
+## Requirements
+* When you run `setup.py` during installation of your Gluu Server, select `yes` to install Passport.js
 
-1. Navigate to `Configuration` > `Manage Custom Scripts`.
-1. Enable Passport script in `Person Authentication` tab. ![Enable passport](https://github.com/GluuFederation/gluu-passport/blob/master/img/passport/enable-passport.png)
-1. We need to update existing script with [IDP MultiAuthn interception script](https://github.com/GluuFederation/oxAuth/blob/evolveip/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py). so open link and copy script and replace passport script with script in the link. If you do not want to replace current script and add new one You can do That as well.For that you can add passport-inboundSAML as new strategy using oxTrust.Follow this link for details [link](https://github.com/GluuFederation/gluu-passport/wiki/Steps-for-creating--SAML_IDP_MultiAuthn_interception_script).
+## Configuration Steps
+1. Navigate to the `Configuration` > `Manage Custom Scripts` > `Person Authentication` tab.
+1. Enable the `passport` script ![Enable passport](https://github.com/GluuFederation/gluu-passport/blob/master/img/passport/enable-passport.png)
+1. Update the existing script with [IDP MultiAuthn interception script](https://github.com/GluuFederation/oxAuth/blob/evolveip/Server/integrations/idp/IdpMultiAuthnExternalAuthenticator.py). If you do not want to replace the current script, you can add new one. For that you can add passport-inboundSAML as new strategy using oxTrust. Follow this link for details [link](https://github.com/GluuFederation/gluu-passport/wiki/Steps-for-creating--SAML_IDP_MultiAuthn_interception_script).
 1. Click on `update` at the end of the page.![update](https://github.com/GluuFederation/gluu-passport/blob/master/img/passport/auth-update.png)
 1. Enable UMA authorization policy in `UMA authorization policy` tab.![uma-enable](https://github.com/GluuFederation/gluu-passport/blob/master/img/passport/uma-policies.png)
 1. Click on `update`.
