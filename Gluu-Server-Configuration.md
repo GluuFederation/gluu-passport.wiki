@@ -10,27 +10,22 @@
 1. Click on `update` at the end of the page.![update](https://github.com/GluuFederation/gluu-passport/blob/master/img/passport/auth-update.png)
 1. Enable UMA authorization policy in `UMA authorization policy` tab.![uma-enable](https://github.com/GluuFederation/gluu-passport/blob/master/img/passport/uma-policies.png)
 1. Click on `update`.
-1. To set the strategies navigate to `Configuration` > `Manage Authentication` > `Default Authenticaion`
-1. Click on `Passport Authentication Method` tab and `Passport Support` to enabled.![enable-authentication](https://github.com/GluuFederation/gluu-passport/blob/master/img/passport/enable-authentication.png)
-1. Add configuration json file `passport-saml-config.json` containing IDP information in `/etc/gluu/conf`
-1. Once the configuration and settings have been entered, restart the passport service or Gluu Server by following the below instructions:
-    
-    a. Login to chroot.
-    
-    b. Enter the following command to stop: `service passport stop`
-    
-    c. Enter the following command to start: `service passport start`
+1. Optional: To make passport the default authentication workflow, navigate to `Configuration` > `Manage Authentication` > `Default Authenticaion` Click on `Passport Authentication Method` tab and `Passport Support` to enabled.![enable-authentication](https://github.com/GluuFederation/gluu-passport/blob/master/img/passport/enable-authentication.png)
+1. Add configuration JSON file `passport-saml-config.json` containing IDP information in `/etc/gluu/conf`
+1. Once the configuration and settings have been entered, restart the passport service :
 
-!!! Warning
-	Strategies names and field names are case sensitive.
+```  
+  # service passport stop
+  # service passport start
+```
+#### Onboarding a new IDP
 
-#### Onboarding new IDP's.
-
-Add new IDP Configuration in /etc/gluu/conf/passport-saml-config.json file. A sample of IDP Configuration is given below:
+Add new IDP Configuration in the `/etc/gluu/conf/passport-saml-config.json` file. A sample of IDP Configuration is given below:
 
 ```json
 {"idp1": {"entryPoint": "https://dev1.gluu.org/idp/profile/SAML2/POST/SSO",
                 "issuer": "urn:test:example",
+                "cert": "<too long to paste in here...>",
                 "identifierFormat": "urn:oasis:names:tc:SAML:2.0:nameid-format:transient",
                 "authnRequestBinding": "HTTP-POST",
                 "additionalAuthorizeParams": "{ providerId: 'test' }",
@@ -48,11 +43,8 @@ Add new IDP Configuration in /etc/gluu/conf/passport-saml-config.json file. A sa
         }
 }
 ```
-
-In above snippet replace "idp1" with the name of IDP for which IDP configuration needed to be added. It has following keys:
-		
-		- `entryPoint` is mandatory field which is identity provider entry point is the address to authenticate through SAML SSO. 
-		- `issuer` is mandatory field which is issuer string supply to identity provider.
+		- `entryPoint` REQUIRED. SAML SSO profile endpoint 
+		- `issuer` Preferably the entityID of the IDP
 		- `identifierFormat` if true, name identifier format to request from identity provider.
 		- `authnRequestBinding` if set to HTTP-POST, will request authentication from IDP via HTTP POST binding, otherwise defaults to HTTP Redirect.
 		- `additionalAuthorizeParams` dictionary of additional query params to add to 'authorize' requests.
