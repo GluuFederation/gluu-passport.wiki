@@ -1,4 +1,4 @@
-# Welcome to the EvolveIP Gluu Passport wiki!
+# Inbound SSO 
 
 This wiki details our project to enable **inbound SAML login using Passport.js**. 
 
