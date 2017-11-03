@@ -43,6 +43,7 @@ Add new IDP Configuration in the `/etc/gluu/conf/passport-saml-config.json` file
         }
 }
 ```
+                - The key is what you will use to identify this idp when you call the OpenID Connect `authorize` endpoint
 		- `entryPoint` REQUIRED. SAML SSO profile endpoint 
 		- `issuer` Preferably the entityID of the IDP
 		- `identifierFormat` if true, name identifier format to request from identity provider.
