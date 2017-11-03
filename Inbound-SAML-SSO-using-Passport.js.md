@@ -1,4 +1,4 @@
-# Inbound SSO 
+# Inbound SAML SSO using Passport.js
 
 This wiki details our project to enable **inbound SAML login using Passport.js**. 
 
