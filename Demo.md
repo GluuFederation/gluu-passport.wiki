@@ -10,7 +10,7 @@
 ### Steps
 
 1. Clone [project](https://github.com/GluuFederation/evolveip_demo) using git clone 
-1. Register new OIDC client in you gluu server with redirect uri _http://localhost:3000/profile_ and copy clientID and secret.
+1. Register new native OIDC client in you Gluu Server with redirect uri _http://localhost:3000/profile_ and copy clientID and secret.
 1. Open **client-config.json** and file details like openid ClientID Client Secret and hostname
 1. Copy **passport-saml-config.json** which you used in setting up [**Passport Inbound SSO**](https://github.com/GluuFederation/gluu-passport/wiki/Passport-Inbound-SSO) 
 1. Open terminal navigate to project directory
