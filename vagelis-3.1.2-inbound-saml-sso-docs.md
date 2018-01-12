@@ -7,7 +7,7 @@ Inbound SAML scenario enables you to configure your Gluu Server to delegate user
 The Gluu Server supports two main approaches to inbound SAML. Which method to choose depends on how many external IDPs you need to support at once.
 
 ### One external IDP
-_**(TODO: this path isn't tested)**_ If you only need to support one external IDP, i.e. it is a one-off integration, you can use the [SAML interception script](https://github.com/GluuFederation/oxAuth/tree/evolveip/Server/integrations/saml) to send users the the external IDP for authentication.
+If you only need to support one external IDP, i.e. it is a one-off integration, you can use the [SAML interception script](https://github.com/GluuFederation/oxAuth/tree/evolveip/Server/integrations/saml) to send users the the external IDP for authentication.
 
 ### Multiple external IDPs
 If you have a requirement to support many external IDPs and in order to enable the inbound SAML SSO, you should use the Passport module as described in the following sections below.
@@ -23,3 +23,27 @@ The steps for configuring Gluu Server for inbound SAML scenario using Passport.j
 
  ## **Prerequisites**
 A Gluu Server CE 3.1.2 already installed with the Passport module enabled as well. the Passport module is enabled during the setup.py script's phase (for more information please read the installation instructions) _**(TODO: Installation Instructions link is missing)**_
+
+## ****Sequence Diagram****
+_**(TODO: sequence diagram is missing)**_
+1. The user-agent (usually a web browser) calls one of the Gluu Server's endpoints after being redirected there by a remote party, and requests user's personal data. The remote party has an option of providing the target remote IDP name that the user wants to use for authentication. The authentication takes place into the Gluu server using an encapsulated  base64-encoded JSON object in the state url query parameter of the OpenID Connect authorization request (for example the JSON may take the following form: `base64({"salt":"<SALTVALUE>",provider":"<idp_name>"});` _**(TODO: is this valid)**_
+
+2. As a session for the user doesn't exist in the Gluu Server, the user-agent is redirected to the oxAuth component for authentication. This triggers the SAML Multi-IDP Authentication script; depending on how it was called, the script either retrieves the target IDP's name from the state parameter, or just presents an IDP selection page to the user, waiting for him to select an IDP
+
+3. The script calls the Gluu Server's passport module requesting a JWT token
+
+4. The passport module generates a JWT token and returns it back to the Gluu Server
+
+5. The script constructs an URL which the passport module will need in order the delegate user's authentication to the selected IDP
+
+6. The script makes a request to the Gluu Server's passport module including the JWT token, and initiates the authentication flow
+
+7. The passport module redirects the user to the specified external SAML IDP
+
+8. After successful user authentication, the IDP calls back the passport module, and passes the SAML response with user's personal data to it
+
+9. The passport module will redirect back to the Gluu Server transferring the user's details and the access token as well
+
+10. The multiauthn interception script will check if the user exists in the Gluu's OpenLDAP server as follows:
+a. If the user exists then the user will be logged into the system.
+b. If the user does not exist, the interception script will create first a new user in the Gluu OpenLDAP server and afterwards, it will log the user into the system.
