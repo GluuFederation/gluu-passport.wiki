@@ -56,7 +56,7 @@ Then follow the next steps:
 
 1. Navigate to Configuration > Manage Custom Scripts;
 2. In the Person Authentication tab, find and enable the existing Passport script;
-
+![passport-web-setup](https://www.screencast.com/t/7yTzXt3a)
 
 3. Update the existing content in the Script field with the IDP MultiAuthn interception script;
 !!! Note Rather than replacing the existing script, you can also add a new strategy by scrolling to the bottom of the page.
