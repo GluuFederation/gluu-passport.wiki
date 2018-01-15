@@ -109,3 +109,38 @@ Alternatively, you can follow some steps being provided in this section in case 
 > !!! Note: the acquisition of those pages is required only if they are not already present under the `/opt/gluu/jetty/oxauth/custom/pages/auth/passport/` directory out of the box. Otherwise you can proceed straight to the step of verifying and editing (if necessary) the `passportpostlogin.xhtml` page as described below.
 
 First, the Passport-SAML custom login page(s) must be installed. These will provide extended functionality in comparison with the default passport module's login page that is pre-packaged with the server instance. The defaut behaviour includes the ability to select remote IDPs following user's demands for authentication purposes.
+
+1. Acquire full [full set of files](https://github.com/GluuFederation/oxAuth/tree/evolveip/Server/src/main/webapp/auth/passport) constituting the page from oxAuth repo and place it under the `/opt/gluu/jetty/oxauth/custom/pages/auth/passport/` directory, creating underlying directory structure as needed, then set proper permissions for the new tree:
+
+```
+# yum -y install svn ("# apt-get install svn" for Debian/Ubuntu distros)
+# mkdir -p /opt/gluu/jetty/oxauth/custom/pages/auth/
+# cd /opt/gluu/jetty/oxauth/custom/pages/auth/
+# svn checkout https://github.com/GluuFederation/oxAuth/branches/evolveip/Server/src/main/webapp/auth/passport
+# rm -rf passport/.svn/
+# chown -R jetty:jetty /opt/gluu/jetty/oxauth/custom/
+```
+
+2. Open the just acquired `/opt/gluu/jetty/oxauth/custom/pages/auth/passport/passportpostlogin.xhtml` file for editing and make sure that around line #48 it contains instruction provide below:
+
+`var userObj = JSON.parse(userQueryString);`
+
+In case it contains next on instead
+
+`var userObj = JSON.parse(userQueryString.substring(0, userQueryString.indexOf('}') + 1));`
+
+..it needs to be edited accordingly.
+
+In the same file, check instruction around line #53, and make sure it looks like
+
+`document.getElementById('loginForm')["loginForm:provider"].value = userObj.provider['_'];`
+
+..and **NOT **like
+
+`document.getElementById('loginForm')["loginForm:provider"].value = userObj.provider;`
+
+3. Restart `passport` and `oxauth` services:
+```
+# service passport restart
+# service oxauth restart
+```
