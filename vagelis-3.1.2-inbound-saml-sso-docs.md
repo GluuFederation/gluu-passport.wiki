@@ -48,7 +48,7 @@ _**(TODO: sequence diagram is missing and following steps may need to be revised
 a. If the user exists then the user will be logged into the system.
 b. If the user does not exist, the interception script will create first a new user in the Gluu OpenLDAP server and afterwards, it will log the user into the system.
 
-## **Enable Passport.js framework in Gluu**
+## **Enable passport module in Gluu**
 
 Make sure you have deployed Passport.js during installation of your Gluu Server.
 
