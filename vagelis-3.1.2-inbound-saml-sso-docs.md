@@ -47,3 +47,22 @@ _**(TODO: sequence diagram is missing and following steps may need to be revised
 10. The multiauthn interception script will check if the user exists in the Gluu's OpenLDAP server as follows:
 a. If the user exists then the user will be logged into the system.
 b. If the user does not exist, the interception script will create first a new user in the Gluu OpenLDAP server and afterwards, it will log the user into the system.
+
+## **Enable Passport.js framework in Gluu**
+
+Make sure you have deployed Passport.js during installation of your Gluu Server.
+
+Then follow the next steps:
+
+1. Navigate to Configuration > Manage Custom Scripts;
+2. In the Person Authentication tab, find and enable the existing Passport script;
+3. Update the existing content in the Script field with the IDP MultiAuthn interception script;
+!!! Note Rather than replacing the existing script, you can also add a new strategy by scrolling to the bottom of the page.
+
+4. Click on update at the end of the page.
+5. Now navigate to Configuration > Manage Authentication > Passport Authentication Method
+6. Select "Enabled" from Passport Support drop-down list;
+7. Once the configuration and settings have been entered, restart the passport service by following the below instructions:
+  7.1. Login to chroot.
+  7.2. Enter the following command to stop: service passport stop
+  7.3. Enter the following command to start: service passport start
