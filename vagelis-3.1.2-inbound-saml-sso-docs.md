@@ -84,6 +84,28 @@ _**(TODO: add image passport_auth_method_03.png)**_
     
 ## Configure passport module
 
-Starting with the Gluu Server CE 3.1.2 version, any instances installed with the passport component's Passport-SAML authentication strategy is now an internal part of the package. Therefore it shouldn't require fetching any additional components from the repositories as it did before. Please proceed straight to [configuring trust relationships with your external IDP(s)](https://github.com/GluuFederation/Inbound-SAML-Demo/wiki/3.1.2-inbound-SAML-SSO-instructions#configure-trust-relationships-with-external-idps) in order to finalize the configuration, then [testing the resulting setup](https://github.com/GluuFederation/Inbound-SAML-Demo/wiki/3.1.2-inbound-SAML-SSO-instructions#testing-the-resulting-setup). You may also need to follow some steps being provided in this section in case you want either to re-initialize the passport modules's configuration or just customize its flows.
+Starting with the Gluu Server CE 3.1.2 version, any instances installed with the passport component's Passport-SAML authentication strategy is now an internal part of the package. Therefore it shouldn't require fetching any additional components from the repositories as it did before. Please proceed straight to [configuring trust relationships with your external IDP(s)](https://github.com/GluuFederation/Inbound-SAML-Demo/wiki/3.1.2-inbound-SAML-SSO-instructions#configure-trust-relationships-with-external-idps) section in order to finalize the configuration, and then [testing the resulting setup](https://github.com/GluuFederation/Inbound-SAML-Demo/wiki/3.1.2-inbound-SAML-SSO-instructions#testing-the-resulting-setup). 
 
-The auto-deployment script which is described below can be used for re-initializating the passport server. Please note that the script will override all the changes and will replace all of your customized files with the latest source code from repositories. For manual customizations its configuration files located under `/opt/gluu/node/passport/` may be modified.
+Alternatively, you can follow some steps being provided in this section in case you want either to re-initialize the passport modules's configuration or just customize its flows. More specifically, the auto-deployment script which is described below can be used for re-initializating the passport server. Please note that the script will override all the changes and will replace all of your customized files with the latest source code from repositories. For manual customizations its configuration files located under `/opt/gluu/node/passport/` may be modified.
+
+### Initialization with setup script
+
+1. Download or clone the [Github repo](https://github.com/GluuFederation/Inbound-SAML-Demo)
+
+2. Copy "setup-script" directory inside Gluu Server's chroot container: `# cp -a <path to downloaded repo>/setup-script /opt/gluu-server-3.1.2/root/`
+
+3. Move into Gluu Server's container: `# service gluu-server-3.1.2 login`
+
+4. Navigate inside the "setup-script" directory: `# cd ~/setup-script`
+
+5. Run `passport-setup.py` script (it may take some time depending on your Internet connection speed and machine hardware as it involves initialization of node.js environment as well)
+
+6. Follow script's instructions to restart `passport `and `oxauth `services inside container (as another option, the main Gluu Server service may be restarted from outside of it)
+
+7. You might need to run `# chown node:node -R /opt/gluu/node/passport/ `after script will finish executing to restore appropriate file system's permissions.
+
+## Deployment of custom login page(s)
+
+> !!! Note: the acquisition of those pages is required only if they are not already present under the `/opt/gluu/jetty/oxauth/custom/pages/auth/passport/` directory out of the box. Otherwise you can proceed straight to the step of verifying and editing (if necessary) the `passportpostlogin.xhtml` page as described below.
+
+First, the Passport-SAML custom login page(s) must be installed. These will provide extended functionality in comparison with the default passport module's login page that is pre-packaged with the server instance. The defaut behaviour includes the ability to select remote IDPs following user's demands for authentication purposes.
