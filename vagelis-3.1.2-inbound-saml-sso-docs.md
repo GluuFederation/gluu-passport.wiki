@@ -1,4 +1,4 @@
-# **Inbound SAML authentication scenario using Passport.js**
+# **Inbound SAML authentication scenario using the passport module**
 
 ## **Overview**
 
