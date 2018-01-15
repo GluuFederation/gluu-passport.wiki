@@ -18,6 +18,7 @@ The steps for configuring Gluu Server for inbound SAML scenario using Passport.j
 
 1. [Enable passport module in Gluu](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#enable-passport-module-in-gluu)
 2. [Configure passport module](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-passport-module)
+3. [Deployment of custom login pages](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#deployment-of-custom-login-pages)
 
 > !!! NOTE: Previous versions of the Gluu Server relied on Asimba for inbound SAML authentication scenarios. Documentation on setups based on Asimba can still be found here. As of now, for setups utilizing the most recent Gluu CE packages it's recommended to use Passport.js for implementing it.
 
@@ -110,7 +111,7 @@ Alternatively, you can follow some steps being provided in this section in case 
 
 First, the Passport-SAML custom login page(s) must be installed. These will provide extended functionality in comparison with the default passport module's login page that is pre-packaged with the server instance. The defaut behaviour includes the ability to select remote IDPs following user's demands for authentication purposes.
 
-1. Acquire full [full set of files](https://github.com/GluuFederation/oxAuth/tree/evolveip/Server/src/main/webapp/auth/passport) constituting the page from oxAuth repo and place it under the `/opt/gluu/jetty/oxauth/custom/pages/auth/passport/` directory, creating underlying directory structure as needed, then set proper permissions for the new tree:
+1. Acquire the [full set of files](https://github.com/GluuFederation/oxAuth/tree/evolveip/Server/src/main/webapp/auth/passport) from the oxAuth repository and place it under the `/opt/gluu/jetty/oxauth/custom/pages/auth/passport/` directory. Then create the underlying directory structure as required, ad finally set the proper permissions for the new tree:
 
 ```
 # yum -y install svn ("# apt-get install svn" for Debian/Ubuntu distros)
@@ -121,26 +122,25 @@ First, the Passport-SAML custom login page(s) must be installed. These will prov
 # chown -R jetty:jetty /opt/gluu/jetty/oxauth/custom/
 ```
 
-2. Open the just acquired `/opt/gluu/jetty/oxauth/custom/pages/auth/passport/passportpostlogin.xhtml` file for editing and make sure that around line #48 it contains instruction provide below:
+2. Open the `/opt/gluu/jetty/oxauth/custom/pages/auth/passport/passportpostlogin.xhtml` file for editing, and make sure that the line #48 contains the following instruction as below:
 
 `var userObj = JSON.parse(userQueryString);`
 
-In case it contains next on instead
+Then replace it with the following instruction:
 
 `var userObj = JSON.parse(userQueryString.substring(0, userQueryString.indexOf('}') + 1));`
 
-..it needs to be edited accordingly.
-
-In the same file, check instruction around line #53, and make sure it looks like
+In the same file, also check the instruction in line #53, and make sure that it looks like:
 
 `document.getElementById('loginForm')["loginForm:provider"].value = userObj.provider['_'];`
 
-..and **NOT **like
+..and **NOT **like:
 
 `document.getElementById('loginForm')["loginForm:provider"].value = userObj.provider;`
 
-3. Restart `passport` and `oxauth` services:
+3. Finally restart the `passport` and `oxauth` services:
 ```
 # service passport restart
 # service oxauth restart
 ```
+> !!! NOTE: In case that the passport is not available as service you can also restart the gluu server service
