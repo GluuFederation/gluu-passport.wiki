@@ -63,6 +63,12 @@ Then follow the next steps:
 5. Now navigate to Configuration > Manage Authentication > Passport Authentication Method
 6. Select "Enabled" from Passport Support drop-down list;
 7. Once the configuration and settings have been entered, restart the passport service by following the below instructions:
-  7.1. Login to chroot.
-  7.2. Enter the following command to stop: service passport stop
-  7.3. Enter the following command to start: service passport start
+
+    7.1. Login to chroot.
+
+    7.2. Enter the following command to stop: service passport stop
+
+    7.3. Enter the following command to start: service passport start
+
+> !!! NOTE: In case that the passport is not available as service you can also restart the gluu server service
+    
