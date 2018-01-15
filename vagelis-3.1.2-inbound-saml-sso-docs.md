@@ -16,8 +16,8 @@ Post-authentication, if a local account doesn't already exist for an user, the s
 
 The steps for configuring Gluu Server for inbound SAML scenario using Passport.js are as follows:
 
-1. [Enable Passport.js framework in Gluu](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#enable-passportjs-framework-in-gluu)
-2. [Configure Passport.js](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-passportjs)
+1. [Enable passport module in Gluu](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#enable-passport-module-in-gluu)
+2. [Configure passport module](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-passport-module)
 
 > !!! NOTE: Previous versions of the Gluu Server relied on Asimba for inbound SAML authentication scenarios. Documentation on setups based on Asimba can still be found here. As of now, for setups utilizing the most recent Gluu CE packages it's recommended to use Passport.js for implementing it.
 
@@ -82,3 +82,8 @@ _**(TODO: add image passport_auth_method_03.png)**_
 
 > !!! NOTE: In case that the passport is not available as service you can also restart the gluu server service
     
+## Configure passport module
+
+Starting with the Gluu Server CE 3.1.2 version, any instances installed with the passport component's Passport-SAML authentication strategy is now an internal part of the package. Therefore it shouldn't require fetching any additional components from the repositories as it did before. Please proceed straight to [configuring trust relationships with your external IDP(s)](https://github.com/GluuFederation/Inbound-SAML-Demo/wiki/3.1.2-inbound-SAML-SSO-instructions#configure-trust-relationships-with-external-idps) in order to finalize the configuration, then [testing the resulting setup](https://github.com/GluuFederation/Inbound-SAML-Demo/wiki/3.1.2-inbound-SAML-SSO-instructions#testing-the-resulting-setup). You may also need to follow some steps being provided in this section in case you want either to re-initialize the passport modules's configuration or just customize its flows.
+
+The auto-deployment script which is described below can be used for re-initializating the passport server. Please note that the script will override all the changes and will replace all of your customized files with the latest source code from repositories. For manual customizations its configuration files located under `/opt/gluu/node/passport/` may be modified.
