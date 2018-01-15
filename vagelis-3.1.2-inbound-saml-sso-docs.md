@@ -54,23 +54,31 @@ Make sure you have deployed Passport.js during installation of your Gluu Server.
 
 Then follow the next steps:
 
-1. Navigate to Configuration > Manage Custom Scripts;
-2. In the Person Authentication tab, find and enable the existing Passport script;
-![passport-web-setup](https://www.screencast.com/t/7yTzXt3a)
+1. Navigate to `Configuration `> `Manage Custom Scripts`;
+2. In the `Person Authentication` tab, find and enable the existing Passport script;
 
-3. Update the existing content in the Script field with the IDP MultiAuthn interception script;
-!!! Note Rather than replacing the existing script, you can also add a new strategy by scrolling to the bottom of the page.
+_**(TODO: add image enable_passport_01.png)**_
 
-4. Click on update at the end of the page.
-5. Now navigate to Configuration > Manage Authentication > Passport Authentication Method
-6. Select "Enabled" from Passport Support drop-down list;
+3. Update the existing content in the Script field with the [ IDP MultiAuthn interception script](https://github.com/GluuFederation/oxAuth/blob/master/Server/integrations/passport/PassportExternalAuthenticator.py)
+
+> !!! Note Rather than replacing the existing script, you can also add a new strategy by scrolling to the bottom of the page.
+
+4. Click on `update `at the end of the page.
+
+_**(TODO: add image update_passport_02.png)**_
+
+5. Now navigate to `Configuration `>` Manage Authentication` > `Passport Authentication Method`
+6. Select "Enabled" from `Passport Support` drop-down list;****
+
+_**(TODO: add image passport_auth_method_03.png)**_
+
 7. Once the configuration and settings have been entered, restart the passport service by following the below instructions:
 
     7.1. Login to chroot.
 
-    7.2. Enter the following command to stop: service passport stop
+    7.2. Enter the following command to stop: `service passport stop`
 
-    7.3. Enter the following command to start: service passport start
+    7.3. Enter the following command to start: `service passport start`
 
 > !!! NOTE: In case that the passport is not available as service you can also restart the gluu server service
     
