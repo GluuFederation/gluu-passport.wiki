@@ -158,3 +158,67 @@ In order to make your passport module setup aware of any external IDPs so as you
 
 Certificates used in this file must be in PEM (base64-encoded) format with "BEGIN" and "END" separators stripped, and must not contain any kind of line break characters (new line, carriage return, space etc) Next command may be used to transform an existing X.509, PEM-encoded certificate into text of required format: `# cat ~/your_cert.crt | grep -v '^---' | tr -d '\n'`
 
+```
+{"idp1": {"entryPoint": "https://idp.example.com/idp/profile/SAML2/POST/SSO",
+                "issuer": "urn:test:example",
+                "identifierFormat": "urn:oasis:names:tc:SAML:2.0:nameid-format:transient",
+                "authnRequestBinding": "HTTP-POST",
+                "additionalAuthorizeParams": "<Some additinal params json>",
+                "skipRequestCompression": "true",
+                "logo_img":"{Provider Logo url #1}",
+                "enable":"true",
+                "cert":"MIIDbDCCAlQCCQCuwqx2PNP...........YsMw==",
+                "reverseMapping": {
+                        "email" : "email",
+                        "username": "urn:oid:0.9.2342.19200300.100.1.1",
+                        "displayName": "urn:oid:2.16.840.1.113730.3.1.241",
+                        "id":  "urn:oid:0.9.2342.19200300.100.1.1",
+                        "name": "urn:oid:2.5.4.42",
+                        "givenName": "urn:oid:2.5.4.42",
+                        "familyName": "urn:oid:2.5.4.4",
+                        "provider" :"issuer"
+                }
+        },
+ "idp2":{"entryPoint": "https://idp2.example.com/idp/profile/SAML2/POST/SSO",
+                        "issuer": "urn:test2:example",
+                        "identifierFormat": "urn:oasis:names:tc:SAML:2.0:nameid-format:transient",
+                        "authnRequestBinding": "HTTP-POST",
+                        "additionalAuthorizeParams": "<Some additinal params json>",
+                        "skipRequestCompression": "true",
+                        "logo_img":"{Provider Logo url #1}",
+                        "enable":"true",
+                        "cert":"AVDVfsgsdafkmiaAFJiasdfmpaf...........YsMw==",
+                        "reverseMapping": {
+                                "email" : "email",
+                                "username": "urn:oid:0.9.2342.19200300.100.1.1",
+                                "displayName": "urn:oid:2.16.840.1.113730.3.1.241",
+                                "id":  "urn:oid:0.9.2342.19200300.100.1.1",
+                                "name": "urn:oid:2.5.4.42",
+                                "givenName": "urn:oid:2.5.4.42",
+                                "familyName": "urn:oid:2.5.4.4",
+                                "provider" :"issuer"
+                        }
+                }       
+}
+```
+> !!! Note All the given parameters are mandatory and must be included in the file; an empty string value can be used in cases when some of them are not required in a specific setup
+
+Placeholder urls like `https://idp.example.com` must be replaced with the url of corresponding actual remote IDPs. Role of each property in the object is clarified below:
+
+* `entryPoint` - IDP's entry point, an url of endpoint to which SAML request must be addressed
+* `issuer` - string specifying `entityid` which Passport.js must use to represent itself in SAML requests sent to this IDP (thus it allows to use different `entityid` for each of registered IDPs, if needed)
+* `identifierFormat` - name identifier's format to request from IDP
+* `authnRequestBinding` - if set to "HTTP-POST", will request authentication from IDP via HTTP POST binding, otherwise defaults to HTTP Redirect.
+* `additionalAuthorizeParams` - dictionary of additional query params to add to 'authorize' requests.
+* `skipRequestCompression` - if set to "true", the SAML request from the service provider won't be compressed.
+* `logo_img` - url pointing to logo this IDP should be represented with at Gluu's Passport login page.
+* `enable` - if set to "true" this IDP is allowed to be used by users trying to become authenticated at this Gluu Server instance.
+* `cert` - IDP's public PEM-encoded X.509 certificate with `BEGIN CERTIFICATE` and `END CERTIFICATE` tag lines stripped and all line breaking characters ("\n", "\r") removed.
+* `reverseMapping` - an embedded JSON object defining how SAML attributes' names show be mapped to attributes used internally by Passport.js server:
+    * `email` is the user email
+    * `username` is username (uid) of user
+    * `displayName` is Display Name of user
+    * `id` is userid of user.
+    * `name` is full name of user
+    * `givenName` is the first name of user
+    * `familyName` is the last name of user
