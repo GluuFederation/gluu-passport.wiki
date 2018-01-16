@@ -27,11 +27,11 @@ The steps for configuring Gluu Server for inbound SAML scenario using Passport.j
 > !!! NOTE: Previous versions of the Gluu Server relied on Asimba for inbound SAML authentication scenarios. Documentation on setups based on Asimba can still be found here. As of now, for setups utilizing the most recent Gluu CE packages it's recommended to use Passport.js for implementing it.
 
  ## **Prerequisites**
-A Gluu Server CE 3.1.2 already installed with the Passport module enabled as well. the Passport module is enabled during the setup.py script's phase (for more information please read the installation instructions) _**(TODO: Installation Instructions link is missing)**_
+A Gluu Server CE 3.1.2 already installed with the Passport module enabled as well. the Passport module is enabled during the setup.py script's phase.
 
 ## ****Sequence Diagram****
-_**(TODO: sequence diagram is missing and following steps may need to be revised)**_
-1. The user-agent (usually a web browser) calls one of the Gluu Server's endpoints after being redirected there by a remote party, and requests user's personal data. The remote party has an option of providing the target remote IDP name that the user wants to use for authentication. The authentication takes place into the Gluu server using an encapsulated  base64-encoded JSON object in the state url query parameter of the OpenID Connect authorization request (for example the JSON may take the following form: `base64({"salt":"<SALTVALUE>",provider":"<idp_name>"});` _**(TODO: is this valid)**_
+![](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.2/3.1.2/source/img/user-authn/passport/passport-sequence-diagram.png)
+1. The user-agent (usually a web browser) calls one of the Gluu Server's endpoints after being redirected there by a remote party, and requests user's personal data. The remote party has an option of providing the target remote IDP name that the user wants to use for authentication. The authentication takes place into the Gluu server using an encapsulated  base64-encoded JSON object in the state url query parameter of the OpenID Connect authorization request (for example the JSON may take the following form: `base64({"salt":"<SALTVALUE>",provider":"<idp_name>"});` 
 
 2. As a session for the user doesn't exist in the Gluu Server, the user-agent is redirected to the oxAuth component for authentication. This triggers the SAML Multi-IDP Authentication script; depending on how it was called, the script either retrieves the target IDP's name from the state parameter, or just presents an IDP selection page to the user, waiting for him to select an IDP
 
