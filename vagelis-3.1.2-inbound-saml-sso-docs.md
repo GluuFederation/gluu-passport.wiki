@@ -26,10 +26,10 @@ The steps for configuring Gluu Server for inbound SAML scenario using Passport.j
 
 > !!! NOTE: Previous versions of the Gluu Server relied on Asimba for inbound SAML authentication scenarios. Documentation on setups based on Asimba can still be found here. As of now, for setups utilizing the most recent Gluu CE packages it's recommended to use Passport.js for implementing it.
 
- ## **Prerequisites**
+ ## Prerequisites
 A Gluu Server CE 3.1.2 already installed with the Passport module enabled as well. the Passport module is enabled during the setup.py script's phase.
 
-## ****Sequence Diagram****
+## Sequence Diagram
 ![](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.2/3.1.2/source/img/user-authn/passport/passport-sequence-diagram.png)
 1. The user-agent (usually a web browser) calls one of the Gluu Server's endpoints after being redirected there by a remote party, and requests user's personal data. The remote party has an option of providing the target remote IDP name that the user wants to use for authentication. The authentication takes place into the Gluu server using an encapsulated  base64-encoded JSON object in the state url query parameter of the OpenID Connect authorization request (for example the JSON may take the following form: `base64({"salt":"<SALTVALUE>",provider":"<idp_name>"});` 
 
@@ -49,7 +49,7 @@ A Gluu Server CE 3.1.2 already installed with the Passport module enabled as wel
 
 9. The passport module will redirect back to the Gluu Server transferring the user's details and the access token as well
 
-10. The multiauthn interception script will check if the user exists in the Gluu's OpenLDAP server as follows:
+10. The interception script will check if the user exists in Gluu's OpenLDAP server as follows:
 a. If the user exists then the user will be logged into the system.
 b. If the user does not exist, the interception script will create first a new user in the Gluu OpenLDAP server and afterwards, it will log the user into the system.
 
@@ -62,7 +62,7 @@ Then follow the next steps:
 1. Navigate to `Configuration `> `Manage Custom Scripts`;
 2. In the `Person Authentication` tab, find and enable the existing Passport script;
 
-![](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.2/3.1.2/source/img/user-authn/passport/enable_passport_01.png)
+![enable-passport](../img/user-authn/passport/enable_passport_01.png)
 
 3. Update the existing content in the Script field with the [ IDP MultiAuthn interception script](https://github.com/GluuFederation/oxAuth/blob/master/Server/integrations/passport/PassportExternalAuthenticator.py)
 
