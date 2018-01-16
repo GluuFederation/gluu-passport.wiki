@@ -369,3 +369,15 @@ If you do not have any concerns for publicly displaying sensitive information ab
 ### Subdomain / folder discovery
 
 If you provide to your customers or partners, dedicated space in your domain, for instance `https://customer1.mydomain.com` or `https://mydomain.com/customer1`, then you can perform discovery in this way too. When a user tries to access any protected resources inside their territory, then you know where to send them for authentication as well.
+
+### Troubleshooting tooltips
+
+In case there are issues while executing the flow, please make sure that the next requirements are already met:
+
+1. Make sure that the time is synchronized between all the machines that participate into the flow (NTP is the way to go). When clocks are out of sync, it's known to cause a hard to troubleshoot state of an "infinite loop" (non-ending redirection for a given set of pages).
+
+2. Make sure that the `uid` and `mail` attributes (sent by the remote IDP) do not match any corresponding attributes of any other user entry that already exists in the Gluu server instance (where Passport-SAML script is running). By default, the OpenLDAP requires both of these attributes to stay unique considering each user entry.
+
+3. Some IDPs may choose to encrypt assertions in their SAML responses in a way that the Passport module is not able to understand. In case of any such issues with the flow (especially the ones following the reception of SAML response from remote IDP by the passport module) try to disable the assertion encryption in IDP level in order to verify whether this is the cause of it (the response will still normally being passed over the encrypted channel via the SSL/TLS).
+
+4. The passport module keeps its logs into the `/opt/gluu/node/passport/server/logs/` directory. These files can be investigated for error traces and clues and for further analysis.
