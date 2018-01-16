@@ -240,3 +240,30 @@ The actual process of creating the trust will differ among the IDP implementatio
 A simple test for any Passport authentication scenario, can be done by composing an OpenID Connect authorization request URL and by triggering the corresponding custom authentication script in your Gluu Server. For Passport-SAML scenarios, the Gluu team proudly presents the "Proxy-client" Demo app which is described below in this section.
 
 The special composition of the `state` URL query parameter allows any OpenID Connect-enabled applications to be able to enforce a Passport-SAML strategy. Such a strategy will use a specific IDP for the current user by pre-selecting it in advance.
+
+### Testing with the Demo app
+
+`Proxy-client` is demo node.js application developed by Gluu team to test Inbound SAML scenario powered by Passport.js The project requires the latest version of node.js to be installed on the machine where the app will be running.
+
+Steps to configure it are provided below:
+
+1. Download the [project's files](https://github.com/GluuFederation/Inbound-SAML-Demo) with `# git clone ttps://github.com/GluuFederation/Inbound-SAML-Demo`
+2. Register a new OIDC client at your Gluu Server; next properties must be set as specified below:
+
+    2.1. "Redirect login uri" contains `http://localhost:3000/profile/`
+
+    2.2. "Grant types" contains `authorization_code` and `implicit`
+
+    2.3. "Response types" contains `code` and `id_token`
+
+    2.4. "Client secret" must not be empty
+
+3. Edit `client-config.json` in the app's main directory and submit proper values for `ClientID` (`inum` attribute found among client's properties after it's registered at Gluu Server), `clientSecret`, and `hostname` (FQDN of your Gluu Server host)
+4. Copy the `passport-saml-config.json` which you used when [registering external IdPs for Passport Inbound SSO](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#register-external-idps-with-home-idp)  into Demo app's main directory
+5. In the console make sure Demo app's main directory is the current working directory, then execute following commands:
+
+    5.1. `# npm install`
+
+    5.2. `# node server.js`
+
+6. Using web browser of your choice navigate to `http://localhost:3000` and select one of the IDPs displayed on the page to initiate test flow. Eventually you should be redirected to the chosen IDP following the Inbound SAML flow
