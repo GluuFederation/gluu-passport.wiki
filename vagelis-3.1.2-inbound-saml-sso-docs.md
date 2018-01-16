@@ -234,3 +234,9 @@ The actual process of creating the trust will differ among the IDP implementatio
 > !!! NOTE: The passport module (server) will generate metadata only when all the required data have been provided properly into the `passport-saml-config.json` file
 
 > !!! NOTE: When registering a passport module (server) SP to every remote IDP, you must ensure that at least the `username` and `email` attributes are provided properly by it for each user
+
+## Testing the resulting setup
+
+A simple test for any Passport authentication scenario, can be done by composing an OpenID Connect authorization request URL and by triggering the corresponding custom authentication script in your Gluu Server. For Passport-SAML scenarios, the Gluu team proudly presents the "Proxy-client" Demo app which is described below in this section.
+
+The special composition of the `state` URL query parameter allows any OpenID Connect-enabled applications to be able to enforce a Passport-SAML strategy. Such a strategy will use a specific IDP for the current user by pre-selecting it in advance.
