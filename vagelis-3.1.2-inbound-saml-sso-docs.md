@@ -358,7 +358,7 @@ Email-based discovery, or "identifier-first" login, relies on an email address t
 5. The user is redirected to the composed URL, triggering the Passport Inbound SAML scenario
 6. The passport custom authentication script parses the `state` parameter, restores the id of the IDP for this user, searchrs its configuration into the local `passport-saml-config.json` file and prepares the final SAML request
 
-`Landing page discovery`
+## Landing page discovery
 
 If you do not have any concerns for publicly displaying sensitive information about your IDP partners, then you can present to users a landing page that displays the external IDPs you support. Moreover you can allow users to choose which IDP they want to be used for authentication purposes.
 
