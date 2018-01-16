@@ -20,7 +20,7 @@ The steps for configuring Gluu Server for inbound SAML scenario using Passport.j
 2. [Configure passport module](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-passport-module)
 3. [Deployment of custom login pages](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#deployment-of-custom-login-pages)
 4. [Configure trust relationships with external IDP(s)](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-trust-relationships-with-external-idps)
-5. [Testing the resulting setup](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#)
+5. [Testing the resulting setup](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#testing-the-resulting-setup)
 
 > !!! NOTE: Previous versions of the Gluu Server relied on Asimba for inbound SAML authentication scenarios. Documentation on setups based on Asimba can still be found here. As of now, for setups utilizing the most recent Gluu CE packages it's recommended to use Passport.js for implementing it.
 
