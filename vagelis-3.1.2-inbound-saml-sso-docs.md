@@ -91,19 +91,20 @@ Alternatively, you can follow some steps being provided in this section in case 
 
 ### Initialization with setup script
 
-1. Download or clone the [Github repo](https://github.com/GluuFederation/Inbound-SAML-Demo)
+1. Download or clone the [Github repo](https://github.com/GluuFederation/Inbound-SAML-Demo) project
 
-2. Copy "setup-script" directory inside Gluu Server's chroot container: `# cp -a <path to downloaded repo>/setup-script /opt/gluu-server-3.1.2/root/`
+2. Copy the "setup-script" directory and paste it into the Gluu Server's chroot container: `# cp -a <path to downloaded repo>/setup-script /opt/gluu-server-3.1.2/root/`
 
-3. Move into Gluu Server's container: `# service gluu-server-3.1.2 login`
+3. Go to Gluu Server's container root folder: `# service gluu-server-3.1.2 login`
 
-4. Navigate inside the "setup-script" directory: `# cd ~/setup-script`
+4. Go to "setup-script" directory: `# cd ~/setup-script`
 
-5. Run `passport-setup.py` script (it may take some time depending on your Internet connection speed and machine hardware as it involves initialization of node.js environment as well)
+5. Run the `passport-setup.py` script (it may take some time as it involves the initialization of the node.js environment as well)
 
-6. Follow script's instructions to restart `passport `and `oxauth `services inside container (as another option, the main Gluu Server service may be restarted from outside of it)
+6. Follow the script's instructions in order to restart the `passport `and `oxauth `services 
+> !!! NOTE: In case that the passport is not available as service you can also restart the gluu server service
 
-7. You might need to run `# chown node:node -R /opt/gluu/node/passport/ `after script will finish executing to restore appropriate file system's permissions.
+7. Once the script has finished the execution, you might also need to run the `# chown node:node -R /opt/gluu/node/passport/ `command in order to se the appropriate file system's permissions as well
 
 ## Deployment of custom login page(s)
 
@@ -144,3 +145,16 @@ In the same file, also check the instruction in line #53, and make sure that it 
 # service oxauth restart
 ```
 > !!! NOTE: In case that the passport is not available as service you can also restart the gluu server service
+
+## Configure trust relationships with External IDP(s)
+
+### Register External IDP(s) with home IDP
+
+In order to make your passport module setup aware of any external IDPs so as your users are able to authenticate, some basic information are needed about them. By default the script expects to find this configuration into the `/etc/gluu/conf/passport-saml-config.json` file. Its formatted as a JSON object and each additional IDP is added as an embedded JSON object on itself there. A sample IDP configuration is provided below. After edits are done to this file the `passport` service must be restarted for them to be applied and new metadata to be generated:
+
+`service passport restart`
+
+> !!! Note In most cases, at this point the `passport-saml-config.json` file will be already present in the container. You just need to modify configurations in it as needed. If you'll have to create it manually, make sure "node" user have enough permissions to access it
+
+Certificates used in this file must be in PEM (base64-encoded) format with "BEGIN" and "END" separators stripped, and must not contain any kind of line break characters (new line, carriage return, space etc) Next command may be used to transform an existing X.509, PEM-encoded certificate into text of required format: `# cat ~/your_cert.crt | grep -v '^---' | tr -d '\n'`
+
