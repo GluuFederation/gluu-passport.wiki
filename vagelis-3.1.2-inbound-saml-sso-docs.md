@@ -261,7 +261,7 @@ Steps to configure it are provided below:
     2.4. "Client secret" must not be empty
 
 3. Edit `client-config.json` in the app's main directory and submit proper values for `ClientID` (`inum` attribute found among client's properties after it's registered at Gluu Server), `clientSecret`, and `hostname` (FQDN of your Gluu Server host)
-4. Copy the `passport-saml-config.json` which you used when [registering external IdPs for Passport Inbound SSO](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#register-external-idps-with-home-idp)  into Demo app's main directory
+4. Copy the `passport-saml-config.json` which you used when [registering external IdPs for Passport Inbound SSO](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-trust-relationships-with-external-idps)  into Demo app's main directory
 5. In the console make sure Demo app's main directory is the current working directory, then execute following commands:
 
     5.1. `# npm install`
