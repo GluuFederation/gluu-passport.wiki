@@ -231,7 +231,7 @@ Your passport module (server) will generate the SAML SP metadata for every IDP t
 
 The metadata are published as URLs similar to this `https://<hostname>/passport/auth/meta/idp/<IDP-id-from-passport-saml-config>` format. They can also be found under the `/opt/gluu/node/passport/server/idp-metadata` directory within Gluu's container. Moreover they can also be copied and be uploaded to remote IDPs.
 
-The actual process of creating the trust will differ among the IDP implementations. For example, for cases where a remote IDP is represented by another Gluu Server CE instance, then please consult the documentation page in the next section for more details. In case of any other SAML IDP implementations, then consult their corrsponding documentation too.
+The actual process of creating the trust will differ among the IDP implementations. For example, for cases where a remote IDP is represented by another Gluu Server CE instance, then please consult the relevant [documentation page](https://gluu.org/docs/ce/3.1.2/admin-guide/saml/#create-a-trust-relationship) for more details. In case of any other SAML IDP implementations, then consult their corrsponding documentation too.
 
 > !!! NOTE: The passport module (server) will generate metadata only when all the required data have been provided properly into the `passport-saml-config.json` file
 
@@ -269,3 +269,10 @@ Steps to configure it are provided below:
     5.2. `# node server.js`
 
 6. Using web browser of your choice navigate to `http://localhost:3000` and select one of the IDPs displayed on the page to initiate test flow. Eventually you should be redirected to the chosen IDP following the Inbound SAML flow
+![](https://github.com/GluuFederation/Inbound-SAML-Demo/raw/master/images/demo_1.png)
+7. After login at IDP of your choice you'll be redirected back at your Gluu Server instance where you might be asked to authorize the release of your personal data to the Demo app 
+![](https://github.com/GluuFederation/Inbound-SAML-Demo/raw/master/images/demo_2.png)
+8. After giving your consent to release requested claims you'll be sent back to the Demo app with authorization code it needs to retrieve your personal data
+9. Application will display claims retrieved using the code on its "/profile" page 
+![](https://github.com/GluuFederation/Inbound-SAML-Demo/raw/master/images/demo_3.png)
+Video featuring the Demo app in action can be found [here](https://www.youtube.com/watch?v=ubhDgGU8C8s&feature=youtu.be)
