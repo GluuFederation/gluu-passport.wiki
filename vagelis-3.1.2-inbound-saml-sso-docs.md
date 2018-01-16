@@ -340,3 +340,32 @@ Optionally, instead of composing the authorization URL manually, the following J
 A finalized authorization url may look as shown below:
 
 `https://example.gluu.org/oxauth/authorize?response_type=code+id_token&client_id=%40%215C0B.B148.7E63.326C%210001%21562E.F01E%210008%21664D.7760.0EC3.762D&scope=openid+profile&redirect_uri=https:%2F%2Flocalhost:8080&state=eyJwcm92aWRlciI6ImlkcDEifQ%3D%3D&nonce=S3M3R4nd0M&acr_values=passport`
+
+## Implement discovery (“WAYF”)
+
+The discovery refers to the process of "discovering" where to send the user for authentication (also known as: Where Are You From, or WAYF). There are many ways to perform discovery, but the following three methods are most commonly used in practice.
+
+### Discovery based on supplied email address
+
+Email-based discovery, or "identifier-first" login, relies on an email address to discover where to send an user for authentication. It can be implemented as follows:
+
+1. Users are asked for an email address that is used normally for logging in their home IDP.
+2. The domain name part of the email address is parsed and evaluated; the domain name part is a sub-string of the email address following the "@" character.
+3. Checks if such an IDP is present into the `passport-saml-config.json` file.
+4. If it is found, then a URL (that indicates the SAML authentication request) is composed passing the id of this IDP into the state parameter (as described in the 'Generate Authentication urls' section).
+5. The user is redirected to the composed URL, triggering the Passport Inbound SAML scenario
+6. The passport custom authentication script parses the `state` parameter, restores the id of the IDP for this user, searchrs its configuration into the local `passport-saml-config.json` file and prepares the final SAML request
+
+`Landing page discovery`
+
+If you do not have any concerns for publicly displaying sensitive information about your IDP partners, then you can present to users a landing page that displays the external IDPs you support. Moreover you can allow users to choose which IDP they want to be used for authentication purposes.
+
+1. For setting up the "Landing page discovery", you can prepare the authorization URL for all the supported (listed) entries into the passport-saml-config.json file
+
+2. While generating the authentication key for the final json, the name of every IDP will be the provider considering the state request parameter
+
+3. Set the onclick handlers of buttons to redirect to URLs
+
+### Subdomain / folder discovery
+
+If you provide to your customers or partners, dedicated space in your domain, for instance `https://customer1.mydomain.com` or `https://mydomain.com/customer1`, then you can perform discovery in this way too. When a user tries to access any protected resources inside their territory, then you know where to send them for authentication as well.
