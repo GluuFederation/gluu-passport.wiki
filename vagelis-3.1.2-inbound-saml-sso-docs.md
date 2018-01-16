@@ -62,7 +62,7 @@ Then follow the next steps:
 1. Navigate to `Configuration `> `Manage Custom Scripts`;
 2. In the `Person Authentication` tab, find and enable the existing Passport script;
 
-_**(TODO: add image enable_passport_01.png)**_
+![](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.2/3.1.2/source/img/user-authn/passport/enable_passport_01.png)
 
 3. Update the existing content in the Script field with the [ IDP MultiAuthn interception script](https://github.com/GluuFederation/oxAuth/blob/master/Server/integrations/passport/PassportExternalAuthenticator.py)
 
@@ -70,12 +70,12 @@ _**(TODO: add image enable_passport_01.png)**_
 
 4. Click on `update `at the end of the page.
 
-_**(TODO: add image update_passport_02.png)**_
+![](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.2/3.1.2/source/img/user-authn/passport/update_passport_02.png)
 
 5. Now navigate to `Configuration `>` Manage Authentication` > `Passport Authentication Method`
-6. Select "Enabled" from `Passport Support` drop-down list;****
+6. Select "Enabled" from `Passport Support` drop-down list;
 
-_**(TODO: add image passport_auth_method_03.png)**_
+![](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.2/3.1.2/source/img/user-authn/passport/passport_auth_method_03.png)
 
 7. Once the configuration and settings have been entered, restart the passport service by following the below instructions:
 
