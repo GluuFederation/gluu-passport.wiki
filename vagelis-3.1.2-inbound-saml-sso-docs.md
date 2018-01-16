@@ -291,7 +291,7 @@ A brief summary of the available URL's query parameters are described below:
 3. `nonce` (required) - a String value used to associate an OIDC client's session with an issued `id_token`, and to mitigate replay attacks; the value is passed through unmodified from authorization request to `id_token`; a sufficient entropy MUST be applied over the `nonce` values in order to prevent possible attackers from guessing them.
 4. `acr_values` (optional) - a String value used to request a specific authentication method from Gluu's oxAuth component; it holds the id (name) of the custom authentication (Jython) script; in this case the id of the Passport custom script
 
-Optionally, instead of composing authorization url manually next Java code snippet could be used to generate it.
+Optionally, instead of composing the authorization URL manually, the following Java code snippet can be used for the same purpose.
 
 ```
       //Example Java code for generation of OIDC authorization request
@@ -338,4 +338,5 @@ Optionally, instead of composing authorization url manually next Java code snipp
         }
 ```
 A finalized authorization url may look as shown below:
+
 `https://example.gluu.org/oxauth/authorize?response_type=code+id_token&client_id=%40%215C0B.B148.7E63.326C%210001%21562E.F01E%210008%21664D.7760.0EC3.762D&scope=openid+profile&redirect_uri=https:%2F%2Flocalhost:8080&state=eyJwcm92aWRlciI6ImlkcDEifQ%3D%3D&nonce=S3M3R4nd0M&acr_values=passport`
