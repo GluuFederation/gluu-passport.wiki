@@ -27,8 +27,6 @@ The steps for configuring Gluu Server for inbound SAML scenario using Passport.j
 5. [Implement discovery ("WAYF")](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#implement-discovery-wayf)
 6. [Troubleshooting tooltips](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#troubleshooting-tooltips)
 
-> !!! NOTE: Previous versions of the Gluu Server relied on Asimba for inbound SAML authentication scenarios. Documentation on setups based on Asimba can still be found here. As of now, for setups utilizing the most recent Gluu CE packages it's recommended to use Passport.js for implementing it.
-
  ## Prerequisites
 A Gluu Server CE 3.1.2 already installed with the Passport module enabled as well. 
 
