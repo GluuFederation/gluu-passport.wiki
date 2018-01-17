@@ -92,7 +92,7 @@ Then follow the next steps:
 
 First, the Passport-SAML custom login page(s) must be installed. These will provide extended functionality in comparison with the default passport module's login page that is pre-packaged with the server instance. The defaut behaviour includes the ability to select remote IDPs following user's demands for authentication purposes.
 
-1. Acquire the [full set of files](https://github.com/GluuFederation/oxAuth/tree/evolveip/Server/src/main/webapp/auth/passport) from the oxAuth repository and place it under the `/opt/gluu/jetty/oxauth/custom/pages/auth/passport/` directory. Then create the underlying directory structure as required, ad finally set the proper permissions for the new tree:
+1. Acquire the [full set of files](https://github.com/GluuFederation/oxAuth/tree/evolveip/Server/src/main/webapp/auth/passport) from the oxAuth repository and place it under the `/opt/gluu/jetty/oxauth/custom/pages/auth/passport/` directory. Then create the underlying directory structure as required, and finally set the proper permissions for the new tree:
 
 ```
 # yum -y install svn ("# apt-get install svn" for Debian/Ubuntu distros)
