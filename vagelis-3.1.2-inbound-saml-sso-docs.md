@@ -350,10 +350,10 @@ If you provide to your customers or partners, dedicated space in your domain, fo
 
 In case there are issues while executing the flow, you can troubleshoot against them by considering the following points (you can either make sure that some conditions are met or please just check if a specific advice below could help you):
 
-1. Make sure that the time is synchronized between all the machines that participate into the flow (NTP is the way to go). When clocks are out of sync, it's known to cause a hard to troubleshoot state of an "infinite loop" (non-ending redirection for a given set of pages).
+1. Make sure that the system clocks are synchronized between all the machines that participate in the flow (NTP is the way to go). When clocks are out of sync, it's known to cause a hard to troubleshoot state of an "infinite loop" (non-ending redirection across a given set of pages).
 
-2. Make sure that the `uid` and `mail` attributes (sent by the remote IDP) do not match any corresponding attributes of any other user entry that already exists in the Gluu server instance (where Passport-SAML script is running). By default, the OpenLDAP requires both of these attributes to stay unique considering each user entry.
+2. Make sure that the `uid` and `mail` attributes sent by a remote IDP do not match any corresponding attributes of any other user entry that already exists in the Gluu Server instance where Passport-SAML script is running, otherwise auto-enrolment will fail. By default, the OpenLDAP requires both of these attributes to stay unique for each user entry.
 
-3. Some IDPs may choose to encrypt assertions in their SAML responses in a way that the Passport module is not able to understand. In case of any such issues with the flow (especially the ones following the reception of SAML response from remote IDP by the Passport module) try to disable the assertion encryption in IDP level in order to verify whether this is the cause of it (the response will still normally being passed over the encrypted channel via the SSL/TLS).
+3. Some IDPs may choose to encrypt assertions in their SAML responses in a way that the Passport module is not able to understand. In case of any issues with the flow (especially the ones following the reception of SAML response from remote IDP by the Passport module) try to disable assertions' encryption at involved IDP in order to verify whether this is the cause of it (the response will still normally being passed over the encrypted channel via the SSL/TLS providing strong enough security).
 
-4. The Passport module keeps its logs into the `/opt/gluu/node/passport/server/logs/` directory. These files can be investigated for error traces and clues and for further analysis.
+4. The Passport module keeps its logs in the `/opt/gluu/node/passport/server/logs/` directory. These files can be very useful source of clues about what is going on deeper under the hood.
