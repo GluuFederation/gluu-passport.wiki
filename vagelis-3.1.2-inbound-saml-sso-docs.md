@@ -223,7 +223,7 @@ The special composition of the `state` URL query parameter allows any OpenID Con
 
 ### Testing with the Demo app
 
-The `Proxy-client` demo application relies on the node.js framework and has been developed by the Gluu team to test the Inbound SAML scenario powered by the relevan Passport module. The project requires the latest version of node.js to be installed on the machine where the app will be running.
+The `Proxy-client` demo application relies on the node.js framework and has been developed by the Gluu team to test the Inbound SAML scenario powered by the relevant Passport module. The project requires the latest version of node.js to be installed on the machine where the app will be running.
 
 To configure the application follow the steps below:
 
