@@ -24,7 +24,7 @@ The steps for configuring Gluu Server for inbound SAML scenario using Passport.j
 2. [Deployment of custom login pages](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#deployment-of-custom-login-pages)
 3. [Configure trust relationships with external IDP(s)](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-trust-relationships-with-external-idps)
 4. [Testing the resulting setup](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#testing-the-resulting-setup)
-5. [Implement discovery ("WAYF")](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#implement-discovery-wayf)
+5. [Implement IDP discovery ("WAYF")](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#implement-idp-discovery-wayf)
 6. [Troubleshooting tooltips](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#troubleshooting-tooltips)
 
  ## Prerequisites
@@ -317,9 +317,9 @@ A finalized authorization url may look as shown below:
 
 `https://example.gluu.org/oxauth/authorize?response_type=code+id_token&client_id=%40%215C0B.B148.7E63.326C%210001%21562E.F01E%210008%21664D.7760.0EC3.762D&scope=openid+profile&redirect_uri=https:%2F%2Flocalhost:8080&state=eyJwcm92aWRlciI6ImlkcDEifQ%3D%3D&nonce=S3M3R4nd0M&acr_values=passport`
 
-## Implement discovery (“WAYF”)
+## Implement IDP discovery (“WAYF”)
 
-The discovery refers to the process of "discovering" where to send the user for authentication (also known as: Where Are You From, or WAYF). There are many ways to perform discovery, but the following three methods are most commonly used in practice.
+IDP Discovery term refers to process of finding out which exact IDP a user must be sent to for authentication (also known as: "Where Are You From", or WAYF). There are many ways to achieve this, but the following three methods are most commonly used in practice.
 
 ### Discovery based on supplied email address
 
