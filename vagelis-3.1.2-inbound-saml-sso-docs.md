@@ -358,7 +358,7 @@ In case there are issues while executing the flow, you can troubleshoot against 
 
 4. The passport module keeps its logs into the `/opt/gluu/node/passport/server/logs/` directory. These files can be investigated for error traces and clues and for further analysis.
 
-5. In case that the passport module needs to be re-initialized for any reaso, the following steps below can be used for this purpose:  
+5. In case that the passport module needs to be re-initialized for any reason, the following steps below can be used for this purpose:  
 
     5.1. Download or clone the [Github repo](https://github.com/GluuFederation/Inbound-SAML-Demo) project
 
