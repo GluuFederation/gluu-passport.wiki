@@ -307,7 +307,7 @@ If you provide a dedicated sub-domain or sub-path namespace to your customers or
 
 ## Troubleshooting tooltips
 
-In case there are issues while executing the flow, you can troubleshoot against them by considering the following points (you can either make sure that some conditions are met or please just check if a specific advice below could help you):
+In case there are issues during the Passport-SAML flow next suggestions should be considered before asking for help at Gluu Support Boards:
 
 1. Make sure that the system clocks are synchronized between all the machines that participate in the flow (NTP is the way to go). When clocks are out of sync, it's known to cause a hard to troubleshoot state of an "infinite loop" (non-ending redirection across a given set of pages).
 
@@ -315,4 +315,5 @@ In case there are issues while executing the flow, you can troubleshoot against 
 
 3. Some IDPs may choose to encrypt assertions in their SAML responses in a way that the Passport module is not able to understand. In case of any issues with the flow (especially the ones following the reception of SAML response from remote IDP by the Passport module) try to disable assertions' encryption at involved IDP in order to verify whether this is the cause of it (the response will still normally being passed over the encrypted channel via the SSL/TLS providing strong enough security).
 
-4. The Passport module keeps its logs in the `/opt/gluu/node/passport/server/logs/` directory. These files can be very useful source of clues about what is going on deeper under the hood.
+4. The Passport module keeps its logs in the `/opt/gluu/node/passport/server/logs/` directory. These files can be very useful source of clues about what is going on deeper under the hood, as well as oxAuth's own log files, `oxauth.log` and `oxauth_script.log` in particular. When creating a support ticket please provide all related log entries you've managed to recover to speed up the resolution process.
+
