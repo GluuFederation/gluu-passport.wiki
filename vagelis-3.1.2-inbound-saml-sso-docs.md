@@ -21,13 +21,12 @@ After authentication at an external IDP, both strategies mentioned above support
 The steps for configuring Gluu Server for inbound SAML scenario using Passport.js are as follows:
 
 1. [Enable Passport module in Gluu](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#enable-passport-module-in-gluu)
-2. [Deployment of custom login pages](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#deployment-of-custom-login-pages)
-3. [Configure trust relationships with external IDP(s)](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-trust-relationships-with-external-idps)
-4. [Testing the resulting setup](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#testing-the-resulting-setup)
-5. [Implement IDP discovery ("WAYF")](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#implement-idp-discovery-wayf)
-6. [Troubleshooting tooltips](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#troubleshooting-tooltips)
+2. [Configure trust relationships with external IDP(s)](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-trust-relationships-with-external-idps)
+3. [Testing the resulting setup](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#testing-the-resulting-setup)
+4. [Implement IDP discovery ("WAYF")](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#implement-idp-discovery-wayf)
+5. [Troubleshooting tooltips](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#troubleshooting-tooltips)
 
- ## Prerequisites
+## Prerequisites
 A Gluu Server CE 3.1.2 already installed with the Passport module enabled as well. 
 
 ## Sequence Diagram
@@ -86,44 +85,6 @@ Then follow the next steps:
 
     7.3. Enter the following command to start: `service passport start`
 
-> !!! NOTE: In case if Passport is not available as service you can also restart the Gluu Server's main service itself
-
-## Deployment of custom login page(s)
-
-> !!! NOTE: The acquisition of pages as described below in step #1 is required only if they are not already present under the `/opt/gluu/jetty/oxauth/custom/pages/auth/passport/` directory out of the box. Otherwise you can proceed straight to the step #2 of verifying and editing (if necessary) the `passportpostlogin.xhtml` page.
-
-1. Acquire the [full set of files](https://github.com/GluuFederation/oxAuth/tree/evolveip/Server/src/main/webapp/auth/passport) from the oxAuth repository and place it under the `/opt/gluu/jetty/oxauth/custom/pages/auth/passport/` directory. Then create the underlying directory structure as required, and finally set the proper permissions for the new tree:
-
-```
-# yum -y install svn ("# apt-get install svn" for Debian/Ubuntu distros)
-# mkdir -p /opt/gluu/jetty/oxauth/custom/pages/auth/
-# cd /opt/gluu/jetty/oxauth/custom/pages/auth/
-# svn checkout https://github.com/GluuFederation/oxAuth/branches/evolveip/Server/src/main/webapp/auth/passport
-# rm -rf passport/.svn/
-# chown -R jetty:jetty /opt/gluu/jetty/oxauth/custom/
-```
-
-2. Open the `/opt/gluu/jetty/oxauth/custom/pages/auth/passport/passportpostlogin.xhtml` file for editing, and make sure that the line #48 contains the following instruction as below:
-
-`var userObj = JSON.parse(userQueryString);`
-
-Then replace it with the following instruction:
-
-`var userObj = JSON.parse(userQueryString.substring(0, userQueryString.indexOf('}') + 1));`
-
-In the same file, also check the instruction in line #53, and make sure that it looks like:
-
-`document.getElementById('loginForm')["loginForm:provider"].value = userObj.provider['_'];`
-
-..and **NOT **like:
-
-`document.getElementById('loginForm')["loginForm:provider"].value = userObj.provider;`
-
-3. Finally restart the `passport` and `oxauth` services:
-```
-# service passport restart
-# service oxauth restart
-```
 > !!! NOTE: In case if Passport is not available as service you can also restart the Gluu Server's main service itself
 
 ## Configure trust relationships with External IDP(s)
