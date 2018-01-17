@@ -17,12 +17,11 @@ Post-authentication, if a local account doesn't already exist for an user, the s
 The steps for configuring Gluu Server for inbound SAML scenario using Passport.js are as follows:
 
 1. [Enable passport module in Gluu](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#enable-passport-module-in-gluu)
-2. [Configure passport module](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-passport-module)
-3. [Deployment of custom login pages](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#deployment-of-custom-login-pages)
-4. [Configure trust relationships with external IDP(s)](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-trust-relationships-with-external-idps)
-5. [Testing the resulting setup](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#testing-the-resulting-setup)
-6. [Implement discovery ("WAYF")](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#implement-discovery-wayf)
-7. [Troubleshooting tooltips](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#troubleshooting-tooltips)
+2. [Deployment of custom login pages](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#deployment-of-custom-login-pages)
+3. [Configure trust relationships with external IDP(s)](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-trust-relationships-with-external-idps)
+4. [Testing the resulting setup](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#testing-the-resulting-setup)
+5. [Implement discovery ("WAYF")](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#implement-discovery-wayf)
+6. [Troubleshooting tooltips](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#troubleshooting-tooltips)
 
 > !!! NOTE: Previous versions of the Gluu Server relied on Asimba for inbound SAML authentication scenarios. Documentation on setups based on Asimba can still be found here. As of now, for setups utilizing the most recent Gluu CE packages it's recommended to use Passport.js for implementing it.
 
@@ -86,29 +85,6 @@ Then follow the next steps:
     7.3. Enter the following command to start: `service passport start`
 
 > !!! NOTE: In case that the passport is not available as service you can also restart the gluu server service
-    
-## Configure passport module
-
-Starting with the Gluu Server CE 3.1.2 version, any instances installed with the passport component's Passport-SAML authentication strategy is now an internal part of the package. Therefore it shouldn't require fetching any additional components from the repositories as it did before. Please proceed straight to [configuring trust relationships with your external IDP(s)](https://github.com/GluuFederation/Inbound-SAML-Demo/wiki/3.1.2-inbound-SAML-SSO-instructions#configure-trust-relationships-with-external-idps) section in order to finalize the configuration, and then [testing the resulting setup](https://github.com/GluuFederation/Inbound-SAML-Demo/wiki/3.1.2-inbound-SAML-SSO-instructions#testing-the-resulting-setup). 
-
-Alternatively, you can follow some steps being provided in this section in case you want either to re-initialize the passport modules's configuration or just customize its flows. More specifically, the auto-deployment script which is described below can be used for re-initializating the passport server. Please note that the script will override all the changes and will replace all of your customized files with the latest source code from repositories. For manual customizations its configuration files located under `/opt/gluu/node/passport/` may be modified.
-
-### Initialization with setup script
-
-1. Download or clone the [Github repo](https://github.com/GluuFederation/Inbound-SAML-Demo) project
-
-2. Copy the "setup-script" directory and paste it into the Gluu Server's chroot container: `# cp -a <path to downloaded repo>/setup-script /opt/gluu-server-3.1.2/root/`
-
-3. Go to Gluu Server's container root folder: `# service gluu-server-3.1.2 login`
-
-4. Go to "setup-script" directory: `# cd ~/setup-script`
-
-5. Run the `passport-setup.py` script (it may take some time as it involves the initialization of the node.js environment as well)
-
-6. Follow the script's instructions in order to restart the `passport `and `oxauth `services 
-> !!! NOTE: In case that the passport is not available as service you can also restart the gluu server service
-
-7. Once the script has finished the execution, you might also need to run the `# chown node:node -R /opt/gluu/node/passport/ `command in order to se the appropriate file system's permissions as well
 
 ## Deployment of custom login page(s)
 
@@ -383,3 +359,21 @@ In case there are issues while executing the flow, please make sure that the nex
 3. Some IDPs may choose to encrypt assertions in their SAML responses in a way that the Passport module is not able to understand. In case of any such issues with the flow (especially the ones following the reception of SAML response from remote IDP by the passport module) try to disable the assertion encryption in IDP level in order to verify whether this is the cause of it (the response will still normally being passed over the encrypted channel via the SSL/TLS).
 
 4. The passport module keeps its logs into the `/opt/gluu/node/passport/server/logs/` directory. These files can be investigated for error traces and clues and for further analysis.
+
+
+### Initialization with setup script
+
+1. Download or clone the [Github repo](https://github.com/GluuFederation/Inbound-SAML-Demo) project
+
+2. Copy the "setup-script" directory and paste it into the Gluu Server's chroot container: `# cp -a <path to downloaded repo>/setup-script /opt/gluu-server-3.1.2/root/`
+
+3. Go to Gluu Server's container root folder: `# service gluu-server-3.1.2 login`
+
+4. Go to "setup-script" directory: `# cd ~/setup-script`
+
+5. Run the `passport-setup.py` script (it may take some time as it involves the initialization of the node.js environment as well)
+
+6. Follow the script's instructions in order to restart the `passport `and `oxauth `services 
+> !!! NOTE: In case that the passport is not available as service you can also restart the gluu server service
+
+7. Once the script has finished the execution, you might also need to run the `# chown node:node -R /opt/gluu/node/passport/ `command in order to se the appropriate file system's permissions as well
