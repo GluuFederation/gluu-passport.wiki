@@ -134,8 +134,6 @@ In order to make your passport module setup aware of any external IDPs (so as yo
 
 `service passport restart`
 
-> !!! NOTE: In most cases, at this point the `passport-saml-config.json` file will be already present into the container. In this case, you just need to modify the configurations as required. Hoewever, if you need to create it manually, make sure first that the "node" user has enough permissions to access it
-
 > !!! NOTE: The certificates used in this file must follow the PEM (base64-encoded) format with the "BEGIN" and "END" separators stripped, and it must not contain any kind of line break characters (new line, carriage return, space etc). The next command can be used to transform an existing X.509, PEM-encoded certificate into text of the required format: `# cat ~/your_cert.crt | grep -v '^---' | tr -d '\n'`
 
 ```
