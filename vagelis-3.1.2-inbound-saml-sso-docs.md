@@ -330,7 +330,7 @@ Email-based discovery, or "identifier-first" login, relies on an email address t
 1. Users are asked for an email address that is used normally for logging in their home IDP.
 2. The domain name part of the email address is parsed and evaluated; the domain name part is a sub-string of the email address following the "@" character.
 3. Checks if such an IDP is present into the `passport-saml-config.json` file.
-4. If it is found, then a URL (that indicates the SAML authentication request) is composed passing the id of this IDP into the state parameter (as described in the 'Generate Authentication urls' section).
+4. If it is found, then a URL (that indicates the SAML authentication request) is composed passing the id of this IDP into the state parameter (as described in the 'Generation of suitable authorization urls' previous section).
 5. The user is redirected to the composed URL, triggering the Passport Inbound SAML scenario
 6. The passport custom authentication script parses the `state` parameter, restores the id of the IDP for this user, searchrs its configuration into the local `passport-saml-config.json` file and prepares the final SAML request
 
