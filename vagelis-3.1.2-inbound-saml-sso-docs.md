@@ -1,4 +1,4 @@
-# **Inbound SAML authentication scenario using the passport module**
+# **Inbound SAML authentication scenario using the Passport module**
 
 ## Overview
 
@@ -20,7 +20,7 @@ After authentication at an external IDP, both strategies mentioned above support
 ## Instructions
 The steps for configuring Gluu Server for inbound SAML scenario using Passport.js are as follows:
 
-1. [Enable passport module in Gluu](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#enable-passport-module-in-gluu)
+1. [Enable Passport module in Gluu](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#enable-passport-module-in-gluu)
 2. [Deployment of custom login pages](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#deployment-of-custom-login-pages)
 3. [Configure trust relationships with external IDP(s)](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-trust-relationships-with-external-idps)
 4. [Testing the resulting setup](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#testing-the-resulting-setup)
@@ -36,25 +36,25 @@ A Gluu Server CE 3.1.2 already installed with the Passport module enabled as wel
 
 2. As a session for the user doesn't exist in the Gluu Server, the user-agent is redirected to the oxAuth component for authentication. This triggers the SAML Multi-IDP Authentication script; depending on how it was called, the script either retrieves the target IDP's name from the state parameter, or just presents an IDP selection page to the user, waiting for him to select an IDP
 
-3. The script calls the Gluu Server's passport module requesting a JWT token
+3. The script calls the Gluu Server's Passport module requesting a JWT token
 
-4. The passport module generates a JWT token and returns it back to the Gluu Server
+4. The Passport module generates a JWT token and returns it back to the Gluu Server
 
-5. The script constructs an URL which the passport module will need in order the delegate user's authentication to the selected IDP
+5. The script constructs an URL which the Passport module will need in order the delegate user's authentication to the selected IDP
 
-6. The script makes a request to the Gluu Server's passport module including the JWT token, and initiates the authentication flow
+6. The script makes a request to the Gluu Server's Passport module including the JWT token, and initiates the authentication flow
 
-7. The passport module redirects the user to the specified external SAML IDP
+7. The Passport module redirects the user to the specified external SAML IDP
 
-8. After successful user authentication, the IDP calls back the passport module, and passes the SAML response with user's personal data to it
+8. After successful user authentication, the IDP calls back the Passport module, and passes the SAML response with user's personal data to it
 
-9. The passport module will redirect back to the Gluu Server transferring the user's details and the access token as well
+9. The Passport module will redirect back to the Gluu Server transferring the user's details and the access token as well
 
 10. The interception script will check if the user exists in Gluu's OpenLDAP server as follows:
 a. If the user exists then the user will be logged into the system.
 b. If the user does not exist, the interception script will create first a new user in the Gluu OpenLDAP server and afterwards, it will log the user into the system.
 
-## **Enable passport module in Gluu**
+## **Enable Passport module in Gluu**
 
 Make sure you have deployed Passport.js during installation of your Gluu Server.
 
@@ -78,7 +78,7 @@ Then follow the next steps:
 
 ![](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.2/3.1.2/source/img/user-authn/passport/passport_auth_method_03.png)
 
-7. Once the configuration and settings have been entered, restart the passport service by following the below instructions:
+7. Once the configuration and settings have been entered, restart the `passport` service by following the below instructions:
 
     7.1. Login to chroot.
 
@@ -86,7 +86,7 @@ Then follow the next steps:
 
     7.3. Enter the following command to start: `service passport start`
 
-> !!! NOTE: In case that the passport is not available as service you can also restart the gluu server service
+> !!! NOTE: In case if Passport is not available as service you can also restart the Gluu Server's main service itself
 
 ## Deployment of custom login page(s)
 
@@ -124,13 +124,13 @@ In the same file, also check the instruction in line #53, and make sure that it 
 # service passport restart
 # service oxauth restart
 ```
-> !!! NOTE: In case that the passport is not available as service you can also restart the gluu server service
+> !!! NOTE: In case if Passport is not available as service you can also restart the Gluu Server's main service itself
 
 ## Configure trust relationships with External IDP(s)
 
 ### Register External IDP(s) with home IDP
 
-In order to make your passport module setup aware of any external IDPs (so as your users are able to authenticate) some basic information are needed about them. By default the script expects to find this configuration into the `/etc/gluu/conf/passport-saml-config.json` file. It is formatted as a JSON object and each additional IDP is introduced as an embedded JSON object as well. A sample IDP configuration is provided below. Once the modifications are done, the `passport` service must be restarted in order to apply the changes and to generate the new metadata files:
+In order to make your Passport module setup aware of any external IDPs (so as your users are able to authenticate) some basic information are needed about them. By default the script expects to find this configuration into the `/etc/gluu/conf/passport-saml-config.json` file. It is formatted as a JSON object and each additional IDP is introduced as an embedded JSON object as well. A sample IDP configuration is provided below. Once the modifications are done, the `passport` service must be restarted in order to apply the changes and to generate the new metadata files:
 
 `service passport restart`
 
@@ -184,7 +184,7 @@ In order to make your passport module setup aware of any external IDPs (so as yo
 Placeholder URLs like `https://idp.example.com` must be replaced with the URLs of corresponding actual remote IDPs. The meaning of each property is described in detail below:
 
 * `entryPoint` - IDP's entry point, an endpoint's URL where a SAML request must be sent to
-* `issuer` - A string specifying an `entityid`. This is used by the passport module for representing itself in SAML requests that are sent to the IDPs (thus it allows using different `entityid` values for every registered IDP)
+* `issuer` - A string specifying an `entityid`. This is used by the Passport module for representing itself in SAML requests that are sent to the IDPs (thus it allows using different `entityid` values for every registered IDP)
 * `identifierFormat` - The name of the identifier's format
 * `authnRequestBinding` - If set to "HTTP-POST", then a request authentication against the IDP is done via an HTTP POST binding, otherwise defaults to HTTP Redirect
 * `additionalAuthorizeParams` - A dictionary of additional query params which can be added in order to 'authorize' requests
@@ -192,7 +192,7 @@ Placeholder URLs like `https://idp.example.com` must be replaced with the URLs o
 * `logo_img` - A URL pointing to the IDP's logo. It is used by the Gluu's Passport login page
 * `enable` - If set to "true", then this IDP is allowed to be used by users that try to get authenticated in the current Gluu Server 
 * `cert` - The IDP's public PEM-encoded X.509 certificate with the `BEGIN CERTIFICATE` and `END CERTIFICATE` tag lines. The lines are stripped and all line breaking characters ("\n", "\r") are removed.
-* `reverseMapping` - An embedded JSON object defining how the SAML attributes' names can be mapped to attributes that are used internally by the passport module:
+* `reverseMapping` - An embedded JSON object defining how the SAML attributes' names can be mapped to attributes that are used internally by the Passport module:
     * `email` the user's email
     * `username` the user's username (uid) 
     * `displayName` a display name for the user
@@ -203,15 +203,15 @@ Placeholder URLs like `https://idp.example.com` must be replaced with the URLs o
 
 ### Register Passport's SP with external IDPs
 
-Your passport module (server) will generate the SAML SP metadata for every IDP that is listed into the `passport-saml-config.json` file. The next step is to register this SP (in order to create a trust relationship between the IDP and the passport SP) to all remote IDPs which will being sent users for authentication. 
+Your Passport server will generate SAML SP metadata for every IDP that is listed in its `passport-saml-config.json` file. After this is achieved the next step is to register its SP at all remote IDPs which you want to present as authentication options to your user, in order to create a trust relationship between each of them and the SP.
 
 The metadata are published as URLs similar to this `https://<hostname>/passport/auth/meta/idp/<IDP-id-from-passport-saml-config>` format. They can also be found under the `/opt/gluu/node/passport/server/idp-metadata` directory within Gluu's container. Moreover they can also be copied and be uploaded to remote IDPs.
 
 The actual process of creating the trust will differ among the IDP implementations. For example, for cases where a remote IDP is represented by another Gluu Server CE instance, then please consult the relevant [documentation page](https://gluu.org/docs/ce/3.1.2/admin-guide/saml/#create-a-trust-relationship) for more details. In case of any other SAML IDP implementations, then consult their corrsponding documentation too.
 
-> !!! NOTE: The passport module (server) will generate metadata only when all the required data have been provided properly into the `passport-saml-config.json` file
+> !!! NOTE: The Passport module (server) will generate metadata only when all the required data have been provided properly into the `passport-saml-config.json` file
 
-> !!! NOTE: When registering a passport module (server) SP to every remote IDP, you must ensure that at least the `username` and `email` attributes are provided properly by it for each user
+> !!! NOTE: When registering Passport server's SP to every remote IDP, you must ensure that at least `username` and `email` attributes will be provided by them for each user
 
 ## Testing the resulting setup
 
@@ -330,13 +330,13 @@ Email-based discovery, or "identifier-first" login, relies on an email address t
 3. Checks if such an IDP is present into the `passport-saml-config.json` file.
 4. If it is found, then a URL (that indicates the SAML authentication request) is composed passing the id of this IDP into the state parameter (as described in the 'Generation of suitable authorization urls' previous section).
 5. The user is redirected to the composed URL, triggering the Passport Inbound SAML scenario
-6. The passport custom authentication script parses the `state` parameter, restores the id of the IDP for this user, searchrs its configuration into the local `passport-saml-config.json` file and prepares the final SAML request
+6. The Passport's custom authentication script parses the `state` parameter, restores the id of the IDP for this user, searchrs its configuration into the local `passport-saml-config.json` file and prepares the final SAML request
 
 ### Landing page discovery
 
 If you do not have any concerns for publicly displaying sensitive information about your IDP partners, then you can present to users a landing page that displays the external IDPs you support. Moreover you can allow users to choose which IDP they want to be used for authentication purposes.
 
-1. For setting up the "Landing page discovery", you can prepare the authorization URL for all the supported (listed) entries into the passport-saml-config.json file
+1. For setting up the "Landing page discovery", you can prepare the authorization URL for all the supported (listed) entries into the `passport-saml-config.json` file
 
 2. While generating the authentication key for the final json, the name of every IDP will be the provider considering the state request parameter
 
@@ -354,6 +354,6 @@ In case there are issues while executing the flow, you can troubleshoot against 
 
 2. Make sure that the `uid` and `mail` attributes (sent by the remote IDP) do not match any corresponding attributes of any other user entry that already exists in the Gluu server instance (where Passport-SAML script is running). By default, the OpenLDAP requires both of these attributes to stay unique considering each user entry.
 
-3. Some IDPs may choose to encrypt assertions in their SAML responses in a way that the Passport module is not able to understand. In case of any such issues with the flow (especially the ones following the reception of SAML response from remote IDP by the passport module) try to disable the assertion encryption in IDP level in order to verify whether this is the cause of it (the response will still normally being passed over the encrypted channel via the SSL/TLS).
+3. Some IDPs may choose to encrypt assertions in their SAML responses in a way that the Passport module is not able to understand. In case of any such issues with the flow (especially the ones following the reception of SAML response from remote IDP by the Passport module) try to disable the assertion encryption in IDP level in order to verify whether this is the cause of it (the response will still normally being passed over the encrypted channel via the SSL/TLS).
 
-4. The passport module keeps its logs into the `/opt/gluu/node/passport/server/logs/` directory. These files can be investigated for error traces and clues and for further analysis.
+4. The Passport module keeps its logs into the `/opt/gluu/node/passport/server/logs/` directory. These files can be investigated for error traces and clues and for further analysis.
