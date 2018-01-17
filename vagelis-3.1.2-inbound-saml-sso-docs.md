@@ -30,7 +30,7 @@ The steps for configuring Gluu Server for inbound SAML scenario using Passport.j
 > !!! NOTE: Previous versions of the Gluu Server relied on Asimba for inbound SAML authentication scenarios. Documentation on setups based on Asimba can still be found here. As of now, for setups utilizing the most recent Gluu CE packages it's recommended to use Passport.js for implementing it.
 
  ## Prerequisites
-A Gluu Server CE 3.1.2 already installed with the Passport module enabled as well. the Passport module is enabled during the setup.py script's phase.
+A Gluu Server CE 3.1.2 already installed with the Passport module enabled as well. 
 
 ## Sequence Diagram
 ![](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.2/3.1.2/source/img/user-authn/passport/passport-sequence-diagram.png)
