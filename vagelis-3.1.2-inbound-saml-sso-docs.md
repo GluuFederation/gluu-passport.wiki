@@ -357,20 +357,3 @@ In case there are issues while executing the flow, you can troubleshoot against 
 3. Some IDPs may choose to encrypt assertions in their SAML responses in a way that the Passport module is not able to understand. In case of any such issues with the flow (especially the ones following the reception of SAML response from remote IDP by the passport module) try to disable the assertion encryption in IDP level in order to verify whether this is the cause of it (the response will still normally being passed over the encrypted channel via the SSL/TLS).
 
 4. The passport module keeps its logs into the `/opt/gluu/node/passport/server/logs/` directory. These files can be investigated for error traces and clues and for further analysis.
-
-5. In case that the passport module needs to be re-initialized for any reason, the following steps below can be used for this purpose:  
-
-    5.1. Download or clone the [Github repo](https://github.com/GluuFederation/Inbound-SAML-Demo) project
-
-    5.2. Copy the "setup-script" directory and paste it into the Gluu Server's chroot container: `# cp -a <path to downloaded repo>/setup-script /opt/gluu-server-3.1.2/root/`
-
-    5.3. Go to Gluu Server's container root folder: `# service gluu-server-3.1.2 login`
-
-    5.4. Go to "setup-script" directory: `# cd ~/setup-script`
-
-    5.5. Run the `passport-setup.py` script (it may take some time as it involves the initialization of the node.js environment as well)
-
-    5.6. Follow the script's instructions in order to restart the `passport `and `oxauth `services 
-    > !!! NOTE: In case that the passport is not available as service you can also restart the gluu server service
-
-    5.7. Once the script has finished the execution, you might also need to run the `# chown node:node -R /opt/gluu/node/passport/ `command in order to se the appropriate file system's permissions as well
