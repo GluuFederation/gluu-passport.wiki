@@ -4,15 +4,15 @@
 
 The Gluu Server can be configured to delegate user authentication to one or more external SAML IDPs. 
 
-If only one external SAML IDP needs to be supported, i.e. a one-off integration, follow the [SAML interception script](https://github.com/GluuFederation/oxAuth/tree/evolveip/Server/integrations/saml) instructions. 
+If only one external SAML IDP needs to be supported (a one-off integration), consider following the [SAML interception script](https://github.com/GluuFederation/oxAuth/tree/evolveip/Server/integrations/saml) instructions. 
 
-If multiple external IDPs need to be supported, follow the instructions below. 
+If multiple external IDPs need to be supported, approach described in this paper is recommended. 
 
 !!! Note
     Previous versions of Gluu relied on the Asimba SAML proxy to achieve inbound SAML. Asimba docs can be found [here](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.1/3.1.1/source/authn-guide/inbound-saml-asimba.md). 
 
 ### About Passport  
-Passport is an MIT licensed Express-based web application. We've modified it to call oxTrust APIs for its non-static configuration. Because its configuration is stored centrally in LDAP, you can scale Passport even in clustered topologies.
+Passport is an MIT licensed Express-based web application. We've modified it to call oxTrust APIs for its non-static configuration.
 
 ### User Provisioning
 After authentication at an external IDP, both strategies mentioned above support just-in-time (JIT) user provisioning if there is no existing user record in Gluu. Once user information (attributes/claims) is obtained, it can be used by Gluu for SSO to applications.
@@ -31,11 +31,11 @@ A Gluu Server CE 3.1.2 already installed with the Passport module enabled as wel
 
 ## Sequence Diagram
 ![](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.2/3.1.2/source/img/user-authn/passport/passport-sequence-diagram.png)
-1. The user-agent (usually a web browser) calls one of the Gluu Server's endpoints after being redirected there by a remote party, and requests user's personal data. The remote party has an option of providing the target remote IDP name that the user wants to use for authentication. The authentication takes place into the Gluu server using an encapsulated  base64-encoded JSON object in the state url query parameter of the OpenID Connect authorization request (for example the JSON may take the following form: `base64({"salt":"<SALTVALUE>",provider":"<idp_name>"});` 
+1. The user-agent (usually a web browser) requests one of the Gluu Server's endpoints' url after being redirected there by a remote party asking for release of user's personal data. The remote party has an option of pre-selecting remote IDP that must be used to authenticate the user by passing base64-encoded JSON object of specified format (described in details further in this paper) in `state` url query parameter of OpenID Connect authorization request. For example, the JSON object may take the following form: `{"salt":"<SALTVALUE>",provider":"<idp_name>"}`(base64-encoded)
 
-2. As a session for the user doesn't exist in the Gluu Server, the user-agent is redirected to the oxAuth component for authentication. This triggers the SAML Multi-IDP Authentication script; depending on how it was called, the script either retrieves the target IDP's name from the state parameter, or just presents an IDP selection page to the user, waiting for him to select an IDP
+2. As a session for the user doesn't exist in the Gluu Server yet, the user-agent is redirected to its oxAuth component for authentication, triggering the SAML Passport Authenticator script; depending on how it was called, the script either retrieves the target IDP's id from the `state` parameter, or just presents an IDP selection page to the user, waiting for him to select it
 
-3. The script calls the Gluu Server's Passport module requesting a JWT token
+3. The script arranges a call to the Gluu Server's Passport module requesting a JWT token
 
 4. The Passport module generates a JWT token and returns it back to the Gluu Server
 
@@ -45,13 +45,13 @@ A Gluu Server CE 3.1.2 already installed with the Passport module enabled as wel
 
 7. The Passport module redirects the user to the specified external SAML IDP
 
-8. After successful user authentication, the IDP calls back the Passport module, and passes the SAML response with user's personal data to it
+8. After successful authentication user is redirected back to the Passport module, and their personal data is passed within SAML response to module's callback endpoint
 
-9. The Passport module will redirect back to the Gluu Server transferring the user's details and the access token as well
+9. The Passport module redirects user  back to the Passport's custom interception script submitting the user's attributes and access token to its `passportpostlogin.xhtml` page
 
-10. The interception script will check if the user exists in Gluu's OpenLDAP server as follows:
-a. If the user exists then the user will be logged into the system.
-b. If the user does not exist, the interception script will create first a new user in the Gluu OpenLDAP server and afterwards, it will log the user into the system.
+10. The interception script verifies whether such user exists in Gluu's OpenLDAP server:
+a. If the user exists then the user is logged into the system; in case some of their attributes are changed, they will be updated in existing user entry as well
+b. If the user does not exist, the interception script will first create a new user entry in the Gluu OpenLDAP server's tree and then will log in the user into the system.
 
 ## **Enable Passport module in Gluu**
 
@@ -315,5 +315,4 @@ In case there are issues during the Passport-SAML flow next suggestions should b
 
 3. Some IDPs may choose to encrypt assertions in their SAML responses in a way that the Passport module is not able to understand. In case of any issues with the flow (especially the ones following the reception of SAML response from remote IDP by the Passport module) try to disable assertions' encryption at involved IDP in order to verify whether this is the cause of it (the response will still normally being passed over the encrypted channel via the SSL/TLS providing strong enough security).
 
-4. The Passport module keeps its logs in the `/opt/gluu/node/passport/server/logs/` directory. These files can be very useful source of clues about what is going on deeper under the hood, as well as oxAuth's own log files, `oxauth.log` and `oxauth_script.log` in particular. When creating a support ticket please provide all related log entries you've managed to recover to speed up the resolution process.
-
+4. The Passport module keeps its logs in the `/opt/gluu/node/passport/server/logs/` directory. These files can be very useful source of clues about what is going on deeper under the hood, as well as oxAuth's own log files, `oxauth.log` and `oxauth_script.log` in particular. When creating a support ticket please provide all related logs' entries you've managed to discover to speed up the resolution process.
