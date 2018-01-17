@@ -330,21 +330,19 @@ Email-based discovery, or "identifier-first" login, relies on an email address t
 3. Check if such an IDP is present in the `passport-saml-config.json` file is done.
 4. If it is found, then an OpenID Connect authorization request is composed passing with id of this IDP passed via the `state` parameter (as described in the 'Generation of suitable authorization urls' previous section).
 5. The user is redirected to the composed URL, triggering the Passport Inbound SAML scenario
-6. The Passport's custom authentication script parses the `state` parameter, recovers the id of the IDP chosen for this user, searches its configuration stored in `passport-saml-config.json` file locally, prepares SAML request for designated IDP and redirects user there
+6. The Passport's custom authentication script parses the `state` parameter, recovers id of the IDP chosen for this user, searches its configuration stored in `passport-saml-config.json` file locally, prepares SAML request for designated IDP and redirects user there
 
 ### Landing page discovery
 
-If you do not mind exposing list of your external IDP partners, you can opt for allowing your users to choose which IDP suites their needs best by displaying list of all IDPs you've established trusts with. Gluu provides a basic IDP selection capabilities inbuilt to its standard authentication method's selection page shipped with its Passport module which you can use as a foundation for your own customized login page.
+If you do not mind exposing list of your external IDP partners, you can opt for allowing your users to choose which IDP suites their needs best by displaying list of all IDPs you've established trusts with. Gluu provides a basic IDP selection capabilities inbuilt to its standard authentication method's selection page shipped with its Passport module as well, which is displayed in case no IDP's id was sent in `state` parameter during flows powered by Passport module.
 
-1. For setting up the "Landing page discovery", you can prepare the authorization URL for all the supported (listed) entries into the `passport-saml-config.json` file
+1. A Landing page listing all trusted IDPs (IDPs listed in `passport-saml-config.json` file of target Gluu Server) can be presented to unauthenticated users trying to get access to a protected resource. Page then prepares OpenID Connect authorization request to Gluu Server instance requesting for Passport-SAML authentication method and sending id of selected remote IDP encoded into `state` parameter of the request.
 
-2. While generating the authentication key for the final json, the name of every IDP will be the provider considering the state request parameter
-
-3. Set the onclick handlers of buttons to redirect to URLs
+2. The Passport's custom authentication script parses the `state` parameter, recovers id of the IDP chosen for this user, searches its configuration stored in `passport-saml-config.json` file locally, prepares SAML request for designated IDP and redirects user there.
 
 ###  Discovery based on sub-domain or sub-directory
 
-If you provide a dedicated sub-domain or sub-path namespace to your customers or partners (urls like `https://customer1.mydomain.com` or `https://mydomain.com/customer1` illustrate this approach), then you can perform discovery based on this factor as well. When an unauthenticated user tries to access any protected resources related to those dedicated namespaces, an appropriate IDP related to it can be looked up and its id encoded into `state` parameter before redirecting the user to Gluu Server providing Passport-SAML authentication strategy.
+If you provide a dedicated sub-domain or sub-path namespace to your customers or partners (urls like `https://customer1.mydomain.com` or `https://mydomain.com/customer1` illustrate this approach), then you can perform discovery based on this factor as well. When an unauthenticated user tries to access any protected resources related to those dedicated namespaces, an appropriate IDP related to it can be looked up in a configuration file and its id encoded into `state` parameter before redirecting the user to Gluu Server providing Passport-SAML authentication strategy.
 
 ## Troubleshooting tooltips
 
