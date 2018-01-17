@@ -348,7 +348,7 @@ If you provide to your customers or partners, dedicated space in your domain, fo
 
 ## Troubleshooting tooltips
 
-In case there are issues while executing the flow, please make sure that the next requirements are already met:
+In case there are issues while executing the flow, you can troubleshoot against them by considering the following points (you can either make sure that some conditions are met or please just check if a specific advice below could help you):
 
 1. Make sure that the time is synchronized between all the machines that participate into the flow (NTP is the way to go). When clocks are out of sync, it's known to cause a hard to troubleshoot state of an "infinite loop" (non-ending redirection for a given set of pages).
 
@@ -358,20 +358,19 @@ In case there are issues while executing the flow, please make sure that the nex
 
 4. The passport module keeps its logs into the `/opt/gluu/node/passport/server/logs/` directory. These files can be investigated for error traces and clues and for further analysis.
 
+5. In case that the passport module needs to be re-initialized for any reaso, the following steps below can be used for this purpose:  
 
-### Initialization with setup script
+    5.1. Download or clone the [Github repo](https://github.com/GluuFederation/Inbound-SAML-Demo) project
 
-1. Download or clone the [Github repo](https://github.com/GluuFederation/Inbound-SAML-Demo) project
+    5.2. Copy the "setup-script" directory and paste it into the Gluu Server's chroot container: `# cp -a <path to downloaded repo>/setup-script /opt/gluu-server-3.1.2/root/`
 
-2. Copy the "setup-script" directory and paste it into the Gluu Server's chroot container: `# cp -a <path to downloaded repo>/setup-script /opt/gluu-server-3.1.2/root/`
+    5.3. Go to Gluu Server's container root folder: `# service gluu-server-3.1.2 login`
 
-3. Go to Gluu Server's container root folder: `# service gluu-server-3.1.2 login`
+    5.4. Go to "setup-script" directory: `# cd ~/setup-script`
 
-4. Go to "setup-script" directory: `# cd ~/setup-script`
+    5.5. Run the `passport-setup.py` script (it may take some time as it involves the initialization of the node.js environment as well)
 
-5. Run the `passport-setup.py` script (it may take some time as it involves the initialization of the node.js environment as well)
+    5.6. Follow the script's instructions in order to restart the `passport `and `oxauth `services 
+    > !!! NOTE: In case that the passport is not available as service you can also restart the gluu server service
 
-6. Follow the script's instructions in order to restart the `passport `and `oxauth `services 
-> !!! NOTE: In case that the passport is not available as service you can also restart the gluu server service
-
-7. Once the script has finished the execution, you might also need to run the `# chown node:node -R /opt/gluu/node/passport/ `command in order to se the appropriate file system's permissions as well
+    5.7. Once the script has finished the execution, you might also need to run the `# chown node:node -R /opt/gluu/node/passport/ `command in order to se the appropriate file system's permissions as well
