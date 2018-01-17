@@ -1,19 +1,23 @@
 # **Inbound SAML authentication scenario using the passport module**
 
-## **Overview**
+## Overview
 
-Inbound SAML scenario enables you to configure your Gluu Server to delegate user authentication to an external SAML IDP.
+The Gluu Server can be configured to delegate user authentication to one or more external SAML IDPs. 
 
-The Gluu Server supports two main approaches to inbound SAML. Which method to choose depends on how many external IDPs you need to support at once.
+If only one external SAML IDP needs to be supported, i.e. a one-off integration, follow the [SAML interception script](https://github.com/GluuFederation/oxAuth/tree/evolveip/Server/integrations/saml) instructions. 
 
-### One external IDP
-If you only need to support one external IDP, i.e. it is a one-off integration, you can use the [SAML interception script](https://github.com/GluuFederation/oxAuth/tree/evolveip/Server/integrations/saml) to send users the the external IDP for authentication.
+If multiple external IDPs need to be supported, follow the instructions below. 
 
-### Multiple external IDPs
-If you have a requirement to support many external IDPs and in order to enable the inbound SAML SSO, you should use the Passport module as described in the following sections below.
+!!! Note
+    Previous versions of Gluu relied on the Asimba SAML proxy to achieve inbound SAML. Asimba docs can be found [here](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.1/3.1.1/source/authn-guide/inbound-saml-asimba.md). 
 
-Post-authentication, if a local account doesn't already exist for an user, the script performs just-in-time provisioning, adding it to the Gluu OpenLDAP server's database. Thus Gluu's SAML IDP and OpenID Connect Provider can aggregate users' personal data (attributes/claims) locally and provide SSO experience during subsequent requests for their identity from remote parties utilizing OpenID Connect, SAML or CAS protocols.
+### About Passport  
+Passport is an MIT licensed Express-based web application. We've modified it to call oxTrust APIs for its non-static configuration. Because its configuration is stored centrally in LDAP, you can scale Passport even in clustered topologies.
 
+### User Provisioning
+After authentication at an external IDP, both strategies mentioned above support just-in-time (JIT) user provisioning if there is no existing user record in Gluu. Once user information (attributes/claims) is obtained, it can be used by Gluu for SSO to applications.
+
+## Instructions
 The steps for configuring Gluu Server for inbound SAML scenario using Passport.js are as follows:
 
 1. [Enable passport module in Gluu](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#enable-passport-module-in-gluu)
