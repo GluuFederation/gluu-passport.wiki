@@ -53,6 +53,8 @@ A Gluu Server CE 3.1.2 already installed with the Passport module enabled as wel
 a. If the user exists then the user is logged into the system; in case some of their attributes are changed, they will be updated in existing user entry as well
 b. If the user does not exist, the interception script will first create a new user entry in the Gluu OpenLDAP server's tree and then will log in the user into the system.
 
+## Enable Passport
+
 1. Navigate to `Configuration `> `Manage Custom Scripts`;
 2. In the `Person Authentication` tab, find and enable the `passport_saml` script;
 
