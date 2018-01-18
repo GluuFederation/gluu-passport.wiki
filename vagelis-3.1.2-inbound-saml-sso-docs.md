@@ -152,8 +152,8 @@ Placeholder URLs like `https://idp.example.com` must be replaced with the URLs o
     * `email` - the user's email
     * `username` - the user's username (uid) 
     * `displayName` - a display name for the user
-    * `id` = the user's userid
-    * `name` = the user's full name
+    * `id` - the user's userid
+    * `name` - the user's full name
     * `givenName` - the user's first name
     * `familyName` - the user's last name
 
