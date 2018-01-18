@@ -200,7 +200,7 @@ Follow guidelines below to install the Demo app at your Gluu Server host. Config
 5. Move the downloaded files into "node" user home directory: `# cp -R ./Inbound-SAML-Demo /home/node/`
 6. Ensure correct permissions are set for the directory: `# chown -R node:node /home/node/Inbound-SAML-Demo/`
 7. Switch to "node" user: `# su - node`
-8. Copy your already finalized `passport-saml-config.json` file which was used during [registering external IDPs for Passport Inbound SSO stage](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-trust-relationships-with-external-idps) into app's directory: `$ cp /etc/gluu/conf/passport-saml-config.json ~/Inbound-SAML-Demo/
+8. Copy your already finalized `passport-saml-config.json` file which was used during [registering external IDPs for Passport Inbound SSO stage](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-trust-relationships-with-external-idps) into app's directory: `$ cp /etc/gluu/conf/passport-saml-config.json ~/Inbound-SAML-Demo/`
 9. Edit `~/Inbound-SAML-Demo/client-config.json` file and provide proper values for the `ClientID` (the `inum` attribute found in client's properties after it has been registered to Gluu Server), `clientSecret`, and `hostname` (FQDN of this Gluu Server instance) properties
 10. Initialize the Demo app by running next commands:
     * `$ cd ~/Inbound-SAML-Demo/`
@@ -208,6 +208,8 @@ Follow guidelines below to install the Demo app at your Gluu Server host. Config
 11. Run the application: `$ node server.js`
 
 > !!! NOTE: Starting the server as described above will effectively render this SSH session unusable while allowing to observe a useful debug output it will redirect to stdout. Consider starting another SSH session in a separate console window to be able to modify different parts of configuration and study other logs at the same time.
+
+> !!! NOTE: The Demo application is a simplistic web application developed with a sole purpose of showcasing Passport-SAML authentication strategy in Gluu Server CE. Leaving any application of such kind running on a mission critical servers for prolonged period of time potentially creates a security breach and is strongly discouraged! 
 
 #### The actual test's steps:
 
