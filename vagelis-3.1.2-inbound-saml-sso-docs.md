@@ -181,7 +181,7 @@ For the sake of simplicity we recommend approach that re-uses `Node.js` setup at
 
 Follow guidelines below to install the Demo app at your Gluu Server host. Configuration steps are separated in two mandatory parts: web UI phase and console phase.
 
-Web UI configuration steps:
+#### Web UI configuration steps:
 
 1. Log in to oxTrust web UI of the Gluu Server with Passport module as administrator user
 2. At the "OpenID Connect -> Clients" page register a new OIDC client to your Gluu Server; the following properties **must** be set as specified below:
@@ -191,7 +191,7 @@ Web UI configuration steps:
     * "Scopes" must contain `openid`, `email`, `user_name` and `profile` values
     * "Client secret" must not be empty
 
-Console configuration steps:
+#### Console configuration steps:
 
 1. Connect to the Gluu Server with Passport module via SSH
 2. Login to its chroot container: `# service gluu-server-3.1.2 login`
@@ -209,7 +209,7 @@ Console configuration steps:
 
 > !!! NOTE: Starting the server as described above will effectively render this SSH session unusable while allowing to observe a useful debug output it will redirect to stdout. Consider starting another SSH session in a separate console window to be able to modify different parts of configuration and study other logs at the same time.
 
-The actual test's steps:
+#### The actual test's steps:
 
 1. Add mapping entry pointing "passport-saml-demo-app.gluu.org" name to ip address of the Gluu Server where you have Demo app installed to "hosts" file of Operating System where your browser runs. For *nix based OSes the usual location of the file is at `/etc/hosts`.
 2. Open a web browser at the machine where mapping was created on the previous step and navigate to `http://passport-saml-demo-app.gluu.org:3000`.
