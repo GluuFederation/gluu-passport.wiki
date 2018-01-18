@@ -60,11 +60,14 @@ Make sure you have deployed Passport.js during installation of your Gluu Server.
 Then follow the next steps:
 
 1. Navigate to `Configuration `> `Manage Custom Scripts`;
-2. In the `Person Authentication` tab, find and enable the pre-packaged `passport_saml` script;
+2. In the `Person Authentication` tab, find and enable the `passport_saml` script;
 
 ![enable-passport](../img/user-authn/passport/enable_passport_01.png)
 
-3. (Optional) Substitute existing content in the "Script" field with the latest [SAML Passport Authenticator script](https://github.com/GluuFederation/oxAuth/blob/master/Server/integrations/saml-passport/SamlPassportAuthenticator.py). Change value in the "Level" which set both priority of this authentication method and its order in the list on this page.
+!!! Note
+    This script is updated from time to time. We recommend confirming that the script included in your distribution of Gluu matches the most up
+
+3. Substitute existing content in the "Script" field with the latest [SAML Passport Authenticator script](https://github.com/GluuFederation/oxAuth/blob/master/Server/integrations/saml-passport/SamlPassportAuthenticator.py). Change value in the "Level" which set both priority of this authentication method and its order in the list on this page.
 
 4. Click the "Update" button at the bottom of the page.
 
