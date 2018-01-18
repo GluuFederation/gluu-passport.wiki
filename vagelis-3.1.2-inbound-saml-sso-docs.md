@@ -90,11 +90,9 @@ Then follow the next steps:
 
 ### Register External IDP(s) with home IDP
 
-In order to make your Passport module setup aware of any external IDPs (so as your users are able to authenticate) some basic information are needed about them. By default the script expects to find this configuration into the `/etc/gluu/conf/passport-saml-config.json` file. It is formatted as a JSON object and each additional IDP is introduced as an embedded JSON object as well. A sample IDP configuration is provided below. Once the modifications are done, the `passport` service must be restarted in order to apply the changes and to generate the new metadata files:
+In order to make Passport module aware of external IDPs you want to offer to your users as authentication options some basic information about them is required. By default Passport expects to find this configuration in `/etc/gluu/conf/passport-saml-config.json` file. Its contents are formatted as a JSON object and each additional IDP is introduced as a JSON object embedded into it as well. A sample configuration containing entries for two external IDPs is provided below. Once the file is updated, the `passport` service must be restarted in order to apply the changes and to trigger generation of new metadata files: `# service passport restart`
 
-`service passport restart`
-
-> !!! NOTE: The certificates used in this file must follow the PEM (base64-encoded) format with the "BEGIN" and "END" separators stripped, and it must not contain any kind of line break characters (new line, carriage return, space etc). The next command can be used to transform an existing X.509, PEM-encoded certificate into text of the required format: `# cat ~/your_cert.crt | grep -v '^---' | tr -d '\n'`
+> !!! NOTE: All certificates' entries used in this file must be derived from the PEM (base64-encoded) formatted x.509 certificates with the "-BEGIN-" and "-END-" separators stripped and any kind of line break characters (new line, carriage return, space etc) removed from them (effectively this means a single base64-encoded string representing body of a certificate). The next command can be used to transform an existing X.509, PEM-encoded certificate into string of the required format: `# cat ~/your_cert.crt | grep -v '^---' | tr -d '\n'`
 
 ```
 {"idp1": {"entryPoint": "https://idp.example.com/idp/profile/SAML2/POST/SSO",
