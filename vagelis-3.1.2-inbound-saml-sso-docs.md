@@ -203,8 +203,8 @@ Console configuration steps:
 8. Copy your already finalized `passport-saml-config.json` file which was used during [registering external IDPs for Passport Inbound SSO stage](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-trust-relationships-with-external-idps) into app's directory: `$ cp /etc/gluu/conf/passport-saml-config.json ~/Inbound-SAML-Demo/
 9. Edit `~/Inbound-SAML-Demo/client-config.json` file and provide proper values for the `ClientID` (the `inum` attribute found in client's properties after it has been registered to Gluu Server), `clientSecret`, and `hostname` (FQDN of this Gluu Server instance) properties
 10. Initialize the Demo app by running next commands:
-    5.1. `$ cd ~/Inbound-SAML-Demo/`
-    5.2. `$ npm install`
+    * `$ cd ~/Inbound-SAML-Demo/`
+    * `$ npm install`
 11. Run the application: `$ node server.js`
 
 > !!! NOTE: Starting the server as described above will effectively render this SSH session unusable while allowing to observe a useful debug output it will redirect to stdout. Consider starting another SSH session in a separate console window to be able to modify different parts of configuration and study other logs at the same time.
