@@ -169,15 +169,17 @@ The actual process of creating the trusts will differ across IDP implementations
 
 ## Testing the resulting setup
 
-A simple test for any Passport authentication scenario, can be done by composing an OpenID Connect authorization request URL and by triggering the corresponding custom authentication script in your Gluu Server. For Passport-SAML scenarios, the Gluu team proudly presents the "Proxy-client" Demo app which is described below in this section.
+A simple test for any Passport authentication scenario can be done by composing an OpenID Connect authorization request URL which will triggering the corresponding custom interception script used by Passport in your Gluu Server. For Passport-SAML scenarios, the Gluu team proudly presents the "Proxy-client" Demo app which is described below in this section.
 
-The special composition of the `state` URL query parameter allows any OpenID Connect-enabled applications to be able to enforce a Passport-SAML strategy. Such a strategy will use a specific IDP for the current user by pre-selecting it in advance.
+Special composition of the `state` URL query parameter allows any OpenID Connect-enabled applications to enforce which IDP will be used for user's authentication by pre-selecting it in advance.
 
 ### Testing with the Demo app
 
-The `Proxy-client` demo application relies on the node.js framework and has been developed by the Gluu team to test the Inbound SAML scenario powered by the relevant Passport module. The project requires the latest version of node.js to be installed on the machine where the app will be running.
+The `Proxy-client` demo application relies on the `Node.js` framework and has been developed by Gluu team to provide an easy way for implementers to test the Inbound SAML scenario powered by the Passport module. The project requires the latest version of `Node.js` to be installed on the machine where the app will be running.
 
-To configure the application follow the steps below:
+For the sake of simplicity we recommend approach re-using `Node.js` setup at the core of the Passport module itself to run the Demo app. Optionally, a separate machine could be used to host it to achieve closer similarity with real-world scenarios.
+
+Please follow steps below to install Demo app at your Gluu Server machine:
 
 1. Download directly the [project's file](https://github.com/GluuFederation/Inbound-SAML-Demo) or clone the project from github `# git clone ttps://github.com/GluuFederation/Inbound-SAML-Demo`
 2. Register a new OIDC client to your Gluu Server; the following properties must be set as specified below:
