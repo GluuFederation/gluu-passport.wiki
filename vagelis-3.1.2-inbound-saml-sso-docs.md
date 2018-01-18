@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Gluu Server can be configured to delegate user authentication to one or more external SAML IDPs. 
+The Gluu Server can be configured to delegate user authentication to one or more external SAML IDPs using the Passport.js authentication middleware. Passport is an MIT licensed, Express-based web application which we modified to call oxTrust APIs for its non-static configuration.
 
 If only one external SAML IDP needs to be supported (a one-off integration), consider following the [SAML interception script](https://github.com/GluuFederation/oxAuth/tree/evolveip/Server/integrations/saml) instructions. 
 
@@ -11,11 +11,8 @@ If multiple external IDPs need to be supported, approach described in this paper
 !!! Note
     Previous versions of Gluu relied on the Asimba SAML proxy to achieve inbound SAML. Asimba docs can be found [here](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.1/3.1.1/source/authn-guide/inbound-saml-asimba.md). 
 
-### About Passport  
-Passport is an MIT licensed Express-based web application. We've modified it to call oxTrust APIs for its non-static configuration.
-
 ### User Provisioning
-After authentication at an external IDP, both strategies mentioned above support just-in-time (JIT) user provisioning if there is no existing user record in Gluu. Once user information (attributes/claims) is obtained, it can be used by Gluu for SSO to applications.
+After authentication at an external IDP, both strategies mentioned above support just-in-time (JIT) user provisioning if there is no existing user record in Gluu. Once personal data has been obtained and added to Gluu's local LDAP directory store, it can be used to offer SSO to any application leveraging Gluu for authentication. 
 
 ## Instructions
 The steps for configuring Gluu Server for inbound SAML scenario using Passport.js are as follows:
