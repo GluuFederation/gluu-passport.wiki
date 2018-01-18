@@ -181,7 +181,7 @@ For the sake of simplicity we recommend approach that re-uses `Node.js` setup at
 
 Follow guidlines below to install the Demo app at your Gluu Server machine. Steps are separated in 2 different parts: web UI phase and console phase.
 
-Web UI steps:
+Web UI configuration steps:
 
 1. Log in to oxTrust web UI of the Gluu Server with Passport module as administrator user
 2. At the "OpenID Connect -> Clients" page register a new OIDC client to your Gluu Server; the following properties **must** be set as specified as shown below:
@@ -194,7 +194,7 @@ Web UI steps:
 
     2.4. "Client secret" must not be empty
 
-Console steps:
+Console configuration steps:
 
 1. Connect to the Gluu Server with Passport module via SSH
 2. Login to its chroot container: `# service gluu-server-3.1.2 login`
