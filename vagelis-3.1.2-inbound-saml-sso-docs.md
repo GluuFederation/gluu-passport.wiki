@@ -205,7 +205,7 @@ Follow guidelines below to install the Demo app at your Gluu Server host. Config
 10. Initialize the Demo app by running next commands:
     * `$ cd ~/Inbound-SAML-Demo/`
     * `$ npm install`
-11. Run the application: `$ node server.js`
+11. Run the application: `$ node server.js` You can stop the server by hitting `Ctrl`+`C` key combo
 
 > !!! NOTE: Starting the server as described above will effectively render this SSH session unusable while allowing to observe a useful debug output it will redirect to stdout. Consider starting another SSH session in a separate console window to be able to modify different parts of configuration and study other logs at the same time.
 
