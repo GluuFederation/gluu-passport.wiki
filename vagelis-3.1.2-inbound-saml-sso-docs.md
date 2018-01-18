@@ -117,7 +117,7 @@ In order to make Passport module aware of external IDPs you want to offer to you
                         "issuer": "urn:test2:example",
                         "identifierFormat": "urn:oasis:names:tc:SAML:2.0:nameid-format:transient",
                         "authnRequestBinding": "HTTP-POST",
-                        "additionalAuthorizeParams": "<Some additinal params json>",
+                        "additionalAuthorizeParams": "",
                         "skipRequestCompression": "true",
                         "logo_img":"{Provider Logo url #1}",
                         "enable":"true",
@@ -135,7 +135,7 @@ In order to make Passport module aware of external IDPs you want to offer to you
                 }       
 }
 ```
-> !!! NOTE: All the given parameters are mandatory and must be included in the file; an empty string value can also be used in cases where a specific format for the value is not needed
+> !!! NOTE: All parameters listed in the configuration above must be included in the file for it to be validate by the Passport module; an empty string value can be used when some of them are not actually needed for a specific external IDP, as in case of "additionalAuthorizeParams" parameter of `idp2` in the example
 
 Placeholder URLs like `https://idp.example.com` must be replaced with the URLs of corresponding actual remote IDPs. Meaning of each property is described in detail below:
 
@@ -159,13 +159,11 @@ Placeholder URLs like `https://idp.example.com` must be replaced with the URLs o
 
 ### Register Passport's SP with external IDPs
 
-Your Passport server will generate SAML SP metadata for every IDP that is listed in its `passport-saml-config.json` file. After this is achieved the next step is to register its SP at all remote IDPs which you want to present as authentication options to your user, in order to create a trust relationship between each of them and the SP.
+Your Passport server will generate its SAML SP's metadata for every IDP that is listed in its `passport-saml-config.json` file if it successfully validates configuration submitted there. After this is achieved the next step is to register its SP at all remote IDPs which you want to present as authentication options to your users, in order to create a trust relationships between each of them and the SP.
 
-The metadata are published as URLs similar to this `https://<hostname>/passport/auth/meta/idp/<IDP-id-from-passport-saml-config>` format. They can also be found under the `/opt/gluu/node/passport/server/idp-metadata` directory within Gluu's container. Moreover they can also be copied and be uploaded to remote IDPs.
+The metadata are published as URLs similar to this `https://<hostname>/passport/auth/meta/idp/<IDP-id-from-passport-saml-config>` format. It can also be found under `/opt/gluu/node/passport/server/idp-metadata` directory within Gluu's chroot container, copied to your local machine and then uploaded to remote IDPs.
 
-The actual process of creating the trust will differ among the IDP implementations. For example, for cases where a remote IDP is represented by another Gluu Server CE instance, then please consult the relevant [documentation page](https://gluu.org/docs/ce/3.1.2/admin-guide/saml/#create-a-trust-relationship) for more details. In case of any other SAML IDP implementations, then consult their corrsponding documentation too.
-
-> !!! NOTE: The Passport module (server) will generate metadata only when all the required data have been provided properly into the `passport-saml-config.json` file
+The actual process of creating the trusts will differ across IDP implementations. For example, for cases when a remote IDP is represented by another Gluu Server CE instance, please consult the relevant [documentation page](https://gluu.org/docs/ce/3.1.2/admin-guide/saml/#create-a-trust-relationship) for more details. In case of other SAML IDP implementations you'll need to consult their corresponding documentation.
 
 > !!! NOTE: When registering Passport server's SP to every remote IDP, you must ensure that at least `username` and `email` attributes will be provided by them for each user
 
