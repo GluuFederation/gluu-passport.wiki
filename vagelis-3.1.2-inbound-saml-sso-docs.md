@@ -92,8 +92,6 @@ Then follow the next steps:
 
 In order to make Passport module aware of external IDPs you want to offer to your users as authentication options some basic information about them is required. By default Passport expects to find this configuration in `/etc/gluu/conf/passport-saml-config.json` file. Its contents are formatted as a JSON object and each additional IDP is introduced as a JSON object embedded into it as well. A sample configuration containing entries for two external IDPs is provided below. Once the file is updated, the `passport` service must be restarted in order to apply the changes and to trigger generation of new metadata files: `# service passport restart`
 
-> !!! NOTE: All certificates' entries used in this file must be derived from the PEM (base64-encoded) formatted x.509 certificates with the "-BEGIN-" and "-END-" separators stripped and any kind of line break characters (new line, carriage return, space etc) removed from them (effectively this means a single base64-encoded string representing body of a certificate). The next command can be used to transform an existing X.509, PEM-encoded certificate into string of the required format: `# cat ~/your_cert.crt | grep -v '^---' | tr -d '\n'`
-
 ```
 {"idp1": {"entryPoint": "https://idp.example.com/idp/profile/SAML2/POST/SSO",
                 "issuer": "urn:test:example",
@@ -139,25 +137,25 @@ In order to make Passport module aware of external IDPs you want to offer to you
 ```
 > !!! NOTE: All the given parameters are mandatory and must be included in the file; an empty string value can also be used in cases where a specific format for the value is not needed
 
-Placeholder URLs like `https://idp.example.com` must be replaced with the URLs of corresponding actual remote IDPs. The meaning of each property is described in detail below:
+Placeholder URLs like `https://idp.example.com` must be replaced with the URLs of corresponding actual remote IDPs. Meaning of each property is described in detail below:
 
 * `entryPoint` - IDP's entry point, an endpoint's URL where a SAML request must be sent to
-* `issuer` - A string specifying an `entityid`. This is used by the Passport module for representing itself in SAML requests that are sent to the IDPs (thus it allows using different `entityid` values for every registered IDP)
-* `identifierFormat` - The name of the identifier's format
-* `authnRequestBinding` - If set to "HTTP-POST", then a request authentication against the IDP is done via an HTTP POST binding, otherwise defaults to HTTP Redirect
-* `additionalAuthorizeParams` - A dictionary of additional query params which can be added in order to 'authorize' requests
-* `skipRequestCompression` - If set to "true", then the SAML request from the service provider will not be compressed.
-* `logo_img` - A URL pointing to the IDP's logo. It is used by the Gluu's Passport login page
-* `enable` - If set to "true", then this IDP is allowed to be used by users that try to get authenticated in the current Gluu Server 
-* `cert` - The IDP's public PEM-encoded X.509 certificate with the `BEGIN CERTIFICATE` and `END CERTIFICATE` tag lines. The lines are stripped and all line breaking characters ("\n", "\r") are removed.
-* `reverseMapping` - An embedded JSON object defining how the SAML attributes' names can be mapped to attributes that are used internally by the Passport module:
-    * `email` the user's email
-    * `username` the user's username (uid) 
-    * `displayName` a display name for the user
-    * `id` the user's userid
-    * `name` the user's full name
-    * `givenName` the user's first name
-    * `familyName` the user's last name
+* `issuer` - A string specifying an `entityid` Passport's SP must use when communicating with this specific external IDP. In particular, it allows usage of different `entityid` values for each of registered IDPs. If not needed, the same `entityid` can be used in all entries in the file.
+* `identifierFormat` - uri specifying name identifier's ("nameid's") format to request/expect from this remote IDP
+* `authnRequestBinding` - If set to "HTTP-POST", then authentication request sent to `entryPoint` will use POST HTTP method (SAML's HTTP POST binding), otherwise defaults to HTTP method (HTTP Redirect binding)
+* `additionalAuthorizeParams` - A dictionary of additional query parameters which can be added in order to 'authorize' requests
+* `skipRequestCompression` - If set to "true", then the SAML request to this service provider will not be compressed.
+* `logo_img` - A URL pointing to the IDP's logo used by the Gluu's Passport login page. Can be an empty string if not required
+* `enable` - If set to "true", then this IDP is allowed to be used by users that try to get authenticated at this Gluu Server 
+* `cert` - The IDP's PEM-encoded X.509 certificate with the `BEGIN CERTIFICATE` and `END CERTIFICATE` separator lines stripped and all line breaking characters (new line, carriage return, space etc) removed from it. Effectively this means a single base64-encoded string representing body of a certificate. Next command can be used to transform an existing X.509, PEM-encoded certificate into string of the required format: `# cat ~/your_cert.crt | grep -v '^---' | tr -d '\n'`
+* `reverseMapping` - An embedded JSON object defining how the SAML attributes' names must be mapped to attributes that are used internally by the Passport module:
+    * `email` - the user's email
+    * `username` - the user's username (uid) 
+    * `displayName` - a display name for the user
+    * `id` = the user's userid
+    * `name` = the user's full name
+    * `givenName` - the user's first name
+    * `familyName` - the user's last name
 
 ### Register Passport's SP with external IDPs
 
