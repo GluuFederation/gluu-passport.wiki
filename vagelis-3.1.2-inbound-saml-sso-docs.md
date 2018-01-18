@@ -60,30 +60,29 @@ Make sure you have deployed Passport.js during installation of your Gluu Server.
 Then follow the next steps:
 
 1. Navigate to `Configuration `> `Manage Custom Scripts`;
-2. In the `Person Authentication` tab, find and enable the existing Passport script;
+2. In the `Person Authentication` tab, find and enable the pre-packaged `passport_saml` script;
 
 ![enable-passport](../img/user-authn/passport/enable_passport_01.png)
 
-3. Update the existing content in the Script field with the [ IDP MultiAuthn interception script](https://github.com/GluuFederation/oxAuth/blob/master/Server/integrations/passport/PassportExternalAuthenticator.py)
+3. (Optional) Substitute existing content in the "Script" field with the latest [SAML Passport Authenticator script](https://github.com/GluuFederation/oxAuth/blob/master/Server/integrations/saml-passport/SamlPassportAuthenticator.py). Change value in the "Level" which set both priority of this authentication method and its order in the list on this page.
 
-> !!! NOTE: Rather than replacing the existing script, you can also add a new strategy by scrolling to the bottom of the page.
-
-4. Click on `update `at the end of the page.
+4. Click the "Update" button at the bottom of the page.
 
 ![](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.2/3.1.2/source/img/user-authn/passport/update_passport_02.png)
 
-5. Now navigate to `Configuration `>` Manage Authentication` > `Passport Authentication Method`
-6. Select "Enabled" from `Passport Support` drop-down list;
+5. Navigate to `Configuration `>` Manage Authentication` > `Passport Authentication Method`
+
+6. Select "Enabled" from `Passport Support` drop-down list and click the "Update" button
 
 ![](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.2/3.1.2/source/img/user-authn/passport/passport_auth_method_03.png)
 
-7. Once the configuration and settings have been entered, restart the `passport` service by following the below instructions:
+7. Once initial configuration is completed, restart the `passport` service by following the below instructions:
 
-    7.1. Login to chroot.
+    7.1. Login to chroot container
 
-    7.2. Enter the following command to stop: `service passport stop`
+    7.2. Stop the service: `service passport stop`
 
-    7.3. Enter the following command to start: `service passport start`
+    7.3. Start the service: `service passport start`
 
 > !!! NOTE: In case if Passport is not available as service you can also restart the Gluu Server's main service itself
 
