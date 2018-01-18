@@ -135,7 +135,7 @@ In order to make Passport module aware of external IDPs you want to offer to you
                 }       
 }
 ```
-> !!! NOTE: All parameters listed in the configuration above must be included in the file for it to be validate by the Passport module; an empty string value can be used when some of them are not actually needed for a specific external IDP, as in case of "additionalAuthorizeParams" parameter of `idp2` in the example
+> !!! NOTE: All parameters listed in the configuration above must be included in the file for it to be validated by the Passport module. An empty string value can still be used when some of them are not actually needed for a specific external IDP, as in case of "additionalAuthorizeParams" parameter of `idp2` in the example.
 
 Placeholder URLs like `https://idp.example.com` must be replaced with the URLs of corresponding actual remote IDPs. Meaning of each property is described in detail below:
 
