@@ -185,12 +185,11 @@ Web UI configuration steps:
 
 1. Log in to oxTrust web UI of the Gluu Server with Passport module as administrator user
 2. At the "OpenID Connect -> Clients" page register a new OIDC client to your Gluu Server; the following properties **must** be set as specified as shown below:
-
-    2.1. "Redirect login uri" contains the `http://passport-saml-demo-app.gluu.org:3000/profile/` URI
-    2.2. "Grant types" contains `authorization_code` and `implicit` values
-    2.3. "Response types" contains `code` and `id_token` values
-    2.4. "Scopes" must contain `openid`, `email`, `user_name` and `profile` values
-    2.5. "Client secret" must not be empty
+   2.1. "Redirect login uri" contains the `http://passport-saml-demo-app.gluu.org:3000/profile/` URI
+   2.2. "Grant types" contains `authorization_code` and `implicit` values
+   2.3. "Response types" contains `code` and `id_token` values
+   2.4. "Scopes" must contain `openid`, `email`, `user_name` and `profile` values
+   2.5. "Client secret" must not be empty
 
 Console configuration steps:
 
