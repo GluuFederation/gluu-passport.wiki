@@ -12,7 +12,7 @@ If multiple external IDPs need to be supported, approach described in this paper
     Previous versions of Gluu relied on the Asimba SAML proxy to achieve inbound SAML. Asimba docs can be found [here](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.1/3.1.1/source/authn-guide/inbound-saml-asimba.md). 
 
 ### User Provisioning
-After authentication at an external IDP, both strategies mentioned above support just-in-time (JIT) user provisioning if there is no existing user record in Gluu. Once personal data has been obtained and added to Gluu's local LDAP directory store, it can be used to offer SSO to any application leveraging Gluu for authentication. 
+After authentication at an external IDP, if there is no existing user record in Gluu, both strategies mentioned above support just-in-time (JIT) user provisioning. Once personal data has been obtained and added to Gluu's local LDAP directory service, it can be used to offer SSO to any application leveraging Gluu for authentication. 
 
 ## Instructions
 The steps for configuring Gluu Server for inbound SAML scenario using Passport.js are as follows:
