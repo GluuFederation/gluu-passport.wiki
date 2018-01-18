@@ -177,12 +177,21 @@ Special composition of the `state` URL query parameter allows any OpenID Connect
 
 The `Proxy-client` demo application relies on the `Node.js` framework and has been developed by Gluu team to provide an easy way for implementers to test the Inbound SAML scenario powered by the Passport module. The project requires the latest version of `Node.js` to be installed on the machine where the app will be running.
 
-For the sake of simplicity we recommend approach re-using `Node.js` setup at the core of the Passport module itself to run the Demo app. Optionally, a separate machine could be used to host it to achieve closer similarity with real-world scenarios.
+For the sake of simplicity we recommend approach that re-uses `Node.js` setup at the core of your Gluu Server's Passport module itself to run the Demo app. Optionally, a separate machine could be used to host it to achieve closer similarity with real-world scenarios.
 
-Please follow steps below to install Demo app at your Gluu Server machine:
+Please follow steps below to install the Demo app at your Gluu Server machine:
 
-1. Download directly the [project's file](https://github.com/GluuFederation/Inbound-SAML-Demo) or clone the project from github `# git clone ttps://github.com/GluuFederation/Inbound-SAML-Demo`
-2. Register a new OIDC client to your Gluu Server; the following properties must be set as specified below:
+1. Connect to your Gluu Server where Passport module is running via SSH
+2. Login to its chroot container: `# service gluu-server-3.1.2 login`
+3. Download [project's file](https://github.com/GluuFederation/Inbound-SAML-Demo) manually and upload them to this machine, or clone the project using `git` `# git clone https://github.com/GluuFederation/Inbound-SAML-Demo`
+4. Edit the `client-config.json` file inside the application's main directory and provide proper values for the `ClientID` (the `inum` attribute found in client's properties after it has been registered to Gluu Server), `clientSecret`, and `hostname` (FQDN of your Gluu Server host) properties
+5. Copy the `passport-saml-config.json` which was used during [registering external IDPs for Passport Inbound SSO](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-trust-relationships-with-external-idps) into Demo app's main directory
+6. Make sure that the Demo app's main directory in the console, is the current working directory. Then please execute the following commands:
+
+    5.1. `# npm install`
+
+    5.2. `# node server.js`
+7. Register a new OIDC client to your Gluu Server; the following properties must be set as specified below:
 
     2.1. "Redirect login uri" contains the `http://localhost:3000/profile/` URI
 
@@ -191,21 +200,12 @@ Please follow steps below to install Demo app at your Gluu Server machine:
     2.3. "Response types" contains `code` and `id_token` values
 
     2.4. "Client secret" must not be empty
-
-3. Edit the `client-config.json` file inside the application's main directory and provide proper values for the `ClientID` (the `inum` attribute found in client's properties after it has been registered to Gluu Server), `clientSecret`, and `hostname` (FQDN of your Gluu Server host) properties
-4. Copy the `passport-saml-config.json` which was used during [registering external IDPs for Passport Inbound SSO](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-trust-relationships-with-external-idps) into Demo app's main directory
-5. Make sure that the Demo app's main directory in the console, is the current working directory. Then please execute the following commands:
-
-    5.1. `# npm install`
-
-    5.2. `# node server.js`
-
-6. Open a web browser and navigate to `http://localhost:3000`. Then select one of the IDPs displayed on the page in order to initiate the test flow. Eventually you should be redirected to the chosen IDP following the Inbound SAML flow
+8. Open a web browser and navigate to `http://localhost:3000`. Then select one of the IDPs displayed on the page in order to initiate the test flow. Eventually you should be redirected to the chosen IDP following the Inbound SAML flow
 ![](https://github.com/GluuFederation/Inbound-SAML-Demo/raw/master/images/demo_1.png)
 7. After logging in the IDP, you'll be redirected back to your Gluu Server instance where you might be asked to authorize the release of your personal data to the Demo app 
 ![](https://github.com/GluuFederation/Inbound-SAML-Demo/raw/master/images/demo_2.png)
-8. After giving your consent to release requested claims you'll be sent back to the Demo app with an authorization code which is needed for retrieving your personal data
-9. The application will display the retrieved claims using the code on its "/profile" page 
+9. After giving your consent to release requested claims you'll be sent back to the Demo app with an authorization code which is needed for retrieving your personal data
+10. The application will display the retrieved claims using the code on its "/profile" page 
 ![](https://github.com/GluuFederation/Inbound-SAML-Demo/raw/master/images/demo_3.png)
 Video featuring the Demo app in action can be found [here](https://www.youtube.com/watch?v=ubhDgGU8C8s&feature=youtu.be)
 
