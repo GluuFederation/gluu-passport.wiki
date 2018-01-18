@@ -184,7 +184,7 @@ Follow guidelines below to install the Demo app at your Gluu Server machine. Con
 Web UI configuration steps:
 
 1. Log in to oxTrust web UI of the Gluu Server with Passport module as administrator user
-2. At the "OpenID Connect -> Clients" page register a new OIDC client to your Gluu Server; the following properties **must** be set as specified as shown below:
+2. At the "OpenID Connect -> Clients" page register a new OIDC client to your Gluu Server; the following properties **must** be set as specified below:
     * "Redirect login uri" contains the `http://passport-saml-demo-app.gluu.org:3000/profile/` URI
     * "Grant types" contains `authorization_code` and `implicit` values
     * "Response types" contains `code` and `id_token` values
