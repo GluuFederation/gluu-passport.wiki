@@ -209,7 +209,7 @@ Follow guidelines below to install the Demo app at your Gluu Server host. Config
 
 > !!! NOTE: Starting the server as described above will effectively render this SSH session unusable while allowing to observe a useful debug output it will redirect to stdout. Consider starting another SSH session in a separate console window to be able to modify different parts of configuration and study other logs at the same time.
 
-> !!! NOTE: The Demo application is a simplistic web application developed with a sole purpose of showcasing Passport-SAML authentication strategy in Gluu Server CE. Leaving any application of such kind running on mission critical servers for prolonged period of time potentially leads to a security breach and is strongly discouraged! 
+> !!! WARNING: The Demo application is a simplistic web application developed with a sole purpose of showcasing Passport-SAML authentication strategy in Gluu Server CE. Leaving any application of such kind running on mission critical servers for prolonged period of time potentially leads to a security breach and is strongly discouraged! 
 
 #### The actual test's steps:
 
