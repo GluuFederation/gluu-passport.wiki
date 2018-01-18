@@ -53,42 +53,33 @@ A Gluu Server CE 3.1.2 already installed with the Passport module enabled as wel
 a. If the user exists then the user is logged into the system; in case some of their attributes are changed, they will be updated in existing user entry as well
 b. If the user does not exist, the interception script will first create a new user entry in the Gluu OpenLDAP server's tree and then will log in the user into the system.
 
-## **Enable Passport module in Gluu**
-
-Make sure you have deployed Passport.js during installation of your Gluu Server.
-
-Then follow the next steps:
-
 1. Navigate to `Configuration `> `Manage Custom Scripts`;
 2. In the `Person Authentication` tab, find and enable the `passport_saml` script;
 
 ![enable-passport](../img/user-authn/passport/enable_passport_01.png)
 
 !!! Note
-    This script is updated from time to time. We recommend confirming that the script included in your distribution of Gluu matches the most up
+    This script is updated from time to time. We recommend checking the [SAML Passport Authenticator script](https://github.com/GluuFederation/oxAuth/blob/master/Server/integrations/saml-passport/SamlPassportAuthenticator.py) and confirming it matches the script included in your distribution of Gluu.
 
-3. Substitute existing content in the "Script" field with the latest [SAML Passport Authenticator script](https://github.com/GluuFederation/oxAuth/blob/master/Server/integrations/saml-passport/SamlPassportAuthenticator.py). Change value in the "Level" which set both priority of this authentication method and its order in the list on this page.
-
-4. Click the "Update" button at the bottom of the page.
+3. Click the "Update" button at the bottom of the page.
 
 ![](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.2/3.1.2/source/img/user-authn/passport/update_passport_02.png)
 
-5. Navigate to `Configuration `>` Manage Authentication` > `Passport Authentication Method`
+4. Navigate to `Configuration `>` Manage Authentication` > `Passport Authentication Method`
 
-6. Select "Enabled" from `Passport Support` drop-down list and click the "Update" button
+5. Select "Enabled" from `Passport Support` drop-down list and click the "Update" button
 
 ![](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.2/3.1.2/source/img/user-authn/passport/passport_auth_method_03.png)
 
-7. Once initial configuration is completed, restart the `passport` service by following the below instructions:
+6. Once initial configuration is completed, restart the `passport` service by following the below instructions:
 
-    7.1. Login to chroot container
+    6.1. Login to chroot container
 
-    7.2. Stop the service: `service passport stop`
+    6.2. Stop the service: `service passport stop`
 
-    7.3. Start the service: `service passport start`
+    6.3. Start the service: `service passport start`
 
 > !!! NOTE: In case if Passport is not available as service you can also restart the Gluu Server's main service itself
-
 ## Configure trust relationships with External IDP(s)
 
 ### Register External IDP(s) with home IDP
