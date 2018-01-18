@@ -179,7 +179,7 @@ The `Proxy-client` demo application relies on the `Node.js` framework and has be
 
 For the sake of simplicity we recommend approach that re-uses `Node.js` setup at the core of your Gluu Server's Passport module itself to run the Demo app. Optionally, a separate machine could be used to host it to achieve closer similarity with real-world scenarios.
 
-Follow guidelines below to install the Demo app at your Gluu Server machine. Steps are separated in 2 different parts: web UI phase and console phase.
+Follow guidelines below to install the Demo app at your Gluu Server machine. Configuration steps are separated in two mandatory parts: web UI phase and console phase.
 
 Web UI configuration steps:
 
