@@ -179,19 +179,15 @@ The `Proxy-client` demo application relies on the `Node.js` framework and has be
 
 For the sake of simplicity we recommend approach that re-uses `Node.js` setup at the core of your Gluu Server's Passport module itself to run the Demo app. Optionally, a separate machine could be used to host it to achieve closer similarity with real-world scenarios.
 
-Follow guidlines below to install the Demo app at your Gluu Server machine. Steps are separated in 2 different parts: web UI phase and console phase.
+Follow guidelines below to install the Demo app at your Gluu Server machine. Steps are separated in 2 different parts: web UI phase and console phase.
 
 Web UI configuration steps:
 
 1. Log in to oxTrust web UI of the Gluu Server with Passport module as administrator user
 2. At the "OpenID Connect -> Clients" page register a new OIDC client to your Gluu Server; the following properties **must** be set as specified as shown below:
-
     2.1. "Redirect login uri" contains the `http://passport-saml-demo-app.gluu.org:3000/profile/` URI
-
     2.2. "Grant types" contains `authorization_code` and `implicit` values
-
     2.3. "Response types" contains `code` and `id_token` values
-
     2.4. "Client secret" must not be empty
 
 Console configuration steps:
@@ -210,11 +206,11 @@ Console configuration steps:
     5.2. `$ npm install`
 11. Run the application: `$ node server.js`
 
-> !!! NOTE: Starting the server as described above will effectively render this SSH session unusable while allowing to observe a useful debug output it will redirect to standard output. Consider starting another SSH session in a separate console window to be able to modify different part of configuration and study other logs at the same time.
+> !!! NOTE: Starting the server as described above will effectively render this SSH session unusable while allowing to observe a useful debug output it will redirect to stdout. Consider starting another SSH session in a separate console window to be able to modify different parts of configuration and study other logs at the same time.
 
 The actual test's steps:
 
-1. Add mapping entry pointing "passport-saml-demo-app.gluu.org" name to ip address of the Gluu Server where you have Demo app installed to "hosts" file of OS where your browser runs. For *nix based OSes the usual location of the file is at `/etc/hosts`.
+1. Add mapping entry pointing "passport-saml-demo-app.gluu.org" name to ip address of the Gluu Server where you have Demo app installed to "hosts" file of Operating System where your browser runs. For *nix based OSes the usual location of the file is at `/etc/hosts`.
 2. Open a web browser at the machine where mapping was created on the previous step and navigate to `http://passport-saml-demo-app.gluu.org:3000`.
 3. Select one of the IDPs displayed on the page in order to initiate the test flow. Eventually you should be redirected to the chosen IDP following the Inbound SAML flow
 ![](https://github.com/GluuFederation/Inbound-SAML-Demo/raw/master/images/demo_1.png)
