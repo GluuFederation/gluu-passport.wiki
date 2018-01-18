@@ -20,7 +20,7 @@ After authentication at an external IDP, both strategies mentioned above support
 ## Instructions
 The steps for configuring Gluu Server for inbound SAML scenario using Passport.js are as follows:
 
-1. [Enable Passport module in Gluu](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#enable-passport-module-in-gluu)
+1. [Enable Passport in Gluu](#enable-passport)
 2. [Configure trust relationships with external IDP(s)](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#configure-trust-relationships-with-external-idps)
 3. [Testing the resulting setup](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#testing-the-resulting-setup)
 4. [Implement IDP discovery ("WAYF")](https://github.com/GluuFederation/gluu-passport/wiki/vagelis-3.1.2-inbound-saml-sso-docs#implement-idp-discovery-wayf)
