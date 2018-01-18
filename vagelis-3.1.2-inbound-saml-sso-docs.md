@@ -220,7 +220,7 @@ Follow guidelines below to install the Demo app at your Gluu Server host. Config
 4. After logging in at the IDP, you'll be redirected back to your Gluu Server instance where you might be asked to authorize release of your personal data to the Demo app 
 ![](https://github.com/GluuFederation/Inbound-SAML-Demo/raw/master/images/demo_2.png)
 5. After giving your consent to release requested claims you'll be sent back to the Demo app with an authorization code which is needed for retrieving your personal data
-6. The application will display retrieved claims using on its "/profile" page 
+6. The application will display retrieved claims on its "/profile" page 
 ![](https://github.com/GluuFederation/Inbound-SAML-Demo/raw/master/images/demo_3.png)
 
 Video featuring the Demo app in action can be found [here](https://www.youtube.com/watch?v=ubhDgGU8C8s&feature=youtu.be)
