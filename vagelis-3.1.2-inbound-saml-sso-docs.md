@@ -4,7 +4,7 @@
 
 The Gluu Server can be configured to delegate user authentication to one or more external SAML IDPs using the Passport.js authentication middleware. Passport is an MIT licensed, Express-based web application which we modified to call oxTrust APIs for its non-static configuration.
 
-### One External IDP
+### One External IDPs
 If only one external SAML IDP needs to be supported (a one-off integration), consider following the [SAML interception script](https://github.com/GluuFederation/oxAuth/tree/evolveip/Server/integrations/saml) instructions. 
 
 ### Multiple External IDP
