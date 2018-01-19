@@ -14,7 +14,7 @@
 
 1. Would be nice to shift from our somewhat unconditional usage of "state" parameter to pass IDP's id to the script to our just added (3.1.2) [custom authz request parameters functionality](https://github.com/GluuFederation/oxAuth/issues/647). The custom parameter it will be using must already exist OOTB. It also could be added as an additional feature, while keeping "state" parameter approach, just in case some implementers may prefer using parameter defined by spec instead of vendor-dependent approach.
 
-### Changes needed for compliance with USG and other customers' existing setup using old Asimba/SAML script
+### Changes needed for compliance with USG and other customers' existing setups using old Asimba/SAML script
 
 1. At least USG employs "map_all_attr" mode of Asimba script operation which allows them to retrieve almost all of possible (defined at this specific instance) attributes from SAML response without need to set any attribute mappings for specific IDPs. I.e. it works like "catch everything" rule, by auto-generating a mapping array for all attributes found in Gluu's LDAP directory. In current Passport.js code we use hardcoded mappings which only cover a limited set of attributes. To achieve USG's requirements they would need to create an enormous hardcoded mapping array, and manage entries in it manually.
 
