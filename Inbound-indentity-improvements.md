@@ -67,9 +67,11 @@ Example of decisions to make:
    - Should we implement a user-assisted mapping (eg. providing admins a way to check the generated mapping and allow them to do edition)?
    
 - User enrollment behavior
+
    Currently the user is added to local LDAP. If already existing, his attributes are updated. Should we go any further here (e.g. adding it to a group)?
 
 - Testing
+
    How are we handling this? What are the most representative scenarios to test? Is there a way to cut down the amount of effort/time needed to see this running? Can we automate something here?
    
 ### Targeting 3.1.4
