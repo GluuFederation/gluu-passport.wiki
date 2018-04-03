@@ -24,7 +24,7 @@ Things we may not lose from sight when designing/developing the improvements:
 
 - Offer customers a hopefully effortless transition from Asimba to passport inbound saml
 
-- Ensure the overall strategy scales well (tenths of IDPs handled?)
+- Ensure the overall strategy scales well (dozens of IDPs handled?)
 
 ## Phases & Tasks
 
