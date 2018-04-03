@@ -36,17 +36,17 @@ To not overwhelm too much, I propose to tackle the following later:
 
 - Attributes values transformation (which is complementary to attribute mapping)
 
-### Preliminar phase
+### Preliminary phase
 
 Some time to explore and learn. A period of time to fill some gaps we may have in terms of background and concepts. Also here we can:
 
-- Invest some time to see how others are solving this problem. Examples: okta and Google
+- Invest some time to see how others are solving this problem. Examples: Okta and Google
 
-- Identify typical and not too typical use cases for inbound identity. At gluu we already have one: Support external IDPs in Gluu's support portal
+- Identify typical and non-typical use cases for inbound identity. At Gluu we already have one: allow customers to self-service registration of their external IDP for authentication to Gluu's customer facing apps (support/oxd/etc.). 
 
-- Review/assess existing open issues related to passport. Examples: [oxAuth#267](https://github.com/GluuFederation/oxAuth/issues/267), [oxAuth#777](https://github.com/GluuFederation/oxAuth/issues/777).
+- Review/assess existing open issues related to passport. Examples: [oxAuth #267](https://github.com/GluuFederation/oxAuth/issues/267), [oxAuth #777](https://github.com/GluuFederation/oxAuth/issues/777).
 
-- Identify pros/cons of our current implementation. Contrast
+- Identify pros/cons of our current implementation. Contrast.
 
 - Contribute with ideas on how to solve the puzzle. Alex wrote some inspiring [ones](Older-Alex-contribs#alexs-suggestions) already.
 
