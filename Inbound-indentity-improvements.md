@@ -1,0 +1,105 @@
+## Main objective
+
+Deliver an integral solution for inbound identity capable of dealing not only with SAML IDPs and social sites but with OpenID Connect (and CAS...)
+
+## Areas of work
+
+From my view point, there are 3 big problems to tackle (may have overlaps):
+* IDP onboarding (ie. the process of "adding" an external IDP to a Gluu installation).
+* Attribute mapping
+* Discovery (WAYF) automation
+
+## Guiding principles
+Things we may not lose from sight when designing/developing the improvements:
+
+- A very important goal is to make it **easy** for organizations to support inbound identity. We should:
+
+  - Offer a more agile setup by minimizing the amount of boring manual steps required (like editing files, doing restarts, etc.)
+  - Make the configuration processes less error prone and more pleasant (e.g by offering UI forms to fill/choose values instead of low-level tweaks) 
+  - Suggest/infer/guess parameter values if possible
+
+- Avoid repetition - seems obvious. As an example, why are `passport_saml` and `passport_social` custom scripts identical?
+
+- Strive for preserving backwards compatibility. If incompatibilities arise, clearly document the migration process (hopefully an easy one) or even supply means to automate such
+
+- Offer customers a hopefully effortless transition from Asimba to passport inbound saml
+
+- Ensure the overall strategy scales well (tenths of IDPs handled?)
+
+## Phases & Tasks
+
+### For later stages
+
+To not overwhelm too much, I propose to tackle the following later:
+
+- Discovery automation. By now just make [the user choose the IDP explicitly](https://gluu.org/docs/ce/authn-guide/inbound-saml-passport/#landing-page-discovery) (as in the passport demo app).
+
+- Attributes values transformation (which is complementary to attribute mapping)
+
+### Preliminar phase
+
+Some time to explore and learn. A period of time to fill some gaps we may have in terms of background and concepts. Also here we can:
+
+- Invest some time to see how others are solving this problem. Examples: okta and Google
+
+- Identify typical and not too typical use cases for inbound identity. At gluu we already have one: Support external IDPs in Gluu's support portal
+
+- Review/assess existing open issues related to passport. Examples: [oxAuth#267](https://github.com/GluuFederation/oxAuth/issues/267), [oxAuth#777](https://github.com/GluuFederation/oxAuth/issues/777).
+
+- Identify pros/cons of our current implementation. Contrast
+
+- Contribute with ideas on how to solve the puzzle. Alex wrote some inspiring [ones](Older-Alex-contribs#alexs-suggestions) already.
+
+- Identify node.js strategies for openid (and cas?)
+
+
+### Design phase
+
+From comments and ideas derived in previous phase, we must determine specifically how to handle IDP onboarding and Attribute mapping for each flavour (saml, openid, social, ...)
+
+Example of decisions to make:
+
+- Configurations storage
+   clientID/secrets associated to social stuff are stored at `ou=oxpassport,ou=configuration,inum=blah...,ou=appliances,o=gluu`. Should we move contents of `passport-saml-config.json` to LDAP?. How about openid or cas configs? If using LDAP, what changes are needed in schema for `oxPassportConfiguration` class?
+
+- Where/how attribute mapping happens
+   - Should the mapping be applied at passport or entirely at oxAuth (cust script)? Should we write some oxCore module to abstract out most of complexity away from Jython code then?
+   - Should we implement a user-assisted mapping (eg. providing admins a way to check the generated mapping and allow them to do edition)?
+   
+- User enrollment behavior
+   Currently the user is added to local LDAP. If already existing, his attributes are updated. Should we go any further here (e.g. adding it to a group)?
+
+- Testing
+   How are we handling this? What are the most representative scenarios to test? Is there a way to cut down the amount of effort/time needed to see this running? Can we automate something here?
+   
+### Targeting 3.1.4
+
+For this milestone we might work on:
+
+**TBD based on design decisions**
+
+As well as:
+
+- Add the openid strategy to passport app
+- Modify passport so metadata is generated on the fly (no restarts)  
+- Sketch (mock-like) the most relevant UI forms we'll need. 
+- Update oxAuth custom pages that support inbound identity
+- Implement a mechanism to add an IDP based on an already onboarded IDP (duplicate a config)
+- Write, update, polish docs. Is there a gluu page for passport social already?
+
+Also, if still applicable we can:
+- Embrace the "newer" custom pages design for cases like [this](https://raw.githubusercontent.com/jgomer2001/testing/master/ui_post_login_form.png) 
+- Enhance [this form](https://raw.githubusercontent.com/jgomer2001/testing/master/poor_design_strategies_form.png): doesn't have means to delete a strategy, doesn't look fine... 
+- Update the passport demo app if required
+
+### Targeting 3.2.0
+
+**TBD based on design decisions**
+
+As well as:
+
+- Expose APIs (where useful) out of the solution built so far
+- Write, update, polish docs once more
+
+Also, if still applicable we can:
+- Update/enhance the passport demo app if required (ideas: currently runs on plain http, does not have logout...)
