@@ -20,6 +20,8 @@ Things we may not lose from sight when designing/developing the improvements:
 
 - Avoid repetition - seems obvious. As an example, why are `passport_saml` and `passport_social` custom scripts identical?
 
+- Avoid hardcoding as much as possible. For instance this practice made adding an attribute a burdensome task, see [this ticket](https://support.gluu.org/5354/)
+
 - Strive for preserving backwards compatibility. If incompatibilities arise, clearly document the migration process (hopefully an easy one) or even supply means to automate such
 
 - Offer customers a hopefully effortless transition from Asimba to passport inbound saml
