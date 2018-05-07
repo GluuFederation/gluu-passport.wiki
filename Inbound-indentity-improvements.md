@@ -84,12 +84,11 @@ For this milestone we might work on:
 
 As well as:
 
-- Add the openid strategy to passport app
 - Modify passport so metadata is generated on the fly (no restarts)  
 - Sketch (mock-like) the most relevant UI forms we'll need. 
 - Update oxAuth custom pages that support inbound identity
 - Implement a mechanism to add an IDP based on an already onboarded IDP (duplicate a config)
-- Write, update, polish docs. Is there a gluu page for passport social already?
+- Write, update, polish docs
 
 Also, if still applicable we can:
 - Embrace the "newer" custom pages design for cases like [this](https://raw.githubusercontent.com/jgomer2001/testing/master/ui_post_login_form.png) 
@@ -102,6 +101,7 @@ Also, if still applicable we can:
 
 As well as:
 
+- Add the openid strategy to passport app
 - Expose APIs (where useful) out of the solution built so far
 - Write, update, polish docs once more
 
