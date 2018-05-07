@@ -46,7 +46,7 @@ Some time to explore and learn. A period of time to fill some gaps we may have i
 
 - Identify typical and non-typical use cases for inbound identity. At Gluu we already have one: allow customers to self-service registration of their external IDP for authentication to Gluu's customer facing apps (support/oxd/etc.). 
 
-- Review/assess existing open issues related to passport. Examples: [oxAuth #267](https://github.com/GluuFederation/oxAuth/issues/267), [oxAuth #777](https://github.com/GluuFederation/oxAuth/issues/777), [gluu-passport#12](https://github.com/GluuFederation/gluu-passport/issues/12).
+- Review/assess existing open issues related to passport. Examples: [oxAuth #267](https://github.com/GluuFederation/oxAuth/issues/267), [gluu-passport](https://github.com/GluuFederation/gluu-passport/issues/).
 
 - Identify pros/cons of our current implementation. Contrast.
 
@@ -61,8 +61,7 @@ From comments and ideas derived in previous phase, we must determine specificall
 
 Example of decisions to make:
 
-- Configurations storage
-   clientID/secrets associated to social stuff are stored at `ou=oxpassport,ou=configuration,inum=blah...,ou=appliances,o=gluu`. Should we move contents of `passport-saml-config.json` to LDAP?. How about openid or cas configs? If using LDAP, what changes are needed in schema for `oxPassportConfiguration` class?
+- clientID/secrets associated to social stuff are stored at `ou=oxpassport,ou=configuration,inum=blah...,ou=appliances,o=gluu`. Should we move contents of `passport-saml-config.json` to LDAP?. How about openid or cas configs? If using LDAP, what changes are needed in schema for `oxPassportConfiguration` class?
 
 - Where/how attribute mapping happens
    - Should the mapping be applied at passport or entirely at oxAuth (cust script)? Should we write some oxCore module to abstract out most of complexity away from Jython code then?
@@ -83,7 +82,7 @@ For this milestone we might work on:
 **TBD based on design decisions**
 
 As well as:
-
+- Already open issues 11, 12, 14, 18, 19, 20
 - Modify passport so metadata is generated on the fly (no restarts)  
 - Sketch (mock-like) the most relevant UI forms we'll need. 
 - Update oxAuth custom pages that support inbound identity
