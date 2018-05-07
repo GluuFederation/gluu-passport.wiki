@@ -1,12 +1,13 @@
 ## Main objective
 
-Deliver an integral solution for inbound identity capable of dealing not only with SAML IDPs and social sites but with OpenID Connect (and CAS...)
+Deliver an integral solution for inbound identity capable of dealing not only with SAML IDPs and social sites but with OpenID Connect (and CAS?...)
 
 ## Areas of work
 
 From my view point, there are 3 big problems to tackle (may have overlaps):
 * IDP onboarding (ie. the process of "adding" an external IDP to a Gluu installation).
 * Attribute mapping
+* Flow implementation
 * Discovery (WAYF) automation
 
 ## Guiding principles
