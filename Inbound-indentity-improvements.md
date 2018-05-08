@@ -4,7 +4,7 @@ Deliver an integral solution for inbound identity capable of dealing not only wi
 
 ## Areas of work
 
-From my view point, there are 3 big problems to tackle (may have overlaps):
+From my view point, there are 4 big problems to tackle (may have overlaps):
 * IDP onboarding (ie. the process of "adding" an external IDP to a Gluu installation).
 * Attribute mapping
 * Flow implementation
@@ -58,7 +58,7 @@ Some time to explore and learn. A period of time to fill some gaps we may have i
 
 ### Design phase
 
-From comments and ideas derived in previous phase, we must determine specifically how to handle IDP onboarding and Attribute mapping for each flavour (saml, openid, social, ...)
+From comments and ideas derived in previous phase, we must determine specifically how to handle IDP onboarding and Attribute mapping for each flavour (saml, openid, social, ...). Also if flows need to be adjustments
 
 Example of decisions to make:
 
