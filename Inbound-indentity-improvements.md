@@ -92,8 +92,8 @@ Also, if applicable we can:
 
 ### Targeting 3.2
 
-**Note**
-This milestone we'll include all stuff derived from design decisions. Also:
+**Note:**
+In this milestone we'll include all stuff derived from design decisions. Also:
 
 - Add the openid connect strategy to passport app
 - Implement a mechanism to add an IDP based on an already onboarded IDP (duplicate a config)  
