@@ -84,7 +84,6 @@ For this milestone we will work on:
 - Already open issues targeted at 3.1.4 
 - Modify passport so metadata is generated on the fly (no restarts)
 - Update oxAuth custom pages that support inbound identity (e.g. embrace the "newer" design for cases like [this](https://raw.githubusercontent.com/jgomer2001/testing/master/ui_post_login_form.png) )
-- Enhance [this form](https://raw.githubusercontent.com/jgomer2001/testing/master/poor_design_strategies_form.png): doesn't have means to delete a strategy, doesn't look fine... 
 - Enhance logging (passport, cust script, etc.)
 - Write, update, polish docs
 
