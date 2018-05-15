@@ -74,6 +74,9 @@ Example of decisions to make:
 
 ### Targeting 3.1.4
 
+**Note:**
+For this milestone we are fixing issues derived from customer findings and other things that may arise as long as they don't require **major** changes
+
 For this milestone we will work on:
 
 - Already open issues targeted at 3.1.4 
@@ -89,12 +92,14 @@ Also, if applicable we can:
 
 ### Targeting 3.2
 
+**Note**
+This milestone we'll include all stuff derived from design decisions. Also:
+
 - Add the openid connect strategy to passport app
 - Implement a mechanism to add an IDP based on an already onboarded IDP (duplicate a config)  
 - Sketch (mock-like) the most relevant UI forms we'll need. 
 - Expose APIs (where useful) out of the solution built so far
 - Write, update, polish docs once more
-- **Plus** all stuff derived from design decisions.
 
 Also, if still applicable we can:
 - Update/enhance the passport demo app if required (ideas: currently runs on plain http, does not have logout...)
