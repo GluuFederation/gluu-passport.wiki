@@ -53,7 +53,7 @@ Some time to explore and learn. A period of time to fill some gaps we may have i
 
 - Contribute with ideas on how to solve the puzzle. Alex wrote some inspiring [ones](Older-Alex-contribs#alexs-suggestions) already.
 
-- Identify node.js strategies for openid (and cas?)
+- Identify node.js strategies for openid connect (and cas?)
 
 
 ### Design phase
@@ -76,18 +76,18 @@ Example of decisions to make:
 
    How are we handling this? What are the most representative scenarios to test? Is there a way to cut down the amount of effort/time needed to see this running? Can we automate something here?
    
+- Integration with cred-manager
+
+   Will we do such thing (eg [cred-manager#23](https://github.com/GluuFederation/cred-manager/issues/23))? if so how?
+
 ### Targeting 3.1.4
 
-For this milestone we might work on:
+For this milestone we will work on:
 
-**TBD based on design decisions**
-
-As well as:
-- Already open issues 11, 12, 14, 18, 19, 20
-- Modify passport so metadata is generated on the fly (no restarts)  
-- Sketch (mock-like) the most relevant UI forms we'll need. 
+- Already open issues targeted at 3.1.4 
+- Modify passport so metadata is generated on the fly (no restarts)
 - Update oxAuth custom pages that support inbound identity
-- Implement a mechanism to add an IDP based on an already onboarded IDP (duplicate a config)
+- Enhance logging (passport, cust script, etc.)
 - Write, update, polish docs
 
 Also, if still applicable we can:
@@ -97,13 +97,14 @@ Also, if still applicable we can:
 
 ### Targeting 3.2.0
 
-**TBD based on design decisions**
-
-As well as:
-
-- Add the openid strategy to passport app
+- Add the openid connect strategy to passport app
+- Implement a mechanism to add an IDP based on an already onboarded IDP (duplicate a config)  
+- Sketch (mock-like) the most relevant UI forms we'll need. 
 - Expose APIs (where useful) out of the solution built so far
 - Write, update, polish docs once more
 
+**Plus** all stuff derived from design decisions.
+
 Also, if still applicable we can:
 - Update/enhance the passport demo app if required (ideas: currently runs on plain http, does not have logout...)
+- [oxAuth#267](https://github.com/GluuFederation/oxAuth/issues/267)
