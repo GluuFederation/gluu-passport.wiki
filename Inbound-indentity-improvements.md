@@ -33,6 +33,8 @@ Things we may not lose from sight when designing/developing the improvements:
 
 ### Preliminary phase
 
+> conclusion/outcome of this phase [here](Outcome-for-Preliminary-phase)
+
 Some time to explore and learn. A period of time to fill some gaps we may have in terms of background and concepts. Also here we can:
 
 - Invest some time to see how others are solving this problem. Examples: Okta and Google
