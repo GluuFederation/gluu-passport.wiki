@@ -31,14 +31,6 @@ Things we may not lose from sight when designing/developing the improvements:
 
 ## Phases & Tasks
 
-### For later stages
-
-To not overwhelm too much, I propose to tackle the following later:
-
-- Discovery automation. By now just make [the user choose the IDP explicitly](https://gluu.org/docs/ce/authn-guide/inbound-saml-passport/#landing-page-discovery) (as in the passport demo app).
-
-- Attributes values transformation (which is complementary to attribute mapping)
-
 ### Preliminary phase
 
 Some time to explore and learn. A period of time to fill some gaps we may have in terms of background and concepts. Also here we can:
@@ -86,25 +78,30 @@ For this milestone we will work on:
 
 - Already open issues targeted at 3.1.4 
 - Modify passport so metadata is generated on the fly (no restarts)
-- Update oxAuth custom pages that support inbound identity
+- Update oxAuth custom pages that support inbound identity (e.g. embrace the "newer" design for cases like [this](https://raw.githubusercontent.com/jgomer2001/testing/master/ui_post_login_form.png) )
+- Enhance [this form](https://raw.githubusercontent.com/jgomer2001/testing/master/poor_design_strategies_form.png): doesn't have means to delete a strategy, doesn't look fine... 
 - Enhance logging (passport, cust script, etc.)
 - Write, update, polish docs
 
-Also, if still applicable we can:
-- Embrace the "newer" custom pages design for cases like [this](https://raw.githubusercontent.com/jgomer2001/testing/master/ui_post_login_form.png) 
-- Enhance [this form](https://raw.githubusercontent.com/jgomer2001/testing/master/poor_design_strategies_form.png): doesn't have means to delete a strategy, doesn't look fine... 
+Also, if applicable we can:
+
 - Update the passport demo app if required
 
-### Targeting 3.2.0
+### Targeting 3.2
 
 - Add the openid connect strategy to passport app
 - Implement a mechanism to add an IDP based on an already onboarded IDP (duplicate a config)  
 - Sketch (mock-like) the most relevant UI forms we'll need. 
 - Expose APIs (where useful) out of the solution built so far
 - Write, update, polish docs once more
-
-**Plus** all stuff derived from design decisions.
+- **Plus** all stuff derived from design decisions.
 
 Also, if still applicable we can:
 - Update/enhance the passport demo app if required (ideas: currently runs on plain http, does not have logout...)
 - [oxAuth#267](https://github.com/GluuFederation/oxAuth/issues/267)
+
+### Targeting 3.3
+
+- Implement mechanisms for discovery automation. As of this writing (May 2018) [the user chooses the IDP explicitly](https://gluu.org/docs/ce/authn-guide/inbound-saml-passport/#landing-page-discovery) (as in the passport demo app).
+
+- Implement attributes values transformation (which is complementary to attribute mapping)
