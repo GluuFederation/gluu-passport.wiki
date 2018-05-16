@@ -58,6 +58,8 @@ Example of decisions to make:
 
 - clientID/secrets associated to social stuff are stored at `ou=oxpassport,ou=configuration,inum=blah...,ou=appliances,o=gluu`. Should we move contents of `passport-saml-config.json` to LDAP?. How about openid or cas configs? If using LDAP, what changes are needed in schema for `oxPassportConfiguration` class?
 
+- Should we move the passport config endpoint (/identity/restv1/passport/config) out of oxtrust?. In a realistic environment passport should not require this dependency...
+
 - Where/how attribute mapping happens
    - Should the mapping be applied at passport or entirely at oxAuth (cust script)? Should we write some oxCore module to abstract out most of complexity away from Jython code then?
    - Should we implement a user-assisted mapping (eg. providing admins a way to check the generated mapping and allow them to do edition)?
