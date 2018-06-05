@@ -9,6 +9,6 @@ key_store_password = secret
 ```
 "applicationEndpoint": "https://<host-name>/oxauth/postlogin",
 ```
-4. Update `/opt/gluu/node/passport/server/routes/index.js` from 3.1.3 [file](https://github.com/GluuFederation/gluu-passport/blob/master/server/routes/index.js).
+4. Update `/opt/gluu/node/passport/server/routes/index.js` from 3.1.4 [file](https://github.com/GluuFederation/gluu-passport/blob/version_3.1.4/server/routes/index.js).
 
 5. Restart passport service.
