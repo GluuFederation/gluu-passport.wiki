@@ -7,6 +7,7 @@ This is a summary of steps made so far but no success yet... need help to see wh
 ``` 
 service gluu-server-3.1.3 login
 cd /opt/gluu/node/passport/
+export PATH=$PATH:/opt/node/bin
 npm install passport-openidconnect --save
 ```
 
