@@ -39,19 +39,19 @@ restart oxauth
 I used a separate gluu server for this. I used this configs in oxtrust ui form:
 
 ```
-app type... native
-pre auth... false
-persist cli... true
-subj type.. pairwise
-jws... rs256
-auth method tok... client_secret_post
-require auth time... false
-scopes... openid, profile, user_name
-grants... refresh, authzcode
-logout... false
-include... false
-response type: code
-redirect uri: https://<host-name>/passport/auth/mypartner/callback
+client name: *any of your choosing*
+application type: native
+pre-authorization: false
+persist client authorizations: true
+subject type: pairwise
+jws algorithm ID token: rs256
+authentication method for token endpoint: client_secret_post
+require auth time: false
+scopes: openid, profile, user_name, email
+grant types: authorization_code
+logout session required: false
+response types: code
+redirect login uri: https://<host-name>/passport/auth/mypartner/callback
 ```
 
 ### Supply client details in oxtrust
