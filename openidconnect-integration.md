@@ -44,7 +44,7 @@ pre auth... false
 persist cli... true
 subj type.. pairwise
 jws... rs256
-auth method tok... client_secret
+auth method tok... client_secret_post
 require auth time... false
 scopes... openid, profile, user_name
 grants... refresh, authzcode
