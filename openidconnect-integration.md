@@ -39,7 +39,7 @@ restart oxauth
 I used a separate gluu server for this. I used this configs in oxtrust ui form:
 
 ```
-app type... web
+app type... native
 pre auth... false
 persist cli... true
 subj type.. pairwise
