@@ -59,7 +59,7 @@ In the gluu installation where passport is running, added a strategy called "myp
 
 ### Add strategy file
 
-I created a mypartner.js file with this content:
+I created a mypartner.js file with this content (inspired on example found [here](https://github.com/jaredhanson/passport-openidconnect/issues/5) and [here](http://grean.com/easyid/nodejs/oidc/2017/02/14/node-and-easyid.html)):
 ```
 var logger = require("../utils/logger");
 var passport = require('passport');
