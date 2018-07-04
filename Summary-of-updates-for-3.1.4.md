@@ -1,0 +1,200 @@
+This page contains info about the status of project as of Jul 6th.
+
+### Most prominent changes
+
+We can use the contents of this section to feed 3.1.4 docs branch. 
+
+Not all changes/details are listed here
+
+***
+
+*Specifying location of logo image*
+    
+See
+https://github.com/GluuFederation/gluu-passport/issues/36 ,
+https://github.com/GluuFederation/gluu-passport/issues/34
+
+So via oxTrust, a property named `logo_img` is added to the strategy pointing to image location
+
+***
+
+*No restarts needed more*
+
+See 
+https://github.com/GluuFederation/gluu-passport/issues/12 ,
+https://github.com/GluuFederation/gluu-passport/issues/35
+
+any changes applied to strategies via oxtrust (or ldap) requires to wait 1 minute. Passport re-reads the config automatically
+
+The token that protects the oxtrust passport web service has expiration. No need to restart for passport so that it can get a new token
+
+***
+
+*Logging*
+
+See 
+https://github.com/GluuFederation/gluu-passport/issues/32 ,
+https://github.com/GluuFederation/gluu-passport/issues/33
+
+Logging level is parameterizable now. See [above](#config-file). 
+
+Some log statements have been removed, others added, etc. all aimed at improving. Still needs more work
+
+***
+
+**Flow**
+
+See
+https://github.com/GluuFederation/gluu-passport/issues/38 ,
+https://github.com/GluuFederation/gluu-passport/issues/39
+
+The cust script was written from scratch
+
+*IDP selection*
+
+This is about https://gluu.org/docs/ce/authn-guide/inbound-saml-passport/#generation-of-suitable-authorization-urls (when no form to select the provider is shown)
+
+For the `state` discussion we had, the cust script now uses an optional property: `authz_req_param_provider` which if used, must be the name of an already existing oxauth custom parameter for authorization request (see oxauth#647)
+
+In this parameter, the provider name can be passed as it used to be in `state`. 
+
+
+*Step 2 was re-introduced*
+
+If a new user is coming, and no email is part of the profile released by the provider, authn will fail - unless the strategy has a property called "emailLinkingSafe" set to *true* where the postlogin page will be shown to ask for an email value.
+
+Currently, enough validations are in place to make impersonation impossible IMO. 
+
+
+*Client side does less*
+
+The call to /passport/token is done in the cust script, not the login page. Also, the redirect to passport URL that triggers the remote integration is called from the cust script too, not the page.
+
+
+*Providers are checked*
+
+See https://github.com/GluuFederation/gluu-passport/issues/25
+Passport went crazy when passing an inexistent provider. Validations were added
+
+
+*SAML*
+
+The cust script copes with this. It identifies if the provider is a SAML IDP or not. If changes are made to provider's list or config, whether social or not, the scripts picks it.
+
+
+*Updating of profile*
+
+If an already existing user is logging in, new attribute values are added for unknown values. Example:
+
+User Will logs in, and ldap ends up this way:
+
+```
+uid: willow234
+displayName: Will
+mail: will@gluu.org
+```
+
+User Will changes his email in the social network to another@gluu.org, and logs in again. It ends up like this:
+
+```
+uid: willow234
+displayName: Will
+mail: will@gluu.org
+mail: another@gluu.org
+```
+
+*makes sense?*
+
+
+## Instructions to patch your Gluu 3.1.3
+
+Login to chroot
+
+### Patch oxauth.war
+back it up first
+
+download xhtml and properties files
+
+```
+cd /opt/gluu/jetty/oxauth/webapps/
+mkdir auth; cd auth
+mkdir passport; cd passport
+wget https://raw.githubusercontent.com/GluuFederation/oxAuth/version_3.1.4/Server/src/main/webapp/auth/passport/passportpostlogin.xhtml
+wget https://raw.githubusercontent.com/GluuFederation/oxAuth/version_3.1.4/Server/src/main/webapp/auth/passport/passportlogin.xhtml
+
+cd /opt/gluu/jetty/oxauth/webapps/
+mkdir WEB-INF; cd WEB-INF
+mkdir classes; cd classes
+wget https://raw.githubusercontent.com/GluuFederation/oxAuth/version_3.1.4/Server/src/main/resources/oxauth.properties
+wget https://raw.githubusercontent.com/GluuFederation/oxAuth/version_3.1.4/Server/src/main/resources/oxauth_en.properties
+
+jar -uf oxauth.war auth/passport/passportpostlogin.xhtml
+jar -uf oxauth.war auth/passport/passportlogin.xhtml
+jar -uf oxauth.war WEB-INF/classes/oxauth.properties
+jar -uf oxauth.war WEB-INF/classes/oxauth_en.properties
+```
+
+can I do the above in a single command?
+
+remove auth and WEB-INF directories 
+
+restart oxauth
+
+### Patch identity.war
+
+This is for https://github.com/GluuFederation/gluu-passport/issues/31
+
+if you don't mind skip this
+
+back it up first
+
+```
+cd /opt/gluu/jetty/identity/webapps/
+upload .class somewhere C:\Users\jgomer\Desktop\ub14_shared\oxtrust\webapps\identity\WEB-INF\classes\org\gluu\oxtrust\ws\rs\passport
+
+mkdir WEB-INF; cd WEB_INF
+mkdir classes; cd classes
+mkdir org; cd org
+mkdir gluu; cd gluu
+mkdir oxtrust; cd oxtrust
+mkdir ws; cd ws
+mkdir rs; cd rs
+mkdir passport; cd passport
+wget...
+
+jar -uf identity.war path/to/PassportRestWebService
+```
+
+remove WEB-INf directory
+
+restart identity
+
+**optional:** 
+Gasmyr fixes for oxTrust#1020, see file changes in this [commit](https://github.com/GluuFederation/oxTrust/commit/1207a1e24ee103e832601e9e90981ec849041fd7)
+
+### update custom script
+
+Grab the one in https://raw.githubusercontent.com/GluuFederation/oxAuth/version_3.1.4/Server/integrations/passport/PassportExternalAuthenticator.py
+
+### node app
+
+delete server directory:  rm -R /opt/gluu/node/passport/server
+
+replace with "server" directory in 3.1.4 (eg, download https://github.com/GluuFederation/gluu-passport/archive/version_3.1.4.zip)
+
+do the chown node:node if needed
+
+### config file
+
+In  /etc/gluu/conf/passport-config.json add a property "logLevel", example:
+ 
+`"logLevel": "silly",`
+
+Valid values are: error, warn, info, verbose, debug, silly. More info at:
+http://github.com/winstonjs/winston section #logging
+
+Passport will default to *info* if not set
+
+clear logs in  /opt/gluu/node/passport/server/logs
+
+**restart passport**
