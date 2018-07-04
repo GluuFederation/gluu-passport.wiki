@@ -40,7 +40,7 @@ Logging level is parameterizable now. See [above](#config-file).
 
 Some log statements have been removed, others added, etc. all aimed at improving. Still needs more work
 
-A new log file is created every *day* not hour
+A new log file is created every **day** not hour
 
 ***
 
