@@ -84,17 +84,17 @@ For this milestone we are fixing issues derived from customer findings and other
 For this milestone we will work on:
 
 - Already open issues targeted at 3.1.4 
-- Modify passport so metadata is generated on the fly (no restarts)
-- Rework the passport_saml and social scripts (some amateur coding there). 
-- Update oxAuth custom pages that support inbound identity (e.g. embrace the "newer" design for cases like [this](https://raw.githubusercontent.com/jgomer2001/testing/master/ui_post_login_form.png) )
-- Enhance logging (passport, cust script, etc.)
+- ~~ Modify passport so metadata is generated on the fly (no restarts) ~~
+- ~~ Rework the passport_saml and social scripts (some amateur coding there) ~~ 
+- ~~ Update oxAuth custom pages that support inbound identity (e.g. embrace the "newer" design for cases like [this](https://raw.githubusercontent.com/jgomer2001/testing/master/ui_post_login_form.png) ) ~~
+- ~~ Enhance logging (passport, cust script, etc.) ~~
 - Write, update, polish docs
 
 Also, if applicable we can:
 
 - Update the passport demo app if required
 
-### Targeting 3.2
+### Targeting 4.0
 
 **Note:**
 In this milestone we'll include all stuff derived from design decisions. Also:
@@ -109,7 +109,7 @@ Also, if still applicable we can:
 - Update/enhance the passport demo app if required (ideas: currently runs on plain http, does not have logout...)
 - [oxAuth#267](https://github.com/GluuFederation/oxAuth/issues/267)
 
-### Targeting 3.3
+### Targeting 4.1
 
 - Implement mechanisms for discovery automation. As of this writing (May 2018) [the user chooses the IDP explicitly](https://gluu.org/docs/ce/authn-guide/inbound-saml-passport/#landing-page-discovery) (as in the passport demo app).
 
