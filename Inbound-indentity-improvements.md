@@ -84,10 +84,10 @@ For this milestone we are fixing issues derived from customer findings and other
 For this milestone we will work on:
 
 - Already open issues targeted at 3.1.4 
-- ~~ Modify passport so metadata is generated on the fly (no restarts) ~~
-- ~~ Rework the passport_saml and social scripts (some amateur coding there) ~~ 
-- ~~ Update oxAuth custom pages that support inbound identity (e.g. embrace the "newer" design for cases like [this](https://raw.githubusercontent.com/jgomer2001/testing/master/ui_post_login_form.png) ) ~~
-- ~~ Enhance logging (passport, cust script, etc.) ~~
+- ~~Modify passport so metadata is generated on the fly (no restarts)~~
+- ~~Rework the passport_saml and social scripts (some amateur coding there)~~ 
+- ~~Update oxAuth custom pages that support inbound identity (e.g. embrace the "newer" design for cases like [this](https://raw.githubusercontent.com/jgomer2001/testing/master/ui_post_login_form.png) )~~
+- ~~Enhance logging (passport, cust script, etc.)~~
 - Write, update, polish docs
 
 Also, if applicable we can:
