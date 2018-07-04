@@ -4,7 +4,7 @@ This page contains info about the status of project as of Jul 6th.
 
 We can use the contents of this section to feed 3.1.4 docs branch. 
 
-Not all changes/details are listed here
+Not all changes/details are listed here:
 
 ***
 
@@ -39,6 +39,8 @@ https://github.com/GluuFederation/gluu-passport/issues/33
 Logging level is parameterizable now. See [above](#config-file). 
 
 Some log statements have been removed, others added, etc. all aimed at improving. Still needs more work
+
+A new log file is created every *day* not hour
 
 ***
 
@@ -150,7 +152,6 @@ back it up first
 
 ```
 cd /opt/gluu/jetty/identity/webapps/
-upload .class somewhere C:\Users\jgomer\Desktop\ub14_shared\oxtrust\webapps\identity\WEB-INF\classes\org\gluu\oxtrust\ws\rs\passport
 
 mkdir WEB-INF; cd WEB_INF
 mkdir classes; cd classes
@@ -160,9 +161,9 @@ mkdir oxtrust; cd oxtrust
 mkdir ws; cd ws
 mkdir rs; cd rs
 mkdir passport; cd passport
-wget...
+wget https://github.com/jgomer2001/testing/raw/master/PassportRestWebService.class
 
-jar -uf identity.war path/to/PassportRestWebService
+jar -uf identity.war WEB-INF/classes/org/gluu/oxtrust/ws/rs/passport/PassportRestWebService.class
 ```
 
 remove WEB-INf directory
@@ -174,7 +175,7 @@ Gasmyr fixes for oxTrust#1020, see file changes in this [commit](https://github.
 
 ### update custom script
 
-Grab the one in https://raw.githubusercontent.com/GluuFederation/oxAuth/version_3.1.4/Server/integrations/passport/PassportExternalAuthenticator.py
+Grab the one at https://raw.githubusercontent.com/GluuFederation/oxAuth/version_3.1.4/Server/integrations/passport/PassportExternalAuthenticator.py
 
 ### node app
 
@@ -197,4 +198,4 @@ Passport will default to *info* if not set
 
 clear logs in  /opt/gluu/node/passport/server/logs
 
-**restart passport**
+And **restart passport**...
