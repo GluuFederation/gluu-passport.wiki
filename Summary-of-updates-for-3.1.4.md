@@ -60,6 +60,7 @@ For the `state` discussion we had, the cust script now uses an optional property
 
 In this parameter, the provider name can be passed as it used to be in `state`. 
 
+If "behaviour" parameter is used (see [below](#social-and-saml)), only suitable social/saml providers are deemed valid.
 
 *Step 2 was re-introduced*
 
@@ -79,9 +80,13 @@ See https://github.com/GluuFederation/gluu-passport/issues/25
 Passport went crazy when passing an inexistent provider. Validations were added
 
 
-*SAML*
+*Social and SAML*
 
-The cust script copes with this. It identifies if the provider is a SAML IDP or not. If changes are made to provider's list or config, whether social or not, the scripts picks it.
+The cust script copes with both social and saml providers at the same time. It identifies if the provider is a SAML IDP or not. If changes are made to providers' list or providers' config, whether social or not, the scripts picks it.
+
+A new custom script property was added: "behaviour". If equal to "saml", only IDPs will be shown on the right pane. If equal to "social" only defined social strategies (in oxTrust) will be listed. Otherwise (or if not set), both saml + social providers appear.
+
+As discussed in group chat, two acrs still remain (passport_social and passport_saml). So there are 2 identical script that differ on "behaviour" only.
 
 
 *Updating of profile*
@@ -109,7 +114,7 @@ mail: another@gluu.org
 
 
 ## Instructions to patch your Gluu 3.1.3
-<!--
+
 Login to chroot
 
 ### Patch oxauth.war
@@ -177,6 +182,8 @@ Gasmyr fixes for oxTrust#1020, see file changes in this [commit](https://github.
 
 Grab the one at https://raw.githubusercontent.com/GluuFederation/oxAuth/version_3.1.4/Server/integrations/passport/PassportExternalAuthenticator.py
 
+(optional) Add properties `authz_req_param_provider`/`behaviour` at your will
+
 ### node app
 
 delete server directory:  rm -R /opt/gluu/node/passport/server
@@ -199,4 +206,3 @@ Passport will default to *info* if not set
 clear logs in  /opt/gluu/node/passport/server/logs
 
 And **restart passport**...
--->
