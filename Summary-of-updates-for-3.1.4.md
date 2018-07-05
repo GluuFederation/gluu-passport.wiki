@@ -60,7 +60,7 @@ For the `state` discussion we had, the cust script now uses an optional property
 
 In this parameter, the provider name can be passed as it used to be in `state`. 
 
-If "behaviour" parameter is used (see [below](#social-and-saml)), only suitable social/saml providers are deemed valid.
+If "behaviour" parameter is used (see "social and saml" below), only suitable social/saml providers are deemed valid.
 
 *Step 2 was re-introduced*
 
@@ -101,7 +101,7 @@ displayName: Will
 mail: will@gluu.org
 ```
 
-User Will changes his email in the social network to another@gluu.org, and logs in again. It ends up like this:
+User Will changes his email in the social network to `another@gluu.org`, and logs in again. It ends up like this:
 
 ```
 uid: willow234
