@@ -1,4 +1,3 @@
-<!--
 This page contains info about the status of project as of Jul 6th.
 
 ### Most prominent changes
@@ -200,4 +199,3 @@ Passport will default to *info* if not set
 clear logs in  /opt/gluu/node/passport/server/logs
 
 And **restart passport**...
--->
