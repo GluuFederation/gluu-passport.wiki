@@ -109,7 +109,7 @@ mail: another@gluu.org
 
 
 ## Instructions to patch your Gluu 3.1.3
-
+<!--
 Login to chroot
 
 ### Patch oxauth.war
@@ -199,3 +199,4 @@ Passport will default to *info* if not set
 clear logs in  /opt/gluu/node/passport/server/logs
 
 And **restart passport**...
+-->
