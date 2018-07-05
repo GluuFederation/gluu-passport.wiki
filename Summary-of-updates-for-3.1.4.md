@@ -36,7 +36,7 @@ See
 https://github.com/GluuFederation/gluu-passport/issues/32 ,
 https://github.com/GluuFederation/gluu-passport/issues/33
 
-Logging level is parameterizable now. See [above](#config-file). 
+Logging level is parameterizable now. See [below](#config-file). 
 
 Some log statements have been removed, others added, etc. all aimed at improving. Still needs more work
 
@@ -205,4 +205,4 @@ Passport will default to *info* if not set
 
 clear logs in  /opt/gluu/node/passport/server/logs
 
-And **restart passport**...
+### restart passport
