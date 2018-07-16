@@ -72,10 +72,6 @@ Example of decisions to make:
 
    How are we handling this? What are the most representative scenarios to test? Is there a way to cut down the amount of effort/time needed to see this running? Can we automate something here?
    
-- Integration with cred-manager
-
-   Will we do such thing (eg [cred-manager#23](https://github.com/GluuFederation/cred-manager/issues/23))? if so how?
-
 ### Targeting 3.1.4
 
 **Note:**
@@ -83,6 +79,7 @@ For this milestone we are fixing issues derived from customer findings and other
 
 For this milestone we will work on:
 
+- Add whatever [Gluu Casa](https://github.com/GluuFederation/cred-manager/issues/23) requires for integration
 - Already open issues targeted at 3.1.4 
 - ~~Modify passport so metadata is generated on the fly (no restarts)~~
 - ~~Rework the passport_saml and social scripts (some amateur coding there)~~ 
