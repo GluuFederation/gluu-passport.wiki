@@ -4,7 +4,7 @@
 key_store_file = /etc/certs/passport-rp.jks
 key_store_password = secret
 ```
-2. Deploy this [version](https://github.com/GluuFederation/oxAuth/blob/f557a0fabeb0702b7e8be801129dd33ce50924e0/Server/integrations/passport/PassportExternalAuthenticator.py) of the passport-saml custom script.
+2. Deploy this [version](https://github.com/GluuFederation/oxAuth/blob/f557a0fabeb0702b7e8be801129dd33ce50924e0/Server/integrations/passport/PassportExternalAuthenticator.py) of the passport-social custom script.
 
 3. Change in `/etc/gluu/conf/passport-config.json` <b>applicationEndpoint</b> to:
 ```
