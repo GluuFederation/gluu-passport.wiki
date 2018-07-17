@@ -4,11 +4,11 @@
 key_store_file = /etc/certs/passport-rp.jks
 key_store_password = secret
 ```
-2. Deploy updated [script](https://github.com/GluuFederation/oxAuth/blob/version_3.1.4/Server/integrations/passport/PassportExternalAuthenticator.py) from 3.1.4.
+2. Deploy this [version](https://github.com/GluuFederation/oxAuth/blob/f557a0fabeb0702b7e8be801129dd33ce50924e0/Server/integrations/passport/PassportExternalAuthenticator.py) of the script.
 3. Change in `/etc/gluu/conf/passport-config.json` <b>applicationEndpoint</b> to:
 ```
 "applicationEndpoint": "https://<host-name>/oxauth/postlogin",
 ```
-4. Update `/opt/gluu/node/passport/server/routes/index.js` from 3.1.4 [file](https://github.com/GluuFederation/gluu-passport/blob/version_3.1.4/server/routes/index.js).
+4. Update `/opt/gluu/node/passport/server/routes/index.js` with the contents of this [file](https://github.com/GluuFederation/gluu-passport/blob/3043ecfad4ef7d65537282402c0ea7d97930ba47/server/routes/index.js).
 
 5. Restart passport service.
