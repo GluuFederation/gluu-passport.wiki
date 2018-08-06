@@ -44,7 +44,7 @@ A new log file is created every **day** not hour
 
 To add a log statement one does the following:
 - import `logger` if not present already: `var logger = require("./utils/logger")`
-- `log.log(<level>, <message>, more params...)` or `log.sendMQMessage(<message>, more params...)` or `log.log2(<level>, <message>, more params...)`. The last one sends log statement to both log file and Message Queue if defined. This is the preferred way
+- `logger.log(<level>, <message>, more params...)` or `logger.sendMQMessage(<message>, more params...)` or `logger.log2(<level>, <message>, more params...)`. The last one adds a log statement to both passport log file and Message Queue if defined. This is the preferred way among the 3
 
 Example: `logger.log2('verbose','%s planets crashed on %s', 3, 'Sept 31th')` 
 
