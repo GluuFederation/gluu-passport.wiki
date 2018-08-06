@@ -1,4 +1,4 @@
-This page contains info about the status of project as of Jul 6th.
+This page contains info about the status of project as of Aug 6th.
 
 ### Most prominent changes
 
@@ -38,9 +38,15 @@ https://github.com/GluuFederation/gluu-passport/issues/33
 
 Logging level is parameterizable now. See [below](#config-file). 
 
-Some log statements have been removed, others added, etc. all aimed at improving. Still needs more work
+Some log statements have been removed, others added, etc. all aimed at improving. ~~Still needs more work~~
 
 A new log file is created every **day** not hour
+
+To add a log statement one does the following:
+- import logger if not present already: `var logger = require("./utils/logger")`
+- `log.log(<level>, <message>, more params...)` or `log.sendMQMessage(<message>, more params...) or log.log2(<level>, <message>, more params...). The last one sends log statement to both log file and Message Queue if defined. This is the preferred way
+
+Example: `logger.log2('verbose','%s planets crashed on %s', 1, 'Sept 31th')` 
 
 ***
 
