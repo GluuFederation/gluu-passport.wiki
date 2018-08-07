@@ -18,6 +18,18 @@ So via oxTrust, a property named `logo_img` is added to the strategy pointing to
 
 ***
 
+*openidconnect support added*
+
+See https://github.com/GluuFederation/gluu-passport/issues/36
+
+From our earlier [ticket](https://support.gluu.org/single-sign-on/5566/oidc-passport-strategy/) experience, we are bundling passport with this new strategy.
+
+It is expected the strategy has the following properties filled in (in oxtrust): issuer, authorizationURL, tokenURL, userInfoURL, clientID, clientSecret, and optionally acr_values
+
+I confirmed only code flow is supported. Also only confidential oauth clients (no secretless ones).
+
+***
+
 *No restarts needed more*
 
 See 
