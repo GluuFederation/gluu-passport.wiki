@@ -214,7 +214,7 @@ do the chown node:node if needed
 
 In  /etc/gluu/conf/passport-config.json add a property "logLevel", example:
  
-`"logLevel": "silly",`
+`"logLevel": "verbose",`
 
 Valid values are: error, warn, info, verbose, debug, silly. More info at:
 http://github.com/winstonjs/winston section #logging
