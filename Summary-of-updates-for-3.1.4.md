@@ -1,4 +1,4 @@
-This page contains info about the status of project as of Aug 6th.
+This page contains info about the status of project as of Aug 16th.
 
 ### Most prominent changes
 
@@ -106,26 +106,40 @@ A new custom script property was added: "behaviour". If equal to "saml", only ID
 
 As discussed in group chat, two acrs still remain (passport_social and passport_saml). So there are 2 identical script that differ on "behaviour" only.
 
+*Multivalued attributes support*
+
+Profile coming from external IDP can contain multivalued attributes and this will be handled correctly. More exactly, the json representation of profile in `js` file of strategy (eg twitter.js) can build something like:
+
+```
+{
+ id: "1234",
+ memberOf: [
+    "bartender",
+    "pooldancer",
+    "doorman"
+  ]
+}
+```
 
 *Updating of profile*
 
-If an already existing user is logging in, new attribute values are added for unknown values. Example:
+If an already existing user is logging in, attribute values coming are thoroughly replaced. Example:
 
 User Will logs in, and ldap ends up this way:
 
 ```
 uid: willow234
 displayName: Will
-mail: will@gluu.org
+attribute: value1
 ```
 
-User Will changes his email in the social network to `another@gluu.org`, and logs in again. It ends up like this:
+User Will changes his attribute in the social network to [value0, value2] (e.g. in  case of multivalued attr), and logs in again. It ends up like this:
 
 ```
 uid: willow234
 displayName: Will
-mail: will@gluu.org
-mail: another@gluu.org
+attribute: value0
+attribute: value2
 ```
 
 *makes sense?*
