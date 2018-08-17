@@ -82,9 +82,7 @@ If "behaviour" parameter is used (see "social and saml" below), only suitable so
 
 *Step 2 was re-introduced*
 
-If a new user is coming, and no email is part of the profile released by the provider, authn will fail - unless the strategy has a property called "emailLinkingSafe" set to *true* where the postlogin page will be shown to ask for an email value.
-
-Currently, enough validations are in place to make impersonation impossible IMO. 
+work in progress. See [#39](https://github.com/GluuFederation/gluu-passport/issues/39).
 
 
 *Client side does less*
