@@ -82,7 +82,13 @@ If "behaviour" parameter is used (see "social and saml" below), only suitable so
 
 *Step 2 was re-introduced*
 
-work in progress. See [#39](https://github.com/GluuFederation/gluu-passport/issues/39).
+See [#39](https://github.com/GluuFederation/gluu-passport/issues/39).
+
+These 2 new properties can be used in strategies:
+- "emailLinkingSafe". If set to true allows an unknown user coming, be correlated to an already existing account if the email in remote IDP matches the one in local Gluu LDAP
+- "requestForEmail". If set to true a page will be shown to fill email  value if the profile in remote IDP does not contain (or release) such attribute
+
+Currently, enough validations are in place to make impersonation impossible IMO. 
 
 
 *Client side does less*
