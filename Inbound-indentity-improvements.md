@@ -1,6 +1,6 @@
 ## Main objective
 
-Deliver an integral solution for inbound identity capable of dealing not only with SAML IDPs and social sites but with OpenID Connect (and CAS?...)
+Deliver an integral solution for inbound identity capable of dealing not only with SAML IDPs and social sites but with OpenID Connect ~~(and CAS?...)~~
 
 ## Areas of work
 
@@ -47,7 +47,7 @@ Some time to explore and learn. A period of time to fill some gaps we may have i
 
 - Contribute with ideas on how to solve the puzzle. Alex wrote some inspiring [ones](Older-Alex-contribs#alexs-suggestions) already.
 
-- Identify node.js strategies for openid connect (and cas?)
+- Identify node.js strategies for openid connect ~~(and cas?)~~
 
 
 ### Design phase
@@ -79,24 +79,24 @@ For this milestone we are fixing issues derived from customer findings and other
 
 For this milestone we will work on:
 
-- Add whatever [Gluu Casa](https://github.com/GluuFederation/cred-manager/issues/23) requires for integration
+- ~~Add whatever [Gluu Casa](https://github.com/GluuFederation/cred-manager/issues/23) requires for integration~~
 - Already open issues targeted at 3.1.4 
 - ~~Modify passport so metadata is generated on the fly (no restarts)~~
 - ~~Rework the passport_saml and social scripts (some amateur coding there)~~ 
 - ~~Update oxAuth custom pages that support inbound identity (e.g. embrace the "newer" design for cases like [this](https://raw.githubusercontent.com/jgomer2001/testing/master/ui_post_login_form.png) )~~
 - ~~Enhance logging (passport, cust script, etc.)~~
+- ~~Add the openid connect strategy to passport app~~
 - Write, update, polish docs
 
 Also, if applicable we can:
 
-- Update the passport demo app if required
+- ~~Update the passport demo app if required~~
 
 ### Targeting 4.0
 
 **Note:**
-In this milestone we'll include all stuff derived from design decisions. Also:
+In this milestone we'll include all stuff derived from [design decisions](#design-phase) as well as:
 
-- Add the openid connect strategy to passport app
 - Implement a mechanism to add an IDP based on an already onboarded IDP (duplicate a config)  
 - Sketch (mock-like) the most relevant UI forms we'll need. 
 - Expose APIs (where useful) out of the solution built so far
@@ -106,8 +106,8 @@ Also, if still applicable we can:
 - Update/enhance the passport demo app if required (ideas: currently runs on plain http, does not have logout...)
 - [oxAuth#267](https://github.com/GluuFederation/oxAuth/issues/267)
 
-### Targeting 4.1
+### Targeting > 4.0.0
 
-- Implement mechanisms for discovery automation. As of this writing (May 2018) [the user chooses the IDP explicitly](https://gluu.org/docs/ce/authn-guide/inbound-saml-passport/#landing-page-discovery) (as in the passport demo app).
+- Implement mechanisms for discovery automation. As of this writing (Aug 2018) [the user chooses the IDP explicitly](https://gluu.org/docs/ce/authn-guide/inbound-saml-passport/#landing-page-discovery) (as in the passport demo app).
 
 - Implement attributes values transformation (which is complementary to attribute mapping)
