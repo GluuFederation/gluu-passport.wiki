@@ -146,9 +146,8 @@ attribute: value0
 attribute: value2
 ```
 
+<!--
 *makes sense?*
-
-
 ## Instructions to patch your Gluu 3.1.3
 
 Login to chroot
@@ -242,3 +241,4 @@ Passport will default to *info* if not set
 clear logs in  /opt/gluu/node/passport/server/logs
 
 ### restart passport
+-->
