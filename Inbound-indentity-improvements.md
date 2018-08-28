@@ -91,6 +91,10 @@ For this milestone we will work on:
 Also, if applicable we can:
 
 - ~~Update the passport demo app if required~~
+   
+### Targeting 3.1.5
+
+Add scenario for IDP-initiated inbound authentication
 
 ### Targeting 4.0
 
@@ -108,6 +112,6 @@ Also, if still applicable we can:
 
 ### Targeting > 4.0.0
 
-- Implement mechanisms for discovery automation. As of this writing (Aug 2018) [the user chooses the IDP explicitly](https://gluu.org/docs/ce/authn-guide/inbound-saml-passport/#landing-page-discovery) (as in the passport demo app).
+- Implement mechanisms for discovery automation. As of this writing (Aug 2018) the user chooses the IDP explicitly (as in the passport demo app) or sends the provider to choose encoded in a custom authz request param.
 
 - Implement attributes values transformation (which is complementary to attribute mapping)
