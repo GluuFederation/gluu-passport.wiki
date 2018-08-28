@@ -5,8 +5,8 @@
 - Update custom scripts:
   - `passport_social` should update script contents (oxScript) and add a configuration property: `behaviour=social`
   - `passport_saml` should update script contents (oxScript) and add a configuration property: `behaviour=saml`
-
-- install `passport-openidconnect` module: runuser -l node -c "cd /opt/gluu/node/passport/&&PATH=$PATH:/opt/node/bin npm install passport-openidconnect --save"
+<!--
+- install `passport-openidconnect` module: runuser -l node -c "cd /opt/gluu/node/passport/&&PATH=$PATH:/opt/node/bin npm install passport-openidconnect --save"-->
 
 - Integration of SAML providers must adjust their apps if they are passing an IDP value via `state` parameter in authorization request. [Here](https://github.com/GluuFederation/docs-ce-prod/blob/3.1.4/3.1.4/source/authn-guide/passport.md#preselecting-an-external-provider) is how it should work now.
 
