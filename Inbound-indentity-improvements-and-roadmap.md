@@ -52,7 +52,7 @@ Some time to explore and learn. A period of time to fill some gaps we may have i
 
 ### Design phase
 
-From comments and ideas derived in previous phase, we must determine specifically how to handle IDP onboarding and Attribute mapping for each flavour (saml, openid, social, ...). Also if flows need to be adjustments
+From comments and ideas derived in previous phase, we must determine specifically how to handle IDP onboarding and Attribute mapping for each flavour (saml, openid, social, ...). Also if flows need to be adjustmented
 
 Example of decisions to make:
 
@@ -86,7 +86,7 @@ For this milestone we will work on:
 - ~~Update oxAuth custom pages that support inbound identity (e.g. embrace the "newer" design for cases like [this](https://raw.githubusercontent.com/jgomer2001/testing/master/ui_post_login_form.png) )~~
 - ~~Enhance logging (passport, cust script, etc.)~~
 - ~~Add the openid connect strategy to passport app~~
-- Write, update, polish docs
+- ~~Write, update, polish docs~~
 
 Also, if applicable we can:
 
@@ -94,7 +94,9 @@ Also, if applicable we can:
    
 ### Targeting 3.1.5
 
-Add scenario for IDP-initiated inbound authentication
+- ~~Add support for IDP-initiated inbound authentication~~
+- Logging enhancements.
+- Smooth out the startup process of passport
 
 ### Targeting 4.0
 
@@ -108,7 +110,6 @@ In this milestone we'll include all stuff derived from [design decisions](#desig
 
 Also, if still applicable we can:
 - Update/enhance the passport demo app if required (ideas: currently runs on plain http, does not have logout...)
-- [oxAuth#267](https://github.com/GluuFederation/oxAuth/issues/267)
 
 ### Targeting > 4.0.0
 
