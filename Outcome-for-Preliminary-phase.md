@@ -28,4 +28,4 @@ We do in rocket
 - [OIDC](https://github.com/jaredhanson/passport-openidconnect)
 - CAS: [appdevdesigns](https://github.com/appdevdesigns/passport-cas) or [sadne](https://github.com/sadne/passport-cas)
 
-Already have some progress with OIDC integration
+OIDC already integrated in 3.1.4
