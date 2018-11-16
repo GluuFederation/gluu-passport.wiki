@@ -19,7 +19,7 @@ Things we may not lose from sight when designing/developing the improvements:
   - Make the configuration processes less error prone and more pleasant (e.g by offering UI forms to fill/choose values instead of low-level tweaks) 
   - Suggest/infer/guess parameter values if possible
 
-- Avoid repetition - seems obvious. As an example, why are `passport_saml` and `passport_social` custom scripts identical?
+- Avoid repetition - seems obvious. As an example, why are `passport_saml` and `passport_social` custom scripts identical?. *Now with the addition of IDP initiated authn, they are not the same any more*
 
 - Avoid hardcoding as much as possible. For instance this practice made adding an attribute a burdensome task, see [this ticket](https://support.gluu.org/5354/)
 
