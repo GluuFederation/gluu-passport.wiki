@@ -95,6 +95,7 @@ Also, if applicable we can:
 ### Targeting 3.1.5
 
 - ~~Add support for IDP-initiated inbound authentication~~
+- Update docs wrt to latest additions
 - Logging enhancements.
 - Smooth out the startup process of passport
 
