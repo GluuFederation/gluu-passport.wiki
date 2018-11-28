@@ -96,8 +96,9 @@ Also, if applicable we can:
 
 - ~~Add support for IDP-initiated inbound authentication~~
 - Update docs wrt to latest additions
-- Logging enhancements.
+- Logging enhancements: [#46](https://github.com/GluuFederation/gluu-passport/issues/46), ~~[#47](https://github.com/GluuFederation/gluu-passport/issues/47), [#48](https://github.com/GluuFederation/gluu-passport/issues/48)~~
 - Smooth out the startup process of passport
+- ~~miscelaneous [#52](https://github.com/GluuFederation/gluu-passport/issues/52), [#53](https://github.com/GluuFederation/gluu-passport/issues/53)~~
 
 ### Targeting 4.0
 
