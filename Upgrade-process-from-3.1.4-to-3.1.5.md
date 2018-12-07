@@ -9,5 +9,7 @@ Update/Replace /opt/gluu/node/passport using tgz at https://ox.gluu.org/npm/pass
 
 Update custom scripts contents: `passport_saml` and `passport_social`
 
+The init script of passport was also updated
+
 Optional:
 In both custom scripts `passport_saml` and `passport_social` the property behaviour was removed
