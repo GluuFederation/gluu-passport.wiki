@@ -52,7 +52,7 @@ Some time to explore and learn. A period of time to fill some gaps we may have i
 
 ### Design phase
 
-From comments and ideas derived in previous phase, we must determine specifically how to handle IDP onboarding and Attribute mapping for each flavour (saml, openid, social, ...). Also if flows need to be adjustmented
+From comments and ideas derived in previous phase, we must determine how to rework the project
 
 Example of decisions to make:
 
