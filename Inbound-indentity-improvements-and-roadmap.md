@@ -94,11 +94,11 @@ Also, if applicable we can:
    
 ### Targeting 3.1.5
 
-- ~~Add support for IDP-initiated inbound authentication~~
-- Update docs wrt to latest additions
-- Logging enhancements: [#46](https://github.com/GluuFederation/gluu-passport/issues/46), ~~[#47](https://github.com/GluuFederation/gluu-passport/issues/47), [#48](https://github.com/GluuFederation/gluu-passport/issues/48)~~
-- Smooth out the startup process of passport
-- ~~miscelaneous [#52](https://github.com/GluuFederation/gluu-passport/issues/52), [#53](https://github.com/GluuFederation/gluu-passport/issues/53), [oxAuth#948](https://github.com/GluuFederation/oxAuth/issues/948)~~
+- ~~Add support for IDP-initiated inbound authentication~~ May need work per customers request 
+- ~~Update docs wrt to latest additions~~
+- Logging enhancements: ~~[#47](https://github.com/GluuFederation/gluu-passport/issues/47), [#48](https://github.com/GluuFederation/gluu-passport/issues/48)~~
+- Smooth out the startup process of passport: ~~[#49](https://github.com/GluuFederation/gluu-passport/issues/49), [#51](https://github.com/GluuFederation/gluu-passport/issues/51)~~
+- ~~miscelaneous [#52](https://github.com/GluuFederation/gluu-passport/issues/52), [#53](https://github.com/GluuFederation/gluu-passport/issues/53), [#54](https://github.com/GluuFederation/gluu-passport/issues/54), [oxAuth#948](https://github.com/GluuFederation/oxAuth/issues/948)~~
 
 ### Targeting 4.0
 
