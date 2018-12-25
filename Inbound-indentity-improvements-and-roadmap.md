@@ -99,6 +99,7 @@ Also, if applicable we can:
 - Logging enhancements: ~~[#47](https://github.com/GluuFederation/gluu-passport/issues/47), [#48](https://github.com/GluuFederation/gluu-passport/issues/48)~~
 - Smooth out the startup process of passport: ~~[#49](https://github.com/GluuFederation/gluu-passport/issues/49), [#51](https://github.com/GluuFederation/gluu-passport/issues/51)~~
 - ~~miscelaneous [#52](https://github.com/GluuFederation/gluu-passport/issues/52), [#53](https://github.com/GluuFederation/gluu-passport/issues/53), [#54](https://github.com/GluuFederation/gluu-passport/issues/54), [oxAuth#948](https://github.com/GluuFederation/oxAuth/issues/948)~~
+- ~~Add required stuff for Casa account-linking plugin~~
 
 ### Targeting 4.0
 
