@@ -52,7 +52,8 @@ Done
 
    Cons
    - Node code not very well organized (not outstanding JS development skill :D)
-
+   - Lots of node code repeated
+   - Passport can be enabled at 2 different places: `Configuration` > `Manage Authentication` > 'Passport authentication method' or `Configuration` > `Org_configuration`
 
 ##
 > Contribute with ideas on how to solve the puzzle
