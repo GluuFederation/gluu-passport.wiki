@@ -51,6 +51,7 @@ Done
 1. Misc
 
    Cons
+   - Configuration is scattered through several files and LDAP
    - Node code not very well organized (not outstanding JS development skill :D)
    - Lots of node code repeated
    - Passport can be enabled at 2 different places: `Configuration` > `Manage Authentication` > 'Passport authentication method' or `Configuration` > `Org_configuration`
