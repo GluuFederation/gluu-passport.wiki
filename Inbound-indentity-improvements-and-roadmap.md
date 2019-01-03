@@ -137,7 +137,7 @@ Ideally we should be able to simplify a bit, for instance:
 
 Another idea is using separate scripts:
 
-- Standard passport_social with no second step (ie no requiring user to input additional attribute)
+- Standard passport_social with no second step (ie no requiring user to input missing attribute)
 - Standard passport_saml as above
 - A script to only handle idp_initiated flow
-- A passport_social script with second step (ie prompts user in case of not finding a required attribute)
+- A passport_social script with second step (ie prompts user in case a required attribute is missing)
