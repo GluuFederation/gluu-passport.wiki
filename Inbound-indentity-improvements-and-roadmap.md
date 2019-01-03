@@ -1,121 +1,143 @@
-## Main objective
+Old 3.1.x roadmap page can be found [here](./3.1.x-roadmap).
 
-Deliver an integral solution for inbound identity capable of dealing not only with SAML IDPs and social sites but with OpenID Connect ~~(and CAS?...)~~
+## Overall target
 
-## Areas of work
+Deliver an integral solution for inbound identity capable of dealing with SAML IDPs, OpenID Connect OPs, and social sites providers.
 
-From my view point, there are 4 big problems to tackle (may have overlaps):
+Problems to tackle (may have overlaps):
 * IDP onboarding (ie. the process of "adding" an external IDP to a Gluu installation).
 * Attribute mapping
 * Flow implementation
 * Discovery (WAYF) automation
 
-## Guiding principles
-Things we may not lose from sight when designing/developing the improvements:
+## What we have so far
 
-- A very important goal is to make it **easy** for organizations to support inbound identity. We should:
+Our product can be manipulated in ways that a number of inbound identity needs can be fulfiled. However, it can be quite hard at times to get to the setup desired.
 
-  - Offer a more agile setup by minimizing the amount of boring manual steps required (like editing files, doing restarts, etc.)
-  - Make the configuration processes less error prone and more pleasant (e.g by offering UI forms to fill/choose values instead of low-level tweaks) 
-  - Suggest/infer/guess parameter values if possible
+I have compiled a list of annoying things:
 
-- Avoid repetition - seems obvious. As an example, why are `passport_saml` and `passport_social` custom scripts identical?. *Now with the addition of IDP initiated authn, they are not the same any more*
+- Configuration is scattered through several files and LDAP: `passport-saml-config.json`, `passport-config.json`, `passport-inbound-idp-initiated.json`, `ou=oxpassport,ou=configuration,inum=...,ou=appliances,o=gluu`. Even sometimes, our customer have to edit Node code!
 
-- Avoid hardcoding as much as possible. For instance this practice made adding an attribute a burdensome task, see [this ticket](https://support.gluu.org/5354/)
+- The way SAML IDPs configuration is supplied was not very well designed (this is just one of many examples https://support.gluu.org/authentication/6399/how-to-disable-requestedauthncontext-in-saml-request-to-idp)
 
-- Strive for preserving backwards compatibility. If incompatibilities arise, clearly document the migration process (hopefully an easy one) or even supply means to automate such
+- IDP-initiated flow has generated a lot of attention (and tickets!) lately, but our support for it is still beta: it doesn't handle relay state, it simply redirects to a unique url at the end, uses a dedicated endpoint for the flow...
 
-- Offer customers a hopefully effortless transition from Asimba to passport inbound saml
+- Passport uses its own attribute set, which entails too much mapping steps: external provider -> node -> custom script -> LDAP. It is even worse in the case of SAML where node code does a double mapping due to the "reverse" mapping present in `passport-saml-config.json`
 
-- Ensure the overall strategy scales well (dozens of IDPs handled?)
+- As a consequence of the previous and our node code not being very good at handling attributes, supporting a new attribute (e.g. `favoriteColor`) is painful
 
-## Phases & Tasks
+- Node project has:
+    - lots of repetitive code. Even in our docs we promote this!
+    - poor exception handling and error messages
+    - more redirects and endpoints than needed. There are files not even used...
 
-### Preliminary phase
+- It's often hard to know why things don't work as expected because there are so many pieces involved.
 
-> conclusion/outcome of this phase [here](Outcome-for-Preliminary-phase)
+In conclusion, the work required to overhaul a setup is very **time consuming** and **error prone** due to so much manual steps.
 
-Some time to explore and learn. A period of time to fill some gaps we may have in terms of background and concepts. Also here we can:
+## Goals
 
-- Invest some time to see how others are solving this problem. Examples: Okta and Google
+This document is intended to outline steps in order to alleviate some of the listed problems and take Passport to a level where we can achieve the goal we have pursued from the beginning:
 
-- Identify typical and non-typical use cases for inbound identity. At Gluu we already have one: allow customers to self-service registration of their external IDP for authentication to Gluu's customer facing apps (support/oxd/etc.). 
+**Simplicity**...
 
-- Review/assess existing open issues related to passport.
+Simple to set up, configure, use, maintain, evolve, etc...
 
-- Identify pros/cons of our current implementation. Contrast.
+I have condensed the following general tasks which may allow us to move in that direction. 
 
-- Contribute with ideas on how to solve the puzzle. Alex wrote some inspiring [ones](Older-Alex-contribs#alexs-suggestions) already.
+1. **Centralize all configuration in LDAP**. Configuration data includes: external providers info, attribute mapping stuff, idp-initiated info (e.g a pre-built oidc client if needed), and low level config (ie. what we have in `passport-config.json` currently)
 
-- Identify node.js strategies for openid connect ~~(and cas?)~~
+1. **Redefine where and how attribute mapping takes place**. We have to devise a more sophisticated way to deal with this. One which may bring the level of flexibility/automation needed. No more customers editing code or params at different places.
+
+1. **Redefine how adding external providers should work**. We are currently onboarding only social providers and OPs via UI; adding SAML IDPs this way is a MUST. We need to offer a rich onboarding process where admins can enter behavioral parameters such as those currently supplied via `passport-saml-config.json` in the case of SAML IDPs
+
+1. **Refactor (and reduce the amount of) Node code**.
+
+1. **Re-review the custom scripts**. Our couple of scripts gain complexity after every release.
+
+1. **Smooth upgrade**. These changes will for sure break backwards compat. Automatic upgrade is needed.
 
 
-### Design phase
+**...so how to achieve?**
 
-From comments and ideas derived in previous phase, we must determine how to rework the project
+Below I describe some preliminar ideas on how to tackle this... influenced by comments I've heard from some gluuers
 
-Example of decisions to make:
 
-- clientID/secrets associated to social stuff are stored at `ou=oxpassport,ou=configuration,inum=blah...,ou=appliances,o=gluu`. Should we move contents of `passport-saml-config.json` to LDAP?. How about openid or cas configs? If using LDAP, what changes are needed in schema for `oxPassportConfiguration` class?
+## Centralize all configuration in LDAP
 
-- Should we move the passport config endpoint (/identity/restv1/passport/config) out of oxtrust?. In a realistic environment passport should not require this dependency...
+I propose to handle this similarly as we do for oxAuth/oxTrust configuration: big jsons. They should be under branch `ou=oxpassport,ou=configuration,inum=...,ou=appliances,o=gluu` 
 
-- Where/how attribute mapping happens
-   - Should the mapping be applied at passport or entirely at oxAuth (cust script)? Should we write some oxCore module to abstract out most of complexity away from Jython code then?
-   - Should we implement a user-assisted mapping (eg. providing admins a way to check the generated mapping and allow them to do edition)?
-   
-- User enrollment behavior
+I think there should be at least 4 json:
+- Low level general configuration
+- External providers config
+- Attribute mapping profiles (more on this later)
+- IDP-initiated flows configuration
 
-   Currently the user is added to local LDAP. If already existing, his attributes are updated. Should we go any further here (e.g. adding it to a group)?
+I propose to **add an *Inbound identity* section to oxTrust menu** when passport is enabled. It would have 4 items (the 4 bullets above?)
 
-- Testing
+## Redefine how adding external providers should work
 
-   How are we handling this? What are the most representative scenarios to test? Is there a way to cut down the amount of effort/time needed to see this running? Can we automate something here?
-   
-### Targeting 3.1.4
+When admins click the menu item for "external providers", they will be presented a form similar to what we already have for adding social providers. However:
 
-**Note:**
-For this milestone we are fixing issues derived from customer findings and other things that may arise as long as they don't require **major** changes
+- Providers should be enabled/disabled 
+- Providers should be assigned a displayName. Currently we use the name for identification purposes.
+- They should be bound to a type: one of social / openidconnect / SAML IDP
+- Depending on the selection, different fields may appear. As an example, selecting `social` will allow users to fill passportStrategyName/clientID/clientSecret, `openidconnect` will display `authorizationEndpoint`, and so on... 
 
-For this milestone we will work on:
+Applicable fields will be coupled with supported passport.js options depending on the provider type. There should be room for extra fields too. Our form currently supports this.
 
-- ~~Add whatever [Gluu Casa](https://github.com/GluuFederation/cred-manager/issues/23) requires for integration~~
-- Already open issues targeted at 3.1.4 
-- ~~Modify passport so metadata is generated on the fly (no restarts)~~
-- ~~Rework the passport_saml and social scripts (some amateur coding there)~~ 
-- ~~Update oxAuth custom pages that support inbound identity (e.g. embrace the "newer" design for cases like [this](https://raw.githubusercontent.com/jgomer2001/testing/master/ui_post_login_form.png) )~~
-- ~~Enhance logging (passport, cust script, etc.)~~
-- ~~Add the openid connect strategy to passport app~~
-- ~~Write, update, polish docs~~
+Every time a social provider is added we should warn about installing the appropriate node library (we can detect if it's installed too).
 
-Also, if applicable we can:
+## Redefine where and how attribute mapping takes place
 
-- ~~Update the passport demo app if required~~
-   
-### Targeting 3.1.5
+Mapping should take place at a single point, IMO custom script, that is, node code passing the user profile exactly as received by the provider, and then the script doing the translation to LDAP attribute.
 
-- ~~Add support for IDP-initiated inbound authentication~~ May need work per customers request 
-- ~~Update docs wrt to latest additions~~
-- Logging enhancements: ~~[#47](https://github.com/GluuFederation/gluu-passport/issues/47), [#48](https://github.com/GluuFederation/gluu-passport/issues/48)~~
-- Smooth out the startup process of passport: ~~[#49](https://github.com/GluuFederation/gluu-passport/issues/49), [#51](https://github.com/GluuFederation/gluu-passport/issues/51)~~
-- ~~miscelaneous [#52](https://github.com/GluuFederation/gluu-passport/issues/52), [#53](https://github.com/GluuFederation/gluu-passport/issues/53), [#54](https://github.com/GluuFederation/gluu-passport/issues/54), [oxAuth#948](https://github.com/GluuFederation/oxAuth/issues/948)~~
-- ~~Add required stuff for Casa account-linking plugin~~
+Mappings should be built upon the idea of profiles. This way different providers can reuse the same mapping, or create their own mapping based upon an existing one.
 
-### Targeting 4.0
+The above means that out of the box we should offer some ready-to-use profiles. I propose 3: one for every type of provider (social, openidconnect, and SAML). The SAML one is already depicted in the `reverseMapping` section of `passport-saml-config.json`.
 
-**Note:**
-In this milestone we'll include all stuff derived from [design decisions](#design-phase) as well as:
+**...how should this work?**
 
-- Implement a mechanism to add an IDP based on an already onboarded IDP (duplicate a config)  
-- Sketch (mock-like) the most relevant UI forms we'll need. 
-- Expose APIs (where useful) out of the solution built so far
-- Write, update, polish docs once more
+In the "external providers" page, admins can assign to every provider an already existing mapping profile. That's it. Then the cust script will take care of translation.
 
-Also, if still applicable we can:
-- Update/enhance the passport demo app if required (ideas: currently runs on plain http, does not have logout...)
+Probably, we will have to mark one attribute in any given mapping to be paired to LDAP `uid` because it is required for provisioning.
 
-### Targeting > 4.0.0
+## Refactor Node code
 
-- Implement mechanisms for discovery automation. As of this writing (Aug 2018) the user chooses the IDP explicitly (as in the passport demo app) or sends the provider to choose encoded in a custom authz request param.
+### About passport 
 
-- Implement attributes values transformation (which is complementary to attribute mapping)
+Probably passport.js is the only one project instrumental in enabling support for a big variety of provider flavors. I don't like 3 things:
+
+- Adding a social provider forces admins to install libraries, and restart
+- Despite its age, `passport-saml` seems to have lot of complaints from community (see the [issues](https://github.com/bergie/passport-saml/issues/))
+- When something goes wrong, I always end up reading javascript code
+
+**But** it's the best thing we have so far. Not to mention in other languages/platforms there are no projects that can get close to what passport can do.
+
+We'll have to live with it. I discarded Simov's grant project because:
+- https://github.com/simov/grant/issues/99
+- No SAML support
+
+### Potential enhancements
+
+There is a lot to do here:
+
+- Endpoints `/passport/passportstrategies` and `/passport/saml_config` can be removed. We can inject this data in XHTML files via working parameters of cust scripts
+- IMO there is no need to create a separate file every time a strategy is added, nor editing other 2 additional files. That idea is stupid at first sight
+- Casa stuff should live in a separate module
+
+I'd like to minimize the amount of Javascript as much as possible, and make the node app serve the most basic functionality. If there is something that other component can do (e.g. a cust script), make that component do the job.
+
+## Re-review the custom scripts
+
+Ideally we should be able to simplify a bit, for instance:
+
+- by externalizing some features via an oxcore library
+- by reusing logic in a script in `/opt/gluu/python/libs`
+
+Another idea is using separate scripts:
+
+- Standard passport_social with no second step (ie no requiring user to input additional attribute)
+- Standard passport_saml as above
+- A script to only handle idp_initiated flow
+- A passport_social script with second step (ie prompts user in case of not finding a required attribute)
