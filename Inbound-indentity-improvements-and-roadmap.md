@@ -100,6 +100,10 @@ The above means that out of the box we should offer some ready-to-use profiles. 
 
 In the "external providers" page, admins can assign to every provider an already existing mapping profile. That's it. Then the cust script will take care of translation.
 
+Here's a sample gist:
+
+<script src="https://gist.github.com/jgomer2001/b15777f7200526cc62500649d97da1fc.js"></script>
+
 Probably, we will have to mark one attribute in any given mapping to be paired to LDAP `uid` because it is required for provisioning.
 
 ## Refactor Node code
