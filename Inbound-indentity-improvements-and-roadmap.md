@@ -22,7 +22,7 @@ I have compiled a list of annoying things:
 
 - IDP-initiated flow has generated a lot of attention (and tickets!) lately, but our support for it is still beta: it doesn't handle relay state, it simply redirects to a unique url at the end, uses a dedicated endpoint for the flow...
 
-- There is a big chain of intermediate attribute mappings before the actual profile is saved to LDAP: passport strategies (except saml) internally use their own attribute set, we also have a separate one in our node code, then a further mapping is established via custom script parameters. In the case of SAML node code does a double mapping due to the "reverse" element in `passport-saml-config.json`. This mapping clumsiness in *external provider -> passport strategy -> node -> custom script -> LDAP* has to be obliterated.
+- There is a big chain of intermediate attribute mappings before the actual profile is saved to LDAP: first, passport strategies (except saml) internally have their own attribute set, second, we use a separate one in our node code, then a further mapping is established via custom script parameters. In the case of SAML, node code does a double mapping due to the "reverse" element in `passport-saml-config.json`. This mapping clumsiness in *external provider -> passport strategy -> node -> custom script -> LDAP* has to be obliterated.
 
 - As a consequence of the previous and our node code not being very good at handling attributes, supporting a new attribute (e.g. `favoriteColor`) is painful
 
@@ -100,9 +100,7 @@ The above means that out of the box we should offer some ready-to-use profiles. 
 
 In the "external providers" page, admins can assign to every provider an already existing mapping profile. That's it. Then the cust script will take care of translation.
 
-Here's a sample gist:
-
-<script src="https://gist.github.com/jgomer2001/b15777f7200526cc62500649d97da1fc.js"></script>
+Here's a sample [gist](https://gist.github.com/jgomer2001/b15777f7200526cc62500649d97da1fc) depicting sample attribute mappings.
 
 Probably, we will have to mark one attribute in any given mapping to be paired to LDAP `uid` because it is required for provisioning.
 
@@ -149,4 +147,5 @@ Another idea is using separate scripts:
 ## Smooth upgrade
 
 TODO...
+
 We also need to adjust `setup.py` to cover all of the above proposed changes.
