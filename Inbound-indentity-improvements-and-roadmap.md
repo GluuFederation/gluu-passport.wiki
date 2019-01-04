@@ -22,7 +22,7 @@ I have compiled a list of annoying things:
 
 - IDP-initiated flow has generated a lot of attention (and tickets!) lately, but our support for it is still beta: it doesn't handle relay state, it simply redirects to a unique url at the end, uses a dedicated endpoint for the flow...
 
-- Passport uses its own attribute set, which entails too much mapping steps: external provider -> node -> custom script -> LDAP. It is even worse in the case of SAML where node code does a double mapping due to the "reverse" mapping present in `passport-saml-config.json`
+- There is a big chain of intermediate attribute mappings before the actual profile is saved to LDAP: passport strategies (except saml) internally use their own attribute set, we also have a separate one in our node code, then a further mapping is established via custom script parameters. In the case of SAML node code does a double mapping due to the "reverse" element in `passport-saml-config.json`. This mapping clumsiness in *external provider -> passport strategy -> node -> custom script -> LDAP* has to be obliterated.
 
 - As a consequence of the previous and our node code not being very good at handling attributes, supporting a new attribute (e.g. `favoriteColor`) is painful
 
@@ -141,3 +141,8 @@ Another idea is using separate scripts:
 - Standard passport_saml as above
 - A script to only handle idp_initiated flow
 - A passport_social script with second step (ie prompts user in case a required attribute is missing)
+
+## Smooth upgrade
+
+TODO...
+We also need to adjust `setup.py` to cover all of the above proposed changes.
