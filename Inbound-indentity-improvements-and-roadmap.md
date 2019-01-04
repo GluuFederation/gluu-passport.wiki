@@ -16,7 +16,7 @@ Our product can be manipulated in ways that a number of inbound identity needs c
 
 I have compiled a list of annoying things:
 
-- Configuration is scattered through several files and LDAP: `passport-saml-config.json`, `passport-config.json`, `passport-inbound-idp-initiated.json`, `ou=oxpassport,ou=configuration,inum=...,ou=appliances,o=gluu`. Even sometimes, our customer have to edit Node code!
+- Configuration is scattered through several files and LDAP: `passport-saml-config.json`, `passport-config.json`, `passport-inbound-idp-initiated.json`, `ou=oxpassport,ou=configuration,inum=...,ou=appliances,o=gluu`. Even sometimes, our customers have to edit Node code!
 
 - The way SAML IDPs configuration is supplied was not very well designed (this is just one of many examples https://support.gluu.org/authentication/6399/how-to-disable-requestedauthncontext-in-saml-request-to-idp)
 
@@ -49,7 +49,7 @@ I have condensed the following general tasks which may allow us to move in that 
 
 1. **Redefine where and how attribute mapping takes place**. We have to devise a more sophisticated way to deal with this. One which may bring the level of flexibility/automation needed. No more customers editing code or params at different places.
 
-1. **Redefine how adding external providers should work**. We are currently onboarding only social providers and OPs via UI; adding SAML IDPs this way is a MUST. We need to offer a rich onboarding process where admins can enter behavioral parameters such as those currently supplied via `passport-saml-config.json` in the case of SAML IDPs
+1. **Redefine how adding external providers should work**. We are currently onboarding only social providers and OPs via UI; adding SAML IDPs this way is a MUST. We need to offer a richer onboarding process where admins can enter behavioral parameters such as those currently supplied via `passport-saml-config.json` in the case of SAML IDPs
 
 1. **Refactor (and reduce the amount of) Node code**.
 
@@ -63,7 +63,7 @@ I have condensed the following general tasks which may allow us to move in that 
 Below I describe some preliminar ideas on how to tackle this... influenced by comments I've heard from some gluuers
 
 
-## Centralize all configuration in LDAP
+## Centralize config in LDAP + management in oxTrust
 
 I propose to handle this similarly as we do for oxAuth/oxTrust configuration: big jsons. They should be under branch `ou=oxpassport,ou=configuration,inum=...,ou=appliances,o=gluu` 
 
@@ -80,11 +80,13 @@ I propose to **add an *Inbound identity* section to oxTrust menu** when passport
 When admins click the menu item for "external providers", they will be presented a form similar to what we already have for adding social providers. However:
 
 - Providers should be enabled/disabled 
-- Providers should be assigned a displayName. Currently we use the name for identification purposes.
+- Providers should be assigned a displayName. Currently we use the name for identification purposes!.
 - They should be bound to a type: one of social / openidconnect / SAML IDP
-- Depending on the selection, different fields may appear. As an example, selecting `social` will allow users to fill passportStrategyName/clientID/clientSecret, `openidconnect` will display `authorizationEndpoint`, and so on... 
+- Depending on the selection, different fields may appear. As an example, selecting `social` will allow users to fill passportStrategyId/clientID/clientSecret, `openidconnect` will display `authorizationEndpoint`, and so on... 
 
 Applicable fields will be coupled with supported passport.js options depending on the provider type. There should be room for extra fields too. Our form currently supports this.
+
+This [gist](https://gist.github.com/jgomer2001/04b11b6c6f9b3203508da609caed714f) has an example of json configuration for some providers.
 
 Every time a social provider is added we should warn about installing the appropriate node library (we can detect if it's installed too).
 
