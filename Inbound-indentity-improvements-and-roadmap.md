@@ -53,14 +53,14 @@ I have condensed the following general tasks which may allow us to move in that 
 
 1. **Refactor (and reduce the amount of) Node code**.
 
-1. **Re-review the custom scripts**. Our couple of scripts gain complexity after every release.
+1. **Quick review of flows/cust scripts**. Our couple of scripts gain complexity after every release.
 
 1. **Smooth upgrade**. These changes will for sure break backwards compat. Automatic upgrade is needed.
 
 
 **...so how to achieve?**
 
-Below I describe some preliminar ideas on how to tackle this... influenced by comments I've heard from some gluuers
+Below I describe some preliminar ideas on how to tackle this...
 
 
 ## Centralize config in LDAP + management in oxTrust
@@ -132,9 +132,9 @@ There is a lot to do here:
 
 I'd like to minimize the amount of Javascript as much as possible, and make the node app serve the most basic functionality. If there is something that other component can do (e.g. a cust script), make that component do the job.
 
-## Re-review the custom scripts
+## Quick review of flows
 
-Ideally we should be able to simplify a bit, for instance:
+Ideally we should be able to simplify cust scripts bit, for instance:
 
 - by externalizing some features via an oxcore library
 - by reusing logic in a script in `/opt/gluu/python/libs`
@@ -145,6 +145,8 @@ Another idea is using separate scripts:
 - Standard passport_saml as above
 - A script to only handle idp_initiated flow
 - A passport_social script with second step (ie prompts user in case a required attribute is missing)
+
+In addition, we need to **agree ASAP** what we will change from current idp-initiated flow.
 
 ## Smooth upgrade
 
