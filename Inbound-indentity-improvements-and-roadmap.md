@@ -30,6 +30,7 @@ I have compiled a list of annoying things:
     - lots of repetitive code. Even in our docs we promote this!
     - poor exception handling and error messages
     - more redirects and endpoints than needed. There are files not even used...
+    - a session store mechanism not suitable for production environments, see MemoryStore [here](https://github.com/expressjs/session)
 
 - It's often hard to know why things don't work as expected because there are so many pieces involved.
 
