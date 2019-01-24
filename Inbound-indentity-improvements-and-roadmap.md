@@ -2,7 +2,7 @@ Old 3.1.x roadmap page can be found [here](./3.1.x-roadmap).
 
 ## Overall target
 
-Deliver an integral solution for inbound identity capable of dealing with SAML IDPs, OpenID Connect OPs, and social login  providers.
+Deliver an integral solution for inbound identity capable of dealing with SAML IDPs, OpenID Connect OPs, and OAuth social login providers.
 
 Problems to tackle (may have overlaps):
 * IDP onboarding (ie. the process of "adding" an external IDP to a Gluu installation).
