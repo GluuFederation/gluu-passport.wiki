@@ -147,15 +147,19 @@ Another idea is using separate scripts:
 - A script to only handle idp_initiated flow
 - A passport_social script with second step (ie prompts user in case a required attribute is missing)
 
-In addition, we need to **agree ASAP** what we will change from current idp-initiated flow. Below is what I would do IMO:
+A need that arose recently was a way to parameterize attribute update behaviour. Currently, all attributes of the user logging in are updated, even the absent ones end up flushed in local LDAP. When we leveraged our passport flow for Casa's account linking plugin we noticed this is not ideal since we are interested only in the linking (oxExternalUid) not the profile changes. 
 
-- Automatically create an OIDC client for idp-initiated scenario when passport is installed (setup.py)
+## IDP-initiated
+
+We need to **agree ASAP** what we will change from current idp-initiated flow. Below is what I would do IMO:
+
+- Create an OIDC client for idp-initiated scenario when passport is installed (setup.py)
 - In the ACS URL (aka passport callback endpoint), detect if this is idp-initiated or not. I suggest how to do so [here](https://github.com/bergie/passport-saml/issues/329). 
 - When it is not, continue as we have normally been doing
-- When it's idp-initiated, generate an authorization request as we do currently (except we should not use `state` for it). Previously, if `relayState` was detected in SAML response, store it in a short-lived cookie
-- The redirect URI of the (pre-created) client will correspond to a page implemented in passport. It's a page that customers can edit if they want. We can offer as default implementation the following: if `relayState` exists, do a simple redirect to that page (after clearing the cookie).
+- When it's idp-initiated, generate an authorization request as we do currently (except we should not use `state` for it). Previously, if `relayState` was detected in SAML response, store its value in a short-lived cookie
+- The redirect URI of the (pre-created) client will correspond to a page implemented in passport. It's a page that customers can edit if they want. We can offer as default implementation the following: if cookie `relayState` exists, do a simple redirect to that page (after clearing the cookie).
 
-A need that arose recently was a way to parameterize attribute update behaviour. Currently, all attributes of the user logging in are updated, even the absent ones end up flushed in local LDAP. When we leveraged our passport flow for Casa's account linking plugin we noticed this is not ideal since we are interested only in the linking (oxExternalUid) not the profile changes. 
+Parameters of the authorization request generated are governed by json configuration mentioned [above](#centralize-config-in-ldap-+-management-in-oxtrust). Example [here](https://gist.github.com/jgomer2001/2d89c37b58bcf01d811a79c4fa614944) - basically the same `passport-inbound-idp-initiated.json`. 
 
 ## Smooth upgrade
 
