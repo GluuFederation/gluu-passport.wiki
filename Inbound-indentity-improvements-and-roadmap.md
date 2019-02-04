@@ -157,7 +157,7 @@ We need to **agree ASAP** what we will change from current idp-initiated flow. B
 - In the ACS URL (aka passport callback endpoint), detect if this is idp-initiated or not. I suggest how to do so [here](https://github.com/bergie/passport-saml/issues/329). 
 - When it is not, continue as we have normally been doing
 - When it's idp-initiated, generate an authorization request as we do currently (except we should not use `state` for it). Previously, if `relayState` was detected in SAML response, store its value in a short-lived cookie
-- The redirect URI of the (pre-created) client will correspond to a page implemented in passport. It's a page that customers can edit if they want. We can offer as default implementation the following: if cookie `relayState` exists, do a simple redirect to that page (after clearing the cookie).
+- The redirect URI of the (pre-created) client will correspond to a simple xhtml page part of oxauth. It's a page that customers can edit if they want. We can offer as default implementation the following: if cookie `relayState` exists, do a simple redirect to that location (after clearing the cookie).
 
 Parameters of the authorization request generated are governed by json configuration mentioned [above](#centralize-config-in-ldap--management-in-oxtrust). Example [here](https://gist.github.com/jgomer2001/2d89c37b58bcf01d811a79c4fa614944) ( basically the same as in current `passport-inbound-idp-initiated.json`). 
 
