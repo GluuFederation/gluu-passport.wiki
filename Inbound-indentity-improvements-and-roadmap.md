@@ -74,6 +74,8 @@ I think there should be at least 4 json:
 - Attribute mapping profiles (more on this later)
 - IDP-initiated flows configuration
 
+Actually all data can be collapsed into a single json, that way we don't have to create new attributes in LDAP schema, and simply use already existing `gluuPassportConfiguration`.
+
 I propose to **add an *Inbound identity* section to oxTrust menu** when passport is enabled. It would have 4 items (the 4 bullets above?)
 
 ## Redefine how adding external providers should work
