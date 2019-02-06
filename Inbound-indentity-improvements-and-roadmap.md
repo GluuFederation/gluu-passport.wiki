@@ -99,7 +99,7 @@ Mapping should take place at a single point, IMO custom script, that is, node co
 
 Mappings should be built upon the idea of profiles. This way different providers can reuse the same mapping, or create their own mapping based upon an existing one.
 
-The above means that out of the box we should offer some ready-to-use profiles. I propose 3: one for every type of provider (social, openidconnect, and SAML). The SAML one is already depicted in the `reverseMapping` section of `passport-saml-config.json`.
+The above means that out of the box we should offer some ready-to-use profiles. I propose 3: one for every type of provider (oauth, openidconnect, and SAML). The SAML one is already depicted in the `reverseMapping` section of `passport-saml-config.json`.
 
 **...how should this work?**
 
@@ -115,7 +115,7 @@ Probably, we will have to mark one attribute in any given mapping to be paired t
 
 Probably passport.js is the only one project instrumental in enabling support for a big variety of provider flavors. I don't like 3 things:
 
-- Adding a social provider forces admins to install libraries, and restart
+- Adding an oauth provider forces admins to install libraries, and restart
 - Despite its age, `passport-saml` seems to have lot of complaints from community (see the [issues](https://github.com/bergie/passport-saml/issues/))
 - When something goes wrong, I always end up reading javascript code
 
