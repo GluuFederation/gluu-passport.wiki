@@ -32,7 +32,7 @@ I have compiled a list of awkward things:
     - more redirects and endpoints than needed. <!-- There are files not even used... -->
     - a session store mechanism not suitable for production environments, see MemoryStore [here](https://github.com/expressjs/session#sessionoptions)
 
-- It's often hard to know why sometimes things are not work as expected because there are so many pieces involved. In this regard I don't there is much we can do.
+- It's often hard to know why sometimes things are not work as expected because there are so many pieces involved. In this regard I don't think there is much we can do.
 
 In conclusion, the work required to overhaul a setup is very **time consuming** and **error prone** due to so much manual steps.
 
