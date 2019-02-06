@@ -84,14 +84,14 @@ When admins click the menu item for "external providers", they will be presented
 
 - Providers should be enabled/disabled 
 - Providers should be assigned a displayName. Currently we use the name for identification purposes!.
-- They should be bound to a type: one of social / openidconnect / SAML IDP
-- Depending on the selection, different fields may appear. As an example, selecting `social` will allow users to fill passportStrategyId/clientID/clientSecret, `openidconnect` will display `authorizationEndpoint`, and so on... 
+- They should be bound to a type: one of oauth / openidconnect / SAML IDP
+- Depending on the selection, different fields may appear. As an example, selecting `oauth` will allow users to fill passportStrategyId/clientID/clientSecret, `openidconnect` will display `authorizationEndpoint`, and so on... 
 
 Applicable fields will be coupled with supported passport.js options depending on the provider type. There should be room for extra fields too. Our form currently supports this.
 
 This [gist](https://gist.github.com/jgomer2001/04b11b6c6f9b3203508da609caed714f) has an example of json configuration for some providers.
 
-Every time a social provider is added we should warn about installing the appropriate node library (we can detect if it's installed too).
+Every time an oauth provider is added we should warn about installing the appropriate node library (we can detect if it's installed too).
 
 ## Redefine where and how attribute mapping takes place
 
