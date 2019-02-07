@@ -109,6 +109,8 @@ Here's a sample [gist](https://gist.github.com/jgomer2001/b15777f7200526cc625006
 
 Probably, we will have to mark one attribute in any given mapping to be paired to LDAP `uid` because it is required for provisioning.
 
+**Important update**: Read the [addendum](./Addendum:-Inbound-indentity-improvements)
+
 ## Refactor Node code
 
 ### About passport 
