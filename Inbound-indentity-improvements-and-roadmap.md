@@ -91,7 +91,9 @@ Applicable fields will be coupled with supported passport.js options depending o
 
 This [gist](https://gist.github.com/jgomer2001/04b11b6c6f9b3203508da609caed714f) has an example of json configuration for some providers.
 
-Every time an oauth provider is added we should warn about installing the appropriate node library (we can detect if it's installed too).
+Every time an oauth provider is added we should warn about installing the appropriate node library (can we detect if it's installed?).
+
+I compiled in this [gist](https://gist.github.com/jgomer2001/34bf30fd1c127ef475c4c50c3d7bb394) the metadata of form fields oxTrust may display for a couple of sample providers.
 
 ## Redefine where and how attribute mapping takes place
 
