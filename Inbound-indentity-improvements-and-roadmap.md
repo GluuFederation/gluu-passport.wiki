@@ -68,15 +68,15 @@ Below I describe some preliminar ideas on how to tackle this...
 
 I propose to handle this similarly as we do for oxAuth/oxTrust configuration: big jsons. They should be under branch `ou=oxpassport,ou=configuration,inum=...,ou=appliances,o=gluu` 
 
-I think there should be at least 4 json:
+I think there should be at least 3 json:
 - Low level general configuration
 - External providers config
-- Attribute mapping profiles (more on this later)
+- ~~Attribute mapping profiles~~ (more on this later)
 - IDP-initiated flows configuration
 
 Actually all data can be collapsed into a single json, that way we don't have to create new attributes in LDAP schema, and simply use already existing `gluuPassportConfiguration`.
 
-I propose to **add an *Inbound identity* section to oxTrust menu** when passport is enabled. It would have 4 items (the 4 bullets above?)
+I propose to **add an *Inbound identity* section to oxTrust menu** when passport is enabled. It would have 3 items (the 3 bullets above?)
 
 ## Redefine how adding external providers should work
 
