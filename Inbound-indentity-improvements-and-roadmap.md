@@ -84,7 +84,7 @@ When admins click the menu item for "external providers", they will be presented
 
 - Providers should be enabled/disabled 
 - Providers should be assigned a displayName. Currently we use the name for identification purposes!.
-- They should be bound to a type: one of oauth / openidconnect / SAML IDP
+- They should be bound to a type: one of oauth / openidconnect / [oxd](https://github.com/GluuFederation/passport-oxd) / SAML IDP
 - Depending on the selection, different fields may appear. As an example, selecting `oauth` will allow users to fill passportStrategyId/clientID/clientSecret, `openidconnect` will display `authorizationEndpoint`, and so on... 
 
 Applicable fields will be coupled with supported passport.js options depending on the provider type. There should be room for extra fields too. Our form currently supports this.
