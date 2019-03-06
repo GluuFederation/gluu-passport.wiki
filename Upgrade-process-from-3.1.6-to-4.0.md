@@ -253,25 +253,25 @@ Fill a dictionary named "options" with all the subkeys present in reverseMapping
 
 Create a .js file under ~/temp/mappings with the name of the key. For instance, if the key is "My_Provider", a "My_Provider.js" can be created. Files created will be moved to its final destination afterwards
 
-For generating the file use this template:
+For generating files use this template:
 
 ```
 module.exports = profile => {
 	return {
 		local_key_0: profile["remote_key_val_0"],
 		...
-		local_key_n: profile["reverse_value_n"]
+		local_key_n: profile["remote_key_val_n"]
 	}
 }
 ```
 
-Where `local_key_i` is the item at position i in `generic_local_attributes_list` and `remote_key_val_i` is the value of the j-th key in reverseMapping so that such key has the same name than the i-th element in `generic_remote_attributes_list`.
+Where `local_key_i` is the item at position i in `generic_local_attributes_list` and `remote_key_val_i` is the value of a key in reverseMapping so that such key has the same name than the i-th element in `generic_remote_attributes_list`.
 
 Remarks:
 - Both `generic_remote_attributes_list` and `generic_local_attributes_list` are comma-separated lists found in the configuration properties of the `passport-saml` script.
 - Both lists have the same length.
-- If for a value i, the i-th element of `generic_remote_attributes_list` is "provider", ignore and continue with the next value of i.
-- If there is no match in the reverseMapping with respect to `generic_remote_attributes_list`, ignore and continue with the next value of i.
+- If for a value *i*, the *i*-th element of `generic_remote_attributes_list` is "provider", ignore and continue with the next value of *i*.
+- If there is no match in the reverseMapping with respect to `generic_remote_attributes_list`, ignore and continue with the next value of *i*.
 
 The above is better explained using an example. Assume the following parameterization of `passport_saml` script:
 
@@ -430,5 +430,7 @@ After generating contents for `gluuPassportConfiguration` attribute, the followi
 - Backup the current node app /opt/gluu/node/passport and replace with latest app from https://ox.gluu.org/npm/passport/
 
 - Install the app (npm install ...)
+
+- Copy the files in `~/temp/mappings` into `/opt/gluu/node/passport/server/mappings` (account the destination directory already has several files). Then delete `~/temp/mappings`
 
 - Start passport
