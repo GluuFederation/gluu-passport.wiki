@@ -142,7 +142,7 @@ Examples:
 
 ### providers
 
-In 3.1.x the providers information is found in 2 places: LDAP and passport-saml-config.json. LDAP has info about oauth-based providers, while the file has info about SAML providers.
+In 3.1.x the providers information is found at 2 places: LDAP and /etc/gluu/conf/passport-saml-config.json. LDAP has info about oauth-based providers, while the file has info about SAML providers.
 
 #### oauth providers
 
