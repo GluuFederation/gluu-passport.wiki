@@ -170,6 +170,6 @@ Parameters of the authorization request generated are governed by json configura
 
 ## Smooth upgrade
 
-TODO...
+reference doc [here](https://github.com/GluuFederation/gluu-passport/wiki/Upgrade-process-from-3.1.6-to-4.0) (draft status)
 
 We also need to adjust `setup.py` to cover all of the above proposed changes.
