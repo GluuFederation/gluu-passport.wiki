@@ -155,9 +155,9 @@ For every attribute `gluuPassportConfiguration` under `ou=oxpassport,ou=configur
 |type|Use "oauth" if strategy is any of dropbox, facebook, github, google, linkedin, openidconnect, tumblr, twitter, windowslive, yahoo. Otherwise use "openidconnect"|
 |mapping|Use the value of strategy field if strategy is any of dropbox, facebook, github, google, linkedin, openidconnect, tumblr, twitter, windowslive, yahoo. Otherwise use "openidconnect-default"|
 |enabled|use *true*|
-|logoImg|Lookup *value2* where *value1* is "logo_img" inside *fieldset*. If not found, do not set this property|
+|logo_img|Lookup *value2* where *value1* is "logo_img" inside *fieldset*. If not found, do not set this property|
 |requestForEmail|Lookup *value2* where *value1* is "requestForEmail" inside *fieldset*. If it equals the string "true", use *true* (as boolean). Otherwise, do not set this property|
-|emailLinkingSafe|Lookup *value2* where *value1* is "emailLinkingSafe" inside *fieldset*. . If it equals the string "true", use *true* (as boolean). Otherwise, do not set this property|
+|emailLinkingSafe|Lookup *value2* where *value1* is "emailLinkingSafe" inside *fieldset*. If it equals the string "true", use *true* (as boolean). Otherwise, do not set this property|
 
 Fill property `passportStrategyId` according to the following rules:
 
@@ -233,7 +233,7 @@ This should generate:
 
 #### saml providers
 
-Besides the oauth providers, we also have to add the SAML ones to the `providers` array. 
+Beside the oauth providers, we also have to add the SAML ones to the `providers` array. 
 
 So for every key in passport-saml-config.json we have to create an item this way:
 
@@ -242,14 +242,14 @@ So for every key in passport-saml-config.json we have to create an item this way
 |id|Use key|
 |displayName|Use key|
 |type|Use "saml"|
-|enabled|Use propery enable from json file. Convert it to boolean|
-|logo_img|As seen in logo_img property of json file|
-|requestForEmail|As seen in requestForEmail property of json file. If not present, do not set this property|
-|emailLinkingSafe|As seen in emailLinkingSafe property of json file. If not present, do not set this property|
+|enabled|Use propery enable from json file. Convert it to boolean beforehand|
+|logo_img|As stored in logo_img property of json file|
+|requestForEmail|As stored in requestForEmail property of json file. If absent, do not set this property|
+|emailLinkingSafe|As stored in emailLinkingSafe property of json file. If absent, do not set this property|
 |passportStrategyId|Use "passport-saml"|
 |mapping|Use key|
 
-Fill a dictionary named "options" with all the subkeys present and their corresponding values except for reverseMapping, enable, logo_img, requestForEmail and emailLinkingSafe. All dictionary values must be stored as strings regardless of how they appear in the original passport-saml-config.json file.
+Fill a dictionary named "options" with all the subkeys present in reverseMapping and their corresponding values except for enable, logo_img, requestForEmail and emailLinkingSafe. All dictionary values must be stored as strings regardless of how they appear in the original passport-saml-config.json file.
 
 Create a .js file under ~/temp/mappings with the name of the key. For instance, if the key is "My_Provider", a "My_Provider.js" can be created. Files created will be moved to its final destination afterwards
 
