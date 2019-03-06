@@ -53,22 +53,22 @@ For `activeMQConf` section, use the same values found under `activeMQConf` in pa
 
 ### idpInitiated
 
-For every key (section) found in passport-inbound-idp-initiated.json create an item inside `authorizationParams` filling values as follows:
+For every key (section) found in in /etc/gluu/conf/passport-inbound-idp-initiated.json create an item inside `authorizationParams` filling values as follows:
 
 |Property|Value|
 |-|-|
 |provider|The key value (e.g. "your_idp_name")|
 |redirect_uri|redirect_uri value|
 |response_type|response_type value|
-|scope|take scope value (it's an array) and convert it in a space-separated string|
+|scope|take scope value (it's an array) and convert it into a space-separated string|
 
-Account that if in passport-inbound-idp-initiated.json any of client_id or redirect_uri is empty, then the item in `authorizationParams` should not be created.
+Account that if in passport-inbound-idp-initiated.json any of client_id or redirect_uri is empty, then the item in `authorizationParams` should be empty.
 
-For clientId (in openidclient section) of passport-central-config.json, use the `client_id` of the first occurrence of `openidclient` found passport-inbound-idp-initiated.json. However, if this value is empty, use the inum of the idp-initiated client generated at the beginning.
+For clientId use the `client_id` of the first occurrence of `openidclient` found passport-inbound-idp-initiated.json. However, if this value is empty, use the inum of the idp-initiated client generated at the [beginning](#generate-idp-initiated-client).
 
 Examples:
 
-1. If passport-inbound-idp-initiated.json is [this] (the default one), then the resulting `idpInitiated` section should look like:
+1. If passport-inbound-idp-initiated.json is [this](https://github.com/GluuFederation/community-edition-setup/blob/version_3.1.6/templates/passport-inbound-idp-initiated.json) (the default one), then the resulting `idpInitiated` section should look like:
 
     ```
     {
