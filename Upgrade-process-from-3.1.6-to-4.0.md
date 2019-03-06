@@ -419,15 +419,13 @@ At the end, there will be only one `gluuPassportConfiguration` attribute in LDAP
 
 ## Cleaning
 
-After generating contents for `gluuPassportConfiguration` attribute, the following should be done:
-
 - Add a `.bak` suffix to files passport-saml-config.json, passport-inbound-idp-initiated.json. Example: passport-saml-config.json.bak
 
 - For `passport_social` and `passport_saml` scripts, remove the properties `generic_remote_attributes_list` and `generic_local_attributes_list`
 
 - Update both scripts with the latest content (oxScript attr) and increase oxRevision attribute by one
 
-- Backup the current node app /opt/gluu/node/passport and replace with latest app from https://ox.gluu.org/npm/passport/
+- Backup the current 3.1.6 node app /opt/gluu/node/passport and replace with latest app from https://ox.gluu.org/npm/passport/
 
 - Install the app (npm install ...)
 
