@@ -3,7 +3,9 @@
 
 These doc describes the steps to mutate a passport 3.1.6 into a 4.0 one:
 
-## Stop passport
+## Requisites
+
+Upgrade oxtrust and oxauth. Stop passport.
 
 ## Generate idp-initiated client
 
