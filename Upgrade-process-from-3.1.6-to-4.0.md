@@ -147,7 +147,7 @@ In 3.1.x the providers information is found at 2 places: LDAP and /etc/gluu/conf
 
 #### oauth providers
 
-For every attribute `gluuPassportConfiguration` under `ou=oxpassport,ou=configuration,inum=...,ou=appliances,o=gluu` create an item inside `providers` the following way:
+For every LDAP attribute `gluuPassportConfiguration` under `ou=oxpassport,ou=configuration,inum=...,ou=appliances,o=gluu` create an item inside `providers` the following way:
 
 |Property|Value|
 |-|-|
@@ -226,15 +226,15 @@ This should generate:
             "enabled": true,
             "passportStrategyId": "passport-github",
             "options": {
-                "someProperty": "someProperty"
+                "someProperty": "Nothing"
             }
         }
 ]
 ```
 
-#### saml providers
+#### SAML providers
 
-Beside the oauth providers, we also have to add the SAML ones to the `providers` array. 
+Besides the oauth providers, we also have to add the SAML ones to the `providers` array. 
 
 So for every key in passport-saml-config.json we have to create an item this way:
 
@@ -252,7 +252,7 @@ So for every key in passport-saml-config.json we have to create an item this way
 
 Fill a dictionary named "options" with all the subkeys present in reverseMapping and their corresponding values except for enable, logo_img, requestForEmail and emailLinkingSafe. All dictionary values must be stored as strings regardless of how they appear in the original passport-saml-config.json file.
 
-Create a .js file under ~/temp/mappings with the name of the key. For instance, if the key is "My_Provider", a "My_Provider.js" can be created. Files created will be moved to its final destination afterwards
+Create a .js file under a ~/temp/mappings directory with the name of the key. For instance, if the key is "My_Provider", a "My_Provider.js" can be created. Files created will be moved to its final destination afterwards
 
 For generating files use this template:
 
@@ -269,12 +269,12 @@ module.exports = profile => {
 Where `local_key_i` is the item at position i in `generic_local_attributes_list` and `remote_key_val_i` is the value of a key in reverseMapping so that such key has the same name than the i-th element in `generic_remote_attributes_list`.
 
 Remarks:
-- Both `generic_remote_attributes_list` and `generic_local_attributes_list` are comma-separated lists found in the configuration properties of the `passport-saml` script.
+- Both `generic_remote_attributes_list` and `generic_local_attributes_list` are the comma-separated lists found in the configuration properties of the `passport-saml` script.
 - Both lists have the same length.
 - If for a value *i*, the *i*-th element of `generic_remote_attributes_list` is "provider", ignore and continue with the next value of *i*.
 - If there is no match in the reverseMapping with respect to `generic_remote_attributes_list`, ignore and continue with the next value of *i*.
 
-The above is better explained using an example. Assume the following parameterization of `passport_saml` script:
+The above is better explained using an example. Assume the following parameterization of `passport_saml` script in a customer's installation:
 
 ```
 ...
@@ -311,7 +311,7 @@ mail: profile["email"],
 
 Note that `local_key_5` is not generated since *familyName* is not part of reverse mapping. `local_key_6` is not generated since the 6th key in the remote list is "provider".
 
-#### Example with saml providers
+#### Example with SAML providers
 
 Here it goes an example that sums up all of the previous section. Assume passport-saml-config.json has:
 
@@ -389,7 +389,7 @@ The providers generated will look like:
   }
 ```
 
-And the following files must have been created in directory `~/temp/mappings`:
+And the following files must have been created in `~/temp/mappings`:
 
 `your_idp_name1.json`:
 
@@ -414,22 +414,20 @@ module.exports = profile => {
 }
 ```
 
-**Important**:
-
-At the end, there will be only one `gluuPassportConfiguration` attribute in LDAP condensing the 3 sections (conf, idpInitiated, and providers). This means that existing values (ie. related to oauth providers) will be removed. 
-
-## Cleaning
+## Backup and apply changes
 
 - Add a `.bak` suffix to files passport-saml-config.json, passport-inbound-idp-initiated.json. Example: passport-saml-config.json.bak
 
-- For `passport_social` and `passport_saml` scripts, remove the properties `generic_remote_attributes_list` and `generic_local_attributes_list`
+- For `passport_social` and `passport_saml` scripts, remove the properties `generic_remote_attributes_list` and `generic_local_attributes_list`. I think we should back up this somewhere beforehand
 
-- Update both scripts with the latest content (oxScript attr) and increase oxRevision attribute by one
+- Backup the current 3.1.6 node app /opt/gluu/node/passport and replace with latest app from https://ox.gluu.org/npm/passport/ (using as usual both the tgz and tar.gz files)
 
-- Backup the current 3.1.6 node app /opt/gluu/node/passport and replace with latest app from https://ox.gluu.org/npm/passport/
+- Backup the contents of existing `gluuPassportConfiguration` attribute(s). Then remove them and insert only one with the stuff generated in the previous section (that condenses the 3 sections: conf, idpInitiated, and providers).
+
+- Update both passport scripts with the latest ones (oxScript attr) and increase oxRevision attribute by one. Use [this](https://github.com/GluuFederation/community-edition-setup/raw/version_3.1.6/static/extension/person_authentication/PassportExternalAuthenticator.py) and [this](https://github.com/GluuFederation/community-edition-setup/raw/version_3.1.6/static/extension/person_authentication/SamlPassportAuthenticator.py)
 
 - Install the app (npm install ...)
 
-- Copy the files in `~/temp/mappings` into `/opt/gluu/node/passport/server/mappings` (account the destination directory already has several files). Then delete `~/temp/mappings`
+- Copy the files in `~/temp/mappings` into `/opt/gluu/node/passport/server/mappings` (account the destination directory already exists and has several files). Then delete `~/temp/mappings`
 
 - Start passport
