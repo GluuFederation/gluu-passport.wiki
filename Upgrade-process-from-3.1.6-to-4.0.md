@@ -1,7 +1,7 @@
 **Note**: *This is a draft doc. It's not complete neither accurate*
 
 
-These doc describes the steps to mutate a passport 3.1.6 into a 4.0 one:
+This doc describes the steps to mutate a passport 3.1.6 into a 4.0 one:
 
 ## Requisites
 
@@ -9,7 +9,7 @@ Upgrade oxtrust and oxauth. Stop passport.
 
 ## Generate idp-initiated client
 
-As per https://github.com/GluuFederation/community-edition-setup/tree/master/templates/passport.ldif#L1-L12
+As per https://github.com/GluuFederation/community-edition-setup/tree/master/templates/passport.ldif#L1-L13
 
 ## Upgrade /etc/gluu/conf/passport-config.json
 
@@ -18,9 +18,7 @@ As per https://github.com/GluuFederation/community-edition-setup/tree/master/tem
 |passportConfigAPI|configurationEndpoint|
 |applicationStartpoint|failureRedirectUrl|
 
-The following remain the same: logLevel, clientId, keyPath, keyId, keyAlg
-
-Some properties of 3.1.x file were moved to LDAP. See [conf](#conf) below
+The following remain the same: logLevel, clientId, keyPath, keyId, keyAlg.
 
 As an example, this is how passport-config.json looks now:
 
@@ -35,8 +33,9 @@ As an example, this is how passport-config.json looks now:
 	"keyAlg": "RS512"
 }
 ```
+Some properties in 3.1.x file were moved to LDAP. [Later](#conf) this is explained
 
-## Generate passport-central-config.json 
+## Generate passport-central-config.json contents
 
 The contents will end up imported under `ou=oxpassport,ou=configuration,inum=...,ou=appliances,o=gluu` (attribute `gluuPassportConfiguration`)
 
@@ -51,7 +50,7 @@ For the logging section, use for `level` and `consoleLogOnly` the values already
 For `activeMQConf` section, use the same values found under `activeMQConf` in passport-config.json (3.1.x), except for:
 
 - `port`: This is expected to be an integer (not a string as in 3.1.x). If conversion fails, simply set it to zero
-- `isEnabled` which is now simply called `enabled` for 4.x
+- `isEnabled` which is now simply called `enabled` in 4.x
 
 ### idpInitiated
 
@@ -64,7 +63,7 @@ For every key (section) found in in /etc/gluu/conf/passport-inbound-idp-initiate
 |response_type|response_type value|
 |scope|take scope value (it's an array) and convert it into a space-separated string|
 
-Account that if in passport-inbound-idp-initiated.json any of client_id or redirect_uri is empty, then the item in `authorizationParams` should be empty.
+Account that if in passport-inbound-idp-initiated.json any of client_id or redirect_uri is empty in `authorization_params`, then no item in `authorizationParams` should be created.
 
 For clientId use the `client_id` of the first occurrence of `openidclient` found passport-inbound-idp-initiated.json. However, if this value is empty, use the inum of the idp-initiated client generated at the [beginning](#generate-idp-initiated-client).
 
@@ -76,7 +75,7 @@ Examples:
     {
         "openidclient": {
             "authorizationEndpoint": "https://my.gluu.host/oxauth/restv1/authorize",
-            "clientId": "@!....",
+            "clientId": "ID of idp-initiated client",
             "acrValues": "passport_saml"
         },
         "authorizationParams": []
