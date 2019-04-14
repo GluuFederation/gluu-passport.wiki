@@ -424,7 +424,7 @@ module.exports = profile => {
 
 - Backup the contents of existing `gluuPassportConfiguration` attribute(s). Then remove them and insert only one with the stuff generated in the previous section (that condenses the 3 sections: conf, idpInitiated, and providers).
 
-- Update both passport scripts with the latest ones (oxScript attr) and increase oxRevision attribute by one. Use [this](https://github.com/GluuFederation/community-edition-setup/raw/version_3.1.6/static/extension/person_authentication/PassportExternalAuthenticator.py) and [this](https://github.com/GluuFederation/community-edition-setup/raw/version_3.1.6/static/extension/person_authentication/SamlPassportAuthenticator.py)
+- Update both passport scripts with the latest ones (oxScript attr) and increase oxRevision attribute by one. Use [this](https://github.com/GluuFederation/community-edition-setup/raw/master/static/extension/person_authentication/PassportExternalAuthenticator.py) and [this](https://github.com/GluuFederation/community-edition-setup/raw/master/static/extension/person_authentication/SamlPassportAuthenticator.py)
 
 - Install the app (npm install ...)
 
