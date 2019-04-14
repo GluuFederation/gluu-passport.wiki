@@ -1,6 +1,3 @@
-**Note**: *This is a draft doc. It's not complete neither accurate*
-
-
 This doc describes the steps to mutate a passport 3.1.6 into a 4.0 one:
 
 ## Requisites
