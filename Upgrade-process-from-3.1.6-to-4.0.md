@@ -6,7 +6,7 @@ Upgrade oxtrust and oxauth. Stop passport.
 
 ## Generate idp-initiated client
 
-As per https://github.com/GluuFederation/community-edition-setup/tree/master/templates/passport.ldif#L1-L13
+As per ~~https://github.com/GluuFederation/community-edition-setup/tree/master/templates/passport.ldif#L1-L13~~ https://github.com/GluuFederation/community-edition-setup/blob/master/templates/passport_clients.ldif#L1-L15
 
 ## Upgrade /etc/gluu/conf/passport-config.json
 
@@ -150,7 +150,7 @@ For every LDAP attribute `gluuPassportConfiguration` under `ou=oxpassport,ou=con
 |-|-|
 |id|Use the value of strategy field|
 |displayName|Use the value of strategy field|
-|type|Use "oauth" if strategy is any of dropbox, facebook, github, google, linkedin, openidconnect, tumblr, twitter, windowslive, yahoo. Otherwise use "openidconnect"|
+|type|Use "oauth" if strategy is any of dropbox, facebook, github, google, linkedin, ~~openidconnect,~~ tumblr, twitter, windowslive, yahoo. Otherwise use "openidconnect"|
 |mapping|Use the value of strategy field if strategy is any of dropbox, facebook, github, google, linkedin, openidconnect, tumblr, twitter, windowslive, yahoo. Otherwise use "openidconnect-default"|
 |enabled|use *true*|
 |logo_img|Lookup *value2* where *value1* is "logo_img" inside *fieldset*. If not found, do not set this property|
