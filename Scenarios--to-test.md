@@ -1,5 +1,5 @@
 
-|acr|provider type|default flow|request for email|email linking|preselecting provider|idp-initiated|
+|acr|provider type|default flow|default + request for email|default + email linking|preselecting provider|idp-initiated|
 |-|-|-|-|-|-|-|
 |passport-saml|IDP||||||
 |passport-social|oauth provider|||||NA|
