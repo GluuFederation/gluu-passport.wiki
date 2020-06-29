@@ -3,10 +3,18 @@
 |-|-|-|-|-|-|-|
 |passport-saml|IDP|SUCCESS|SUCCESS|SUCCESS|||
 |passport-social|oauth provider|||||NA|
-|passport-social|oidc provider - straight|||||NA|
-|passport-social|oidc provider - with oxd|||||NA|
+|passport-social|oidc provider - straight||-|-|-|NA|
+|passport-social|oidc provider - with oxd||-|-|-|NA|
+
+Notes:
+
+`NA`: not applicable
+
+`-` : not necessary (redundant)
+
 
 ```
+
 [20[2020-06-27 22:30:08] ============================================================================
 [2020-06-27 22:30:08] Setting up environment....
 [2020-06-27 22:30:08] PASSPORT_HOST=chris.gluuthree.org
