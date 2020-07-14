@@ -1,10 +1,10 @@
 
-|acr|provider type|default flow|default + request for email|default + email linking|preselecting provider|idp-initiated|
-|-|-|-|-|-|-|-|
-|passport-saml|IDP|SUCCESS|SUCCESS|SUCCESS|SUCCESS||
-|passport-social|oauth provider|||||NA|
-|passport-social|oidc provider - straight||-|-|-|NA|
-|passport-social|oidc provider - with oxd||-|-|-|NA|
+|acr|provider type|default flow|default + request for email|default + email linking|preselecting provider|idp-initiated|inbound SAML demo app|
+|-|-|-|-|-|-|-|-|
+|passport-saml|IDP|SUCCESS|SUCCESS|SUCCESS|SUCCESS|||
+|passport-social|oauth provider|||||NA|NA|
+|passport-social|oidc provider - straight||-|-|-|NA|NA|
+|passport-social|oidc provider - with oxd||-|-|-|NA|NA|
 
 Notes:
 
