@@ -16,7 +16,7 @@ Get users feedback for next features
 ### What features would you like to see in passport?
 
 
-### Please describe your main use-case scenario?
+### Please describe your main use-case scenario:
 
 
 
