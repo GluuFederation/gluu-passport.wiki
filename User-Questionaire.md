@@ -15,6 +15,7 @@ Get users feedback for next features
 
 ### What features would you like to see in passport?
 
+### Would you like support for SAML artifact binding?
 
 ### Please describe your main use-case scenario:
 
